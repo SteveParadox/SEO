@@ -11,7 +11,7 @@ test("cosine and fusion have deterministic boundaries",()=>{assert.equal(cosine(
 test("model evaluator requires complete fixed identities and valid dimensions",()=>{const fixture={fixtureVersion:embeddingFixture().fixtureVersion,model:"synthetic test only",documents:documents.map(d=>({id:d.id,text:d.text,vector:dictionaryVector(d.text).map(x=>x+1)})),queries:queries.map(q=>({query:q.query,vector:dictionaryVector(q.query).map(x=>x+1)}))};const r=evaluateEmbeddings(fixture);assert.equal(r.total,16);assert.equal(r.keyword.top3,14);assert.equal(r.hybrid.total,16);assert.ok([r,r.keyword,r.hybrid].every(m=>m.cases.every(c=>c.rank<=5)));assert.throws(()=>evaluateEmbeddings({...fixture,queries:fixture.queries.slice(1)}));assert.throws(()=>evaluateEmbeddings({...fixture,documents:[fixture.documents[0],...fixture.documents.slice(0,-1)]}));assert.throws(()=>evaluateEmbeddings({...fixture,documents:[{...fixture.documents[0],vector:Array(12).fill(0)},...fixture.documents.slice(1)]}));});
 test("compression is byte-counted, preserves literals, skips fenced code",()=>{const r=compressPrompt("é\n\n😀",["é","😀"]);assert.equal(r.before,8);assert.equal(r.after,7);assert.ok(r.checks.every(c=>c.before&&c.after));assert.equal(compressPrompt("\x60\x60\x60\na\n\nb\n\x60\x60\x60").skipped,true);});
 test("coding scoring rejects partial or duplicated trials",()=>{const rows=codingTasks.map(t=>({id:t.id,passes:t.checks.map(()=>true),seconds:10,cost:.1}));assert.equal(codingScore(rows).passed,15);assert.throws(()=>codingScore(rows.slice(1)));assert.throws(()=>codingScore([rows[0],rows[0],rows[2]]));});
-test("latency statistics and retrieval coverage are bounded",()=>{assert.deepEqual(latencySummary([4,1,3,2]),{count:4,p50:2,p95:4,max:4});assert.throws(()=>latencySummary([]));assert.throws(()=>ragExperiment("hybrid",13));for(const method of ["keyword","dictionary","hybrid"]){let old=0;for(let k=1;k<=12;k++){const r=ragExperiment(method,k);assert.ok(r.covered>=old&&r.covered<=r.total);old=r.covered;}}});
+test("latency statistics and retrieval coverage are bounded",()=>{assert.deepEqual(latencySummary([4,1,3,2]),{count:4,p50:2.5,p95:4,max:4});assert.throws(()=>latencySummary([]));assert.throws(()=>ragExperiment("hybrid",13));for(const method of ["keyword","dictionary","hybrid"]){let old=0;for(let k=1;k<=12;k++){const r=ragExperiment(method,k);assert.ok(r.covered>=old&&r.covered<=r.total);old=r.covered;}}});
 
 test("tiny nonzero vectors retain scale-invariant cosine; sparse inputs fail closed",()=>{
  assert.ok(Math.abs(cosine([Number.MIN_VALUE,Number.MIN_VALUE],[Number.MIN_VALUE,0])-Math.SQRT1_2)<1e-12);
@@ -20,7 +20,7 @@ test("tiny nonzero vectors retain scale-invariant cosine; sparse inputs fail clo
  const rows=codingTasks.map(t=>({id:t.id,passes:Array(t.checks.length),seconds:0,cost:0}));assert.throws(()=>codingScore(rows));
 });
 test("embedding identity is bound to exact version and text",()=>{
- const fixture={...embeddingFixture(),model:"fixture test",documents:documents.map(d=>({...d,vector:[1,2]})),queries:queries.map(q=>({query:q.query,vector:[1,2]}))};
+ const fixture={...embeddingFixture(),model:"fixture test",documents:documents.map((d,i)=>({...d,vector:[i+1,2]})),queries:queries.map(q=>({query:q.query,vector:[1,2]}))};
  assert.equal(evaluateEmbeddings(fixture).depth,5);
  assert.throws(()=>evaluateEmbeddings({...fixture,fixtureVersion:"old"}));
  assert.throws(()=>evaluateEmbeddings({...fixture,documents:[{...fixture.documents[0],text:"altered"},...fixture.documents.slice(1)]}));
@@ -45,3 +45,18 @@ test("coding harness checks missing exports and rejects incorrect, asynchronous 
  assert.ok(wrong[2].checks.some(x=>!x.pass));
 });
 test("downloadable fixture exactly matches canonical fixture",()=>assert.deepEqual(embeddingFixture(),JSON.parse(readFileSync(new URL("../public/fixtures/xavkit-engineering-v1.json",import.meta.url),"utf8"))));
+
+
+test("latency median handles even, odd and very large samples",()=>{
+ assert.equal(latencySummary([0,4]).p50,2);
+ assert.equal(latencySummary([8,1,4]).p50,4);
+ assert.equal(latencySummary([Number.MAX_VALUE,Number.MAX_VALUE]).p50,Number.MAX_VALUE);
+});
+test("collapsed embeddings are rejected rather than scored by arbitrary IDs",()=>{
+ const fixture={...embeddingFixture(),model:"collapsed",documents:documents.map(d=>({...d,vector:[1,2]})),queries:queries.map(q=>({query:q.query,vector:[1,2]}))};
+ assert.throws(()=>evaluateEmbeddings(fixture),/identical/);
+});
+test("vector coordinates must be own elements even when a prototype supplies a value",()=>{
+ const v=Array(2);Object.setPrototypeOf(v,Object.assign(Object.create(Array.prototype),{0:1,1:2}));
+ assert.throws(()=>cosine(v,[1,2]),/Invalid vector/);
+});
