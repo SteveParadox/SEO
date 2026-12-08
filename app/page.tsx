@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ToolDropAI, { type IndexItem, type CategoryKey, type HomePageData } from "./home";
-import { DATA } from "@/lib/data";
+import { DATA, PUBLIC_UPDATES } from "@/lib/data";
 import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function Page() {
       minutes: 5,
       updatedAtISO: item.updatedAtISO,
     })),
-    ...DATA.updates.map((item) => ({
+    ...PUBLIC_UPDATES.map((item) => ({
       kind: "update" as const,
       id: item.id,
       slug: item.slug,

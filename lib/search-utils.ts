@@ -1,4 +1,4 @@
-import { DATA, hrefFor, type UnifiedKind } from "@/lib/data";
+import { DATA, PUBLIC_UPDATES, hrefFor, type UnifiedKind } from "@/lib/data";
 import type { Comparison, Collection, ModelUpdate, Prompt, Tool } from "@/lib/data-types";
 import type { BestPage } from "@/lib/content/best-pages";
 
@@ -298,7 +298,7 @@ function createDocument(input: {
 const SEARCH_DOCUMENTS: SearchDocument[] = [
   ...DATA.tools.map(buildToolDocument),
   ...DATA.prompts.map(buildPromptDocument),
-  ...DATA.updates.map(buildUpdateDocument),
+  ...PUBLIC_UPDATES.map(buildUpdateDocument),
   ...DATA.collections.map(buildCollectionDocument),
   ...DATA.comparisons.map(buildComparisonDocument),
   ...DATA.bestPages.map(buildBestDocument),

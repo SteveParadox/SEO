@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DATA, getAllTagsWithCounts, getLatestUpdatedForTag } from "@/lib/data";
+import { DATA, getAllTagsWithCounts, getLatestUpdatedForTag, resolveCollectionItems } from "@/lib/data";
 import { absoluteUrl } from "@/lib/seo";
 import { getAlternativePageStaticSlugs } from "@/lib/alternatives";
 import { PROMPT_TOPICS } from "@/lib/prompt-topics";
@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/prompts") },
     { url: absoluteUrl("/prompts/topics") },
     { url: absoluteUrl("/guides") },
+    { url: absoluteUrl("/labs") },
+    { url: absoluteUrl("/labs/retrieval-benchmark"), lastModified: new Date("2026-12-08") },
+    { url: absoluteUrl("/labs/chunk-overlap"), lastModified: new Date("2026-12-08") },
     { url: absoluteUrl("/ai-stack-builder") },
     { url: absoluteUrl("/compare-tools") },
     { url: absoluteUrl("/updates") },
@@ -48,12 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(guide.updatedAtISO),
   }));
 
-  const updates = DATA.updates.map((u) => ({
+  const updates = DATA.updates.filter(u => !u.archived).map((u) => ({
     url: absoluteUrl(`/updates/${u.slug}`),
     lastModified: new Date(u.updatedAtISO),
   }));
 
-  const collections = DATA.collections.map((c) => ({
+  const collections = DATA.collections.filter(c => resolveCollectionItems(c).length > 0).map((c) => ({
     url: absoluteUrl(`/collections/${c.slug}`),
     lastModified: new Date(c.updatedAtISO),
   }));

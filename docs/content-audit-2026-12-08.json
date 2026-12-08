@@ -1,0 +1,2323 @@
+{
+  "sourceCommit": "dac13bcd7c11f8c359aca61d8c82588e0dd73a83",
+  "scope": "Static literal content inventory; not a fact-check, live crawl or Google index report. Flags indicate review needs, not proof of poor content.",
+  "counts": {
+    "tools": 119,
+    "prompts": 142,
+    "comparisons": 26,
+    "collections": 44,
+    "updates": 48,
+    "best": 26,
+    "guides": 4
+  },
+  "summary": {
+    "legacy unverified rating/popularity": 119,
+    "missing official URL": 115,
+    "verify factual claims and ranking evidence": 26,
+    "no linked sources": 36,
+    "no explicit event/publication date": 36,
+    "verify recommendation evidence and affiliate disclosure": 26
+  },
+  "sourceArrays": [
+    {
+      "file": "tools",
+      "export": "tools",
+      "count": 119
+    },
+    {
+      "file": "prompts",
+      "export": "prompts",
+      "count": 85
+    },
+    {
+      "file": "comparisons",
+      "export": "comparisons",
+      "count": 26
+    },
+    {
+      "file": "collections",
+      "export": "collections",
+      "count": 41
+    },
+    {
+      "file": "updates",
+      "export": "updates",
+      "count": 36
+    },
+    {
+      "file": "high-intent-expansion",
+      "export": "highIntentExpansionPrompts",
+      "count": 30
+    },
+    {
+      "file": "high-intent-prompts",
+      "export": "highIntentPrompts",
+      "count": 17
+    },
+    {
+      "file": "expanded-editorial",
+      "export": "expandedPrompts",
+      "count": 6
+    },
+    {
+      "file": "expanded-editorial",
+      "export": "expandedCollections",
+      "count": 3
+    },
+    {
+      "file": "search-intent-expansion",
+      "export": "searchIntentPrompts",
+      "count": 4
+    },
+    {
+      "file": "search-intent-expansion",
+      "export": "searchIntentUpdates",
+      "count": 2
+    },
+    {
+      "file": "search-intent-expansion",
+      "export": "searchIntentBestPages",
+      "count": 1
+    },
+    {
+      "file": "recent-updates-2026",
+      "export": "recentUpdates",
+      "count": 10
+    },
+    {
+      "file": "best-pages",
+      "export": "BEST_PAGES",
+      "count": 25
+    },
+    {
+      "file": "search-demand-guides",
+      "export": "SEARCH_DEMAND_GUIDES",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "url": "/tools/cursor",
+      "flags": [
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/perplexity",
+      "flags": [
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/notion-ai",
+      "flags": [
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/elevenlabs",
+      "flags": [
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/runpod",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/langfuse",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/zotero",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/excalidraw",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/obsidian",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/framer",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/midjourney",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/raycast",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/kagi",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/google",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/vscode-copilot",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/jetbrains-ai",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/windsurf",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/chatgpt",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/claude",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/gemini",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/playht",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/azure-tts",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/dalle",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/stable-diffusion",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/grammarly",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/quillbot",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/hemingway",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/zapier",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/make",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/n8n",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/figma",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/sketch",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/adobe-xd",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/linear",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/jira",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/asana",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/webflow",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/wordpress",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/stripe",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/paypal",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/square",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/notion",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/loom",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/vercel",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/supabase",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/tailwind",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/posthog",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/resend",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/cal-com",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/descript",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/resemble-ai",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/riverside",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/leonardo-ai",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/final-cut-pro",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/hostinger",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/adobe-premiere",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/google-cloud-tts",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/mendeley",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/paperpile",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/endnote",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/figjam",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/miro",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/tldraw",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/logseq",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/roam-research",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/alfred",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/spotlight",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/prowritingaid",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/affinity-designer",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/carrd",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/typedream",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/monday",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/clickup",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/ghost",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/shopify",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/paddle",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/tango",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/screen-studio",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/obs",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/netlify",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/cloudflare-pages",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/aws-amplify",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/firebase",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/planetscale",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/railway",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/amplitude",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/mixpanel",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/heap",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/sendgrid",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/postmark",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/aws-ses",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/langsmith",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/helicone",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/wandb-weave",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/calendly",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/savvycal",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/youcanbookme",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/bootstrap",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/css-modules",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/styled-components",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/streamlabs",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/camtasia",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/bluehost",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/namecheap",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/siteground",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/wp-engine",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/kinsta",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/google-domains",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/opentelemetry",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/promptlayer",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/zencastr",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/launchbar",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/plane",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/height",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/trello",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/squadcast",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/kimi",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/frase",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/tools/podcastle",
+      "flags": [
+        "missing official URL",
+        "legacy unverified rating/popularity"
+      ]
+    },
+    {
+      "url": "/prompts/explain-like-tutor",
+      "flags": []
+    },
+    {
+      "url": "/prompts/bug-hunter",
+      "flags": []
+    },
+    {
+      "url": "/prompts/rewrite-for-clarity",
+      "flags": []
+    },
+    {
+      "url": "/prompts/youtube-script-fast",
+      "flags": []
+    },
+    {
+      "url": "/prompts/study-plan-7-days",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-review-brief",
+      "flags": []
+    },
+    {
+      "url": "/prompts/compare-and-pick",
+      "flags": []
+    },
+    {
+      "url": "/prompts/sql-query-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/frontend-copy-audit",
+      "flags": []
+    },
+    {
+      "url": "/prompts/interview-prep-coach",
+      "flags": []
+    },
+    {
+      "url": "/prompts/email-to-executive",
+      "flags": []
+    },
+    {
+      "url": "/prompts/meeting-agenda-that-works",
+      "flags": []
+    },
+    {
+      "url": "/prompts/technical-explainer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/brainstorm-facilitator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/postmortem-template",
+      "flags": []
+    },
+    {
+      "url": "/prompts/onboarding-checklist",
+      "flags": []
+    },
+    {
+      "url": "/prompts/feature-spec-template",
+      "flags": []
+    },
+    {
+      "url": "/prompts/executive-summary",
+      "flags": []
+    },
+    {
+      "url": "/prompts/tutorial-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/performance-review-prep",
+      "flags": []
+    },
+    {
+      "url": "/prompts/business-proposal-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/incident-postmortem",
+      "flags": []
+    },
+    {
+      "url": "/prompts/user-research-synthesis",
+      "flags": []
+    },
+    {
+      "url": "/prompts/stakeholder-communication-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/competitive-analysis-framework",
+      "flags": []
+    },
+    {
+      "url": "/prompts/onboarding-checklist-creator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/pricing-strategy-framework",
+      "flags": []
+    },
+    {
+      "url": "/prompts/meeting-notes-with-action-items",
+      "flags": []
+    },
+    {
+      "url": "/prompts/customer-journey-map",
+      "flags": []
+    },
+    {
+      "url": "/prompts/crisis-response-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-requirements-document",
+      "flags": []
+    },
+    {
+      "url": "/prompts/grant-proposal-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/api-documentation-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/training-curriculum-designer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/negotiation-preparation-framework",
+      "flags": []
+    },
+    {
+      "url": "/prompts/content-strategy-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/risk-assessment-matrix",
+      "flags": []
+    },
+    {
+      "url": "/prompts/survey-design-framework",
+      "flags": []
+    },
+    {
+      "url": "/prompts/technical-interview-prep",
+      "flags": []
+    },
+    {
+      "url": "/prompts/content-calendar-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/real-world-problem-solver",
+      "flags": []
+    },
+    {
+      "url": "/prompts/code-review-accelerator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/data-storytelling-distiller",
+      "flags": []
+    },
+    {
+      "url": "/prompts/email-sequence-designer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-requirements-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/audience-persona-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/seo-content-refresh-brief",
+      "flags": []
+    },
+    {
+      "url": "/prompts/topical-authority-cluster-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/search-console-triage",
+      "flags": []
+    },
+    {
+      "url": "/prompts/comparison-page-outline-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/faq-schema-content-expander",
+      "flags": []
+    },
+    {
+      "url": "/prompts/best-page-rewrite-brief",
+      "flags": []
+    },
+    {
+      "url": "/prompts/update-summary-to-action-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/prompt-pack-structure-designer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/whatsapp-reply-helper",
+      "flags": []
+    },
+    {
+      "url": "/prompts/difficult-text-reply",
+      "flags": []
+    },
+    {
+      "url": "/prompts/apology-message-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/budget-reset-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/grocery-meal-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/packing-list-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/daily-schedule-fixer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/event-invitation-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/follow-up-message-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/decision-helper",
+      "flags": []
+    },
+    {
+      "url": "/prompts/instagram-caption-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/linkedin-post-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/x-thread-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/reel-hook-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/carousel-post-outline",
+      "flags": []
+    },
+    {
+      "url": "/prompts/social-bio-rewriter",
+      "flags": []
+    },
+    {
+      "url": "/prompts/comment-reply-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/social-content-repurposer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-launch-social-post-pack",
+      "flags": []
+    },
+    {
+      "url": "/prompts/hashtag-keyword-picker",
+      "flags": []
+    },
+    {
+      "url": "/prompts/good-morning-text-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/date-night-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/anniversary-message-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/soft-boundary-text-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/no-motivation-study-starter",
+      "flags": []
+    },
+    {
+      "url": "/prompts/assignment-breakdown-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/professor-email-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/exam-cram-rescue-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/period-week-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/household-reset-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/polite-decline-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/resume-professional-summary-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/salary-negotiation-email-template",
+      "flags": []
+    },
+    {
+      "url": "/prompts/mock-job-interview-questions-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/portfolio-case-study-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/career-change-roadmap-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/nextjs-error-debugging-prompt",
+      "flags": []
+    },
+    {
+      "url": "/prompts/accessible-react-component-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/rest-api-client-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/docker-compose-error-diagnostic",
+      "flags": []
+    },
+    {
+      "url": "/prompts/github-actions-workflow-debugger",
+      "flags": []
+    },
+    {
+      "url": "/prompts/xlookup-vlookup-formula-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/excel-pivot-table-analysis-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/google-sheets-dashboard-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/csv-dataset-analysis-prompt",
+      "flags": []
+    },
+    {
+      "url": "/prompts/excel-monthly-budget-tracker-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/seo-meta-title-description-optimizer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/technical-seo-audit-checklist",
+      "flags": []
+    },
+    {
+      "url": "/prompts/seo-internal-linking-opportunity-finder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/google-business-profile-optimization-prompt",
+      "flags": []
+    },
+    {
+      "url": "/prompts/ecommerce-category-seo-content-plan",
+      "flags": []
+    },
+    {
+      "url": "/prompts/customer-support-email-reply-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/business-proposal-follow-up-email-template",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-launch-email-sequence-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/product-faq-content-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/app-store-description-optimizer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/quiz-generator-from-study-notes",
+      "flags": []
+    },
+    {
+      "url": "/prompts/teacher-lesson-plan-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/practice-exam-paper-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/study-notes-summarizer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/research-paper-outline-planner",
+      "flags": []
+    },
+    {
+      "url": "/prompts/ats-resume-optimizer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/tailored-cover-letter-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/resume-bullet-point-rewriter",
+      "flags": []
+    },
+    {
+      "url": "/prompts/star-interview-answer-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/linkedin-headline-and-about-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/ai-image-prompt-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/excel-formula-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/google-sheets-data-cleaning-prompt",
+      "flags": []
+    },
+    {
+      "url": "/prompts/youtube-seo-title-description-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/ecommerce-product-description-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/cold-email-outreach-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/landing-page-copywriter",
+      "flags": []
+    },
+    {
+      "url": "/prompts/google-ads-copy-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/blog-post-outline-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/python-automation-script-prompt",
+      "flags": []
+    },
+    {
+      "url": "/prompts/chatbot-system-prompt-generator",
+      "flags": []
+    },
+    {
+      "url": "/prompts/anki-flashcard-generator-from-notes",
+      "flags": []
+    },
+    {
+      "url": "/prompts/seo-content-brief",
+      "flags": []
+    },
+    {
+      "url": "/prompts/source-grounded-research-brief",
+      "flags": []
+    },
+    {
+      "url": "/prompts/helpful-tutorial-writer",
+      "flags": []
+    },
+    {
+      "url": "/prompts/content-quality-and-originality-audit",
+      "flags": []
+    },
+    {
+      "url": "/prompts/software-tool-evaluation-matrix",
+      "flags": []
+    },
+    {
+      "url": "/prompts/technical-article-refresh",
+      "flags": []
+    },
+    {
+      "url": "/prompts/keyword-research-and-search-intent-mapper",
+      "flags": []
+    },
+    {
+      "url": "/prompts/free-seo-tools-workflow-builder",
+      "flags": []
+    },
+    {
+      "url": "/prompts/ai-seo-content-brief-and-human-review",
+      "flags": []
+    },
+    {
+      "url": "/prompts/seo-competitor-content-gap-audit",
+      "flags": []
+    },
+    {
+      "url": "/comparisons/cursor-vs-vscode-ai-vs-jetbrains-ai",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/perplexity-vs-kagi-vs-google",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/elevenlabs-vs-playht-vs-azure-tts",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/chatgpt-vs-claude-vs-gemini",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/notion-ai-vs-obsidian-vs-evernote",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/midjourney-vs-dalle-vs-stable-diffusion",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/grammarly-vs-quillbot-vs-hemingway",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/zapier-vs-make-vs-n8n",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/figma-vs-sketch-vs-adobe-xd",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/linear-vs-jira-vs-asana",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/webflow-vs-framer-vs-wordpress",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/stripe-vs-paypal-vs-square",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/aws-vs-gcp-vs-azure",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/postgres-vs-mysql-vs-mongodb",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/react-vs-vue-vs-svelte",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/mailchimp-vs-sendgrid-vs-postmark",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/docker-vs-kubernetes-vs-serverless",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/github-vs-gitlab-vs-bitbucket",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/contentful-vs-sanity-vs-strapi",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/amplitude-vs-mixpanel-vs-google-analytics",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/whatsapp-reply-helper-vs-difficult-text-reply-vs-soft-boundary-text-writer",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/good-morning-text-writer-vs-anniversary-message-writer-vs-apology-message-writer",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/no-motivation-study-starter-vs-assignment-breakdown-planner-vs-exam-cram-rescue-plan",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/professor-email-writer-vs-follow-up-message-writer-vs-rewrite-for-clarity",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/instagram-caption-writer-vs-linkedin-post-writer-vs-x-thread-writer",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/comparisons/reel-hook-generator-vs-carousel-post-outline-vs-social-content-repurposer",
+      "flags": [
+        "verify factual claims and ranking evidence"
+      ]
+    },
+    {
+      "url": "/collections/best-ai-tools-students-2026",
+      "flags": []
+    },
+    {
+      "url": "/collections/prompt-pack-most-reused",
+      "flags": []
+    },
+    {
+      "url": "/collections/creator-starter-pack",
+      "flags": []
+    },
+    {
+      "url": "/collections/dev-ai-stack-lite",
+      "flags": []
+    },
+    {
+      "url": "/collections/seo-playbook-ai-directory",
+      "flags": []
+    },
+    {
+      "url": "/collections/ai-tools-for-writing-work",
+      "flags": []
+    },
+    {
+      "url": "/collections/exam-cram-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/build-content-consistently",
+      "flags": []
+    },
+    {
+      "url": "/collections/interview-prep-complete",
+      "flags": []
+    },
+    {
+      "url": "/collections/debugging-workflow-complete",
+      "flags": []
+    },
+    {
+      "url": "/collections/research-to-writing-pipeline",
+      "flags": []
+    },
+    {
+      "url": "/collections/sql-data-analysis-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/decision-making-framework",
+      "flags": []
+    },
+    {
+      "url": "/collections/landing-page-copy-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/meeting-notes-action-items",
+      "flags": []
+    },
+    {
+      "url": "/collections/email-newsletter-system",
+      "flags": []
+    },
+    {
+      "url": "/collections/product-documentation-stack",
+      "flags": []
+    },
+    {
+      "url": "/collections/social-media-content-batch",
+      "flags": []
+    },
+    {
+      "url": "/collections/competitive-research-analysis",
+      "flags": []
+    },
+    {
+      "url": "/collections/customer-support-efficiency",
+      "flags": []
+    },
+    {
+      "url": "/collections/freelancer-client-management",
+      "flags": []
+    },
+    {
+      "url": "/collections/startup-mvp-builder",
+      "flags": []
+    },
+    {
+      "url": "/collections/technical-writing-system",
+      "flags": []
+    },
+    {
+      "url": "/collections/remote-team-coordination",
+      "flags": []
+    },
+    {
+      "url": "/collections/personal-brand-building",
+      "flags": []
+    },
+    {
+      "url": "/collections/api-documentation-complete",
+      "flags": []
+    },
+    {
+      "url": "/collections/lead-generation-system",
+      "flags": []
+    },
+    {
+      "url": "/collections/data-dashboard-builder",
+      "flags": []
+    },
+    {
+      "url": "/collections/code-review-system",
+      "flags": []
+    },
+    {
+      "url": "/collections/workshop-facilitation-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/sales-demo-preparation",
+      "flags": []
+    },
+    {
+      "url": "/collections/learning-new-programming-language",
+      "flags": []
+    },
+    {
+      "url": "/collections/user-research-insights-action",
+      "flags": []
+    },
+    {
+      "url": "/collections/crisis-communication-plan",
+      "flags": []
+    },
+    {
+      "url": "/collections/performance-optimization-workflow",
+      "flags": []
+    },
+    {
+      "url": "/collections/relationship-texting-starter-pack",
+      "flags": []
+    },
+    {
+      "url": "/collections/low-energy-student-survival-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/women-week-reset-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/social-posting-starter-pack",
+      "flags": []
+    },
+    {
+      "url": "/collections/school-admin-and-recovery-kit",
+      "flags": []
+    },
+    {
+      "url": "/collections/soft-boundaries-and-polite-no-pack",
+      "flags": []
+    },
+    {
+      "url": "/collections/responsible-seo-editorial-workflow",
+      "flags": []
+    },
+    {
+      "url": "/collections/technical-documentation-that-works",
+      "flags": []
+    },
+    {
+      "url": "/collections/software-buying-and-comparison-toolkit",
+      "flags": []
+    },
+    {
+      "url": "/updates/prompt-structure-winning",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/image-consistency-2026",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/agents-debugging",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/seo-ai-sites",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/copy-paste-prompts-fatigue",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/gpt-5-2-better-tool-work",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/chatgpt-voice-follow-instructions",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/chatgpt-age-prediction-safety",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/claude-opus-4-5-coding-agents",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/gemini-3-reasoning-multimodal",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/claude-api-structured-outputs-and-deprecations",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/context-window-wars-2026",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/open-source-models-catch-up",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/embedding-models-quality-leap",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/google-search-ai-overviews-stabilizing",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/ai-costs-dropping-capabilities-rising",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/multimodal-beyond-images",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/prompt-injection-defenses-maturing",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/fine-tuning-getting-accessible",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/ai-regulation-compliance-2026",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/content-refresh-systems-beating-publishing-volume",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/comparison-pages-and-best-pages-winning-higher-intent-clicks",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/thin-taxonomy-pages-need-stricter-indexing-choices",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/answer-engine-optimization-is-becoming-a-real-layer",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/sites-are-merging-overlapping-pages-instead-of-chasing-long-tail",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/prompt-libraries-need-stronger-entry-pages-not-just-more-prompts",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/best-pages-are-getting-more-opinionated-because-neutral-pages-underperform",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/content-teams-are-prioritizing-template-upgrades-over-random-page-tweaks",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/everyday-messaging-prompts-are-becoming-repeat-use-pages",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/short-form-creators-are-valuing-hooks-over-longer-caption-volume",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/students-stick-with-ai-when-it-breaks-work-into-smaller-steps",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/women-focused-ai-use-is-clustering-around-planning-and-mental-load-reduction",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/profile-and-bio-prompts-are-outperforming-generic-personal-brand-advice",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/comment-and-reply-prompts-are-creating-more-repeat-visit-behavior",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/household-and-life-admin-prompts-are-becoming-major-everyday-ai-use-cases",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/relationship-and-social-friction-prompts-are-turning-casual-visitors-into-repeat-users",
+      "flags": [
+        "no linked sources",
+        "no explicit event/publication date"
+      ]
+    },
+    {
+      "url": "/updates/google-ai-search-links-and-source-context-oct-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/google-generative-ai-search-seo-guidance-may-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/openai-gpt-6-intelligent-ui-oct-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/gemini-4-argon-oct-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/meta-muse-wonder-oct-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/claude-haiku-5-5-oct-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/claude-sonnet-5-5-sep-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/claude-opus-5-5-sep-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/gpt-6-1-sol-sep-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/gpt-6-sol-luna-sep-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/gpt-live-1-voice-api-sep-2026",
+      "flags": []
+    },
+    {
+      "url": "/updates/owasp-genai-llm-top-10-2026-agent-control-standard",
+      "flags": []
+    },
+    {
+      "url": "/best/best-ai-tools-for-content-research",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-students",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-writing",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-coding-tools",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-research",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-content-creators",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-free-ai-tools",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-developers",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-productivity",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-marketing",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-design",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-data-analysis",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-teams",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-entrepreneurs",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-customer-support",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-video-editing",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-learning",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-copywriting",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-presentations",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-social-media",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-seo",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-content-refreshes",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-podcasts",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-comparison-pages",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-prompt-libraries",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/best/best-ai-tools-for-content-ops",
+      "flags": [
+        "verify recommendation evidence and affiliate disclosure"
+      ]
+    },
+    {
+      "url": "/guides/summarize-pdf-with-ai-and-check-citations",
+      "flags": []
+    },
+    {
+      "url": "/guides/analyze-csv-with-chatgpt-verify-results",
+      "flags": []
+    },
+    {
+      "url": "/guides/use-ai-for-keyword-research-with-real-data",
+      "flags": []
+    },
+    {
+      "url": "/guides/create-social-media-graphics-with-ai-and-canva",
+      "flags": []
+    }
+  ],
+  "remediation": {
+    "revisedUpdates": [
+      "/updates/prompt-structure-winning",
+      "/updates/image-consistency-2026",
+      "/updates/agents-debugging",
+      "/updates/seo-ai-sites",
+      "/updates/copy-paste-prompts-fatigue",
+      "/updates/gpt-5-2-better-tool-work"
+    ],
+    "archivedRemainingUnsourced": 30,
+    "addedOfficialUrls": [
+      "/tools/linear",
+      "/tools/jira",
+      "/tools/asana",
+      "/tools/obs",
+      "/tools/streamlabs",
+      "/tools/plane",
+      "/tools/vscode-copilot",
+      "/tools/jetbrains-ai"
+    ],
+    "notes": "Baseline flags reflect source commit, not post-change status. All 409 records were inventoried; factual review is selective. Source-linked guides have a linked sources array; individual source claims still require review."
+  }
+}

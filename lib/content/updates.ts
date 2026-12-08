@@ -3,176 +3,255 @@ import type { ModelUpdate } from "@/lib/data-types";
 
 export const updates: ModelUpdate[] = [
   {
-    id: "u1",
-    slug: "prompt-structure-winning",
-    model: "Prompting",
-    headline: "Structured prompts outperform vibes (again).",
-    context: "Testing across GPT-4, Claude, and Gemini shows structured prompts with explicit constraints consistently produce more reliable outputs than conversational requests. The gap widens when you need repeatable results or are building workflows that others will use.",
-    why: "Models interpret ambiguity differently each time. Structure removes interpretation overhead and reduces the surface area for creative misunderstanding. When you specify format, constraints, and error handling upfront, models spend less capacity guessing your intent.",
-    commonMistakes: "Writing prompts like emails to a colleague. Burying constraints in paragraphs of context. Changing output format requirements mid-conversation. Assuming the model remembers implicit rules from previous interactions.",
-    realWorldImpact: "Teams building prompt libraries report 40-60% fewer iterations to usable output. Developer workflows with structured prompts show more consistent code quality. Customer-facing chatbots with explicit constraints handle edge cases more gracefully.",
-    whenToIgnore: "Brainstorming sessions where you want creative exploration. One-off questions where consistency doesn't matter. Situations where over-structuring would constrain valuable lateral thinking.",
-    whatChanged: [
-      "Checklists and constraints produce more reliable outputs",
-      "Long rambling prompts increase drift and contradictions",
-      "Explicit output formats reduce 'creative' misinterpretation",
+    "id": "u1",
+    "slug": "prompt-structure-winning",
+    "model": "Prompting",
+    "headline": "How to evaluate structured prompts",
+    "tldr": "Define explicit requirements, then test whether the structure actually improves output on your own tasks.",
+    "context": "Clear instructions and examples are recommended in OpenAI's prompting documentation. This is a practical workflow, not evidence of a cross-model performance improvement.",
+    "why": "A useful prompt specifies the task, input, desired result and acceptance checks. Extra instructions may not improve every task.",
+    "realWorldImpact": "Compare a short baseline with a structured variant using the same input, model and settings. Blindly score results against the same rubric.",
+    "whatChanged": [
+      "Specify the deliverable and acceptance criteria.",
+      "Use a small set of representative inputs, including missing or ambiguous information.",
+      "Check format validity and factual accuracy separately."
     ],
-    whoItAffects: ["Anyone who types a paragraph and hopes for the best", "People building repeatable prompt packs", "Agent workflow builders"],
-    whatToDoNow: [
-      "Put constraints at the top",
-      "Add headings + numbered requirements",
-      "Demand an output format (and keep it stable)",
-      "Add a 'If info is missing, ask 1 question' rule",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u5", "u6"],
-    additionalResources: "Look for prompt engineering guides focusing on structured output formats. Study how API documentation specifies function parameters—apply that clarity to your prompts.",
-    tldr: "Structure beats storytelling when you want consistent results.",
-    tags: ["prompts", "workflow"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Write ten representative test cases.",
+      "Run both prompts with identical settings.",
+      "Record failures, repeatability, time and token usage before choosing."
+    ],
+    "relatedUpdates": [
+      "u5",
+      "u6"
+    ],
+    "tags": [
+      "prompts",
+      "workflow"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI prompt engineering",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+      },
+      {
+        "label": "OpenAI model optimization",
+        "url": "https://developers.openai.com/api/docs/guides/model-optimization"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
-    id: "u2",
-    slug: "image-consistency-2026",
-    model: "Image Tools",
-    headline: "Style consistency is improving, but text is still a liar.",
-    context: "Midjourney, DALL·E, and Stable Diffusion all show measurable improvements in maintaining character consistency across generations and adhering to style specifications. Text rendering within images remains unreliable across all major platforms.",
-    why: "Image models are getting better at understanding and maintaining visual coherence through improved training on character consistency datasets. Text rendering fails because these models generate pixels, not fonts—they're predicting what text looks like, not actually typesetting it.",
-    commonMistakes: "Trusting AI-generated text in images for anything customer-facing. Creating brand assets with text inside generated images. Expecting consistent text across variations. Not planning for text overlay in post-production.",
-    realWorldImpact: "Designers report saving hours on character iteration for storyboards and concept art. Marketing teams still waste time trying to get AI to spell brand names correctly in images instead of adding text in post.",
-    whenToIgnore: "Placeholder images where text accuracy doesn't matter. Conceptual work where rough text adds to the aesthetic. Images destined for heavy editing anyway.",
-    whatChanged: [
-      "More consistent characters across generations (better 'same person' continuity)",
-      "Better style adherence when prompts are short and specific",
-      "Text-in-image remains unreliable for anything important",
+    "id": "u2",
+    "slug": "image-consistency-2026",
+    "model": "Image Tools",
+    "headline": "Test image consistency and text accuracy",
+    "tldr": "Check recurring visual elements and exact text before using generated images in customer-facing material.",
+    "context": "OpenAI documents limitations around text placement, visual consistency and composition in its image generation guide. This does not establish a benchmark across other image products.",
+    "why": "Separate visual style from exact spelling, layout and accessibility requirements; an attractive image can still fail its intended use.",
+    "realWorldImpact": "Use identical permitted reference inputs and record exact model versions. Score recurring character details, brand colors and spelling with a checklist.",
+    "whatChanged": [
+      "Compare repeated outputs with the same brief.",
+      "Inspect text at the final display size.",
+      "Use conventional typesetting for critical labels when necessary."
     ],
-    whoItAffects: ["Creators", "Brand pages", "Design workflows", "Anyone making posters/logos via AI"],
-    whatToDoNow: [
-      "Use reference images when possible",
-      "Keep style descriptions short (avoid prompt novels)",
-      "Don't put important text inside images (add text later in a real editor)",
-      "Create 2–3 approved style presets and reuse them",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u10"],
-    additionalResources: "Build a reference library of images that match your desired style. Use image-to-image features instead of pure text prompts for consistency.",
-    tldr: "Consistency up. Text still messy. Plan accordingly.",
-    tags: ["image", "design"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Define a reference sheet and acceptance criteria.",
+      "Generate a small batch with the same settings.",
+      "Manually verify text, brand requirements and permissions before publication."
+    ],
+    "relatedUpdates": [
+      "u10"
+    ],
+    "tags": [
+      "image",
+      "design"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI image generation limitations",
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
-    id: "u3",
-    slug: "agents-debugging",
-    model: "Agents",
-    headline: "Agent failures are mostly tool wiring, not model 'intelligence'.",
-    context: "Analysis of failed agent implementations shows that 70-80% of issues stem from tool integration problems—permissions, parsing errors, timeout handling, and state management—rather than the underlying model's capabilities.",
-    why: "Models are surprisingly capable at deciding what tool to use. They're terrible at handling the messy reality of APIs that return partial data, fail silently, or have undocumented rate limits. Your integration layer matters more than model selection.",
-    commonMistakes: "Blaming the model for integration failures. Skipping observability until production breaks. Not validating tool outputs. Assuming APIs return consistent formats. Ignoring rate limits until you hit them.",
-    realWorldImpact: "Teams that add proper observability reduce debugging time by 60-70%. Implementing retry logic and output validation catches issues before users see them. Most 'the AI is confused' problems disappear with better error handling.",
-    whenToIgnore: "Simple single-tool agents with reliable APIs. Proof-of-concept work where you're testing feasibility, not building production systems.",
-    whatChanged: [
-      "Most agent bugs come from tool permissions, parsing, retries, and state handling",
-      "Observability beats 'add one more prompt' in real systems",
-      "Edge cases multiply when tools return partial or inconsistent data",
+    "id": "u3",
+    "slug": "agents-debugging",
+    "model": "Agents",
+    "headline": "Diagnosing AI agent integration failures",
+    "tldr": "Separate model decisions from tool errors, timeouts and state transitions before changing models.",
+    "context": "Tool integration and model output failures require different debugging approaches. The earlier numerical claims about their relative frequency were unsupported and have been removed.",
+    "why": "Distributed traces record related operations across services; metrics and logs complement traces. They can help identify where a request failed, but do not guarantee faster debugging.",
+    "realWorldImpact": "Build a local fake tool that returns success, timeout, malformed data and a duplicate completion. Record whether the agent rejects invalid results and preserves its state.",
+    "whatChanged": [
+      "Record request and tool-call identifiers without logging secrets.",
+      "Validate tool results against an expected schema.",
+      "Make retries bounded and safe for the operation."
     ],
-    whoItAffects: ["Builders", "Automation enthusiasts", "Anyone shipping agent products"],
-    whatToDoNow: [
-      "Add tracing (inputs, tool calls, outputs, errors)",
-      "Validate tool outputs with schemas",
-      "Implement retries + backoff + timeouts",
-      "Write evals for edge cases (empty results, malformed JSON, rate limits)",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u9", "u11"],
-    additionalResources: "Study how traditional API clients handle errors, retries, and circuit breakers. Apply those patterns to your agent tool integrations.",
-    tldr: "Your agent isn't dumb. Your glue code is.",
-    tags: ["agents", "dev"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Test one fault at a time.",
+      "Check timeouts and cancellation paths.",
+      "Verify that side-effecting operations are idempotent or require explicit recovery."
+    ],
+    "relatedUpdates": [
+      "u9",
+      "u11"
+    ],
+    "tags": [
+      "agents",
+      "dev"
+    ],
+    "sources": [
+      {
+        "label": "OpenTelemetry traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "label": "OpenTelemetry signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
-    id: "u4",
-    slug: "seo-ai-sites",
-    model: "SEO",
-    headline: "AI content sites that win are 'useful databases', not blogs.",
-    context: "Google's algorithm updates increasingly favor structured, interconnected content over standalone blog posts. Sites organized as databases with clear taxonomy, internal linking, and consistent page structure are outranking traditional blog-style AI content.",
-    why: "Search engines can understand relationships between structured pages better than isolated articles. Database-style sites signal comprehensive coverage of a topic. Internal linking passes authority effectively when structure is intentional, not random.",
-    commonMistakes: "Publishing isolated posts without connections to other content. Creating comparison pages without linking to the compared items. Skipping standardized page templates. Not maintaining internal link hygiene as the site grows.",
-    realWorldImpact: "Tool directories and comparison sites with database structure are seeing 2-3x better indexing rates. Sites that restructured from blog to database format report 40-80% traffic increases within six months.",
-    whenToIgnore: "Personal blogs where random exploration is part of the value. News sites where timeliness matters more than structure. Niche content where comprehensive coverage isn't the goal.",
-    whatChanged: [
-      "Structured pages with internal linking beat random posting",
-      "Thin posts with no unique value get ignored",
-      "Collections + comparisons improve navigation and indexability",
+    "id": "u4",
+    "slug": "seo-ai-sites",
+    "model": "SEO",
+    "headline": "Build helpful content and test site discoverability",
+    "tldr": "Useful pages and clear navigation matter more than assuming a particular site architecture guarantees search rankings.",
+    "context": "Google's documentation emphasizes content that serves visitors and makes its purpose clear. It does not say that database-style websites inherently outrank blogs.",
+    "why": "A well-organized catalog can help visitors find related information, but page quality and search intent still need review.",
+    "realWorldImpact": "Measure index coverage and clicks for a defined group of genuinely improved URLs; document the baseline and observation period. Changes in rankings are not proof of causation.",
+    "whatChanged": [
+      "Write for a defined audience and task.",
+      "Use canonical URLs and relevant internal links.",
+      "Consolidate duplicate pages only when they serve the same intent."
     ],
-    whoItAffects: ["Content site builders", "Affiliate + tool directory owners", "SEO-driven projects"],
-    whatToDoNow: [
-      "Ship indexable pages per item (tool/prompt/comparison)",
-      "Add collections and comparisons (then interlink them)",
-      "Add FAQ blocks and glossary snippets",
-      "Standardize templates (same sections across pages)",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u15"],
-    additionalResources: "Study successful tool directories and comparison sites. Map your content as a database schema before building. Plan internal linking strategy upfront.",
-    tldr: "Databases + structure beat random posting.",
-    tags: ["seo", "content"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Review Search Console exclusions individually.",
+      "Improve the useful content rather than merely expanding page counts.",
+      "Track impressions and clicks without claiming guaranteed ranking gains."
+    ],
+    "relatedUpdates": [
+      "u15"
+    ],
+    "tags": [
+      "seo",
+      "content"
+    ],
+    "sources": [
+      {
+        "label": "Google people-first content guidance",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      },
+      {
+        "label": "Google Search Essentials",
+        "url": "https://developers.google.com/search/docs/essentials"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
-    id: "u5",
-    slug: "copy-paste-prompts-fatigue",
-    model: "Usage",
-    headline: "People are fatigued by 'prompt dumps'. They want packs with purpose.",
-    context: "User behavior analysis shows prompt collections with clear use cases and examples get saved and reused 5-10x more than generic prompt lists. People want workflows they can adapt, not raw templates they need to figure out.",
-    why: "Context switching is expensive. Generic prompts require users to figure out when and how to use them. Bundled workflows with clear outcomes reduce cognitive load and increase actual usage versus passive collection.",
-    commonMistakes: "Sharing prompts without context or examples. Creating massive lists without organization. Not explaining what makes each prompt useful. Skipping compatibility notes that prevent wasted time.",
-    realWorldImpact: "Prompt creators who added use cases and examples report 3-4x higher engagement and saves. Educational content bundled as workflows converts better than prompt libraries. Users actually reference organized packs instead of letting them rot in bookmarks.",
-    whenToIgnore: "Advanced users who want raw templates to customize. Situations where the prompt speaks for itself. Quick reference sheets where brevity matters more than context.",
-    whatChanged: [
-      "Prompt libraries with context + examples get saved more",
-      "Generic prompt lists get skimmed then forgotten",
-      "Users prefer 'workflows' (steps) over 'collections' (lists)",
+    "id": "u5",
+    "slug": "copy-paste-prompts-fatigue",
+    "model": "Usage",
+    "headline": "Design reusable prompts with a concrete workflow",
+    "tldr": "A prompt template is easier to evaluate when its intended input, output and failure conditions are explicit.",
+    "context": "Prompt engineering guidance recommends clear instructions and examples. Xavkit has not measured engagement multipliers for prompt collections.",
+    "why": "A reusable template needs context, a concrete task and a way to check whether the output meets its purpose.",
+    "realWorldImpact": "Ask representative users to complete the same task with a raw template and an annotated version; record completion, confusion and correctness rather than assuming engagement gains.",
+    "whatChanged": [
+      "Explain when the prompt is appropriate.",
+      "Include a realistic, synthetic example.",
+      "Define limitations and how to check the output."
     ],
-    whoItAffects: ["Prompt creators", "Tool directories", "Newsletter writers", "Course builders"],
-    whatToDoNow: [
-      "Bundle prompts by outcome (debugging, studying, SEO writing, etc.)",
-      "Add best-use scenarios + example inputs",
-      "Keep variations short and meaningful",
-      "Add compatibility notes per model/tool",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u1"],
-    additionalResources: "Study how successful prompt libraries organize content. Test your prompts with real users and document what confused them.",
-    tldr: "Stop dumping prompts. Curate them like a sane person.",
-    tags: ["prompts", "creator"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Choose one recurring task.",
+      "Add placeholders with clear meanings.",
+      "Test with both valid and incomplete inputs and revise the confusing steps."
+    ],
+    "relatedUpdates": [
+      "u1"
+    ],
+    "tags": [
+      "prompts",
+      "creator"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI prompt engineering",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+      },
+      {
+        "label": "OpenAI prompt generation",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-generation"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
-    id: "u6",
-    slug: "gpt-5-2-better-tool-work",
-    model: "OpenAI",
-    headline: "GPT-5.2 pushes harder on real work: code, tools, long context.",
-    context: "GPT-5.2 shows measurable improvements in multi-step tasks requiring tool use and sustained context. Benchmarks on code generation, spreadsheet creation, and document analysis show 20-30% improvement over GPT-4 on real-world tasks.",
-    why: "Training focused on longer coherent outputs and better tool selection. The model maintains context more effectively across multiple tool calls. Improved at understanding when to ask for clarification versus making assumptions.",
-    commonMistakes: "Treating it like a chat interface for complex work instead of giving structured requirements. Not requesting a plan before execution. Forgetting that better doesn't mean perfect—verification still matters.",
-    realWorldImpact: "Developers report fewer iterations needed for complex refactors. Analysts get usable spreadsheets with fewer manual corrections. Document analysis tasks require less post-processing.",
-    whenToIgnore: "Simple questions where GPT-4 was already sufficient. Cost-sensitive applications where the improvement doesn't justify the price. Real-time applications where slightly slower response matters.",
-    whatChanged: [
-      "Improved performance on multi-step projects (tool use + longer context)",
-      "Better at generating spreadsheets/presentations and handling structured tasks",
-      "More reliable code generation and iterative edits",
+    "id": "u6",
+    "slug": "gpt-5-2-better-tool-work",
+    "model": "OpenAI",
+    "headline": "Evaluate GPT-5.2 against your existing workflow",
+    "tldr": "Use the original launch benchmark as context, then measure your own tasks, costs and failure rates.",
+    "context": "OpenAI's GPT-5.2 launch report contains benchmark-specific results for different model variants and settings. These vendor-reported results are not Xavkit measurements, and cannot be generalized into one percentage improvement over GPT-4.",
+    "why": "A migration decision should account for the exact model version, reasoning setting, tools, input distribution, latency and price. This is a historical model evaluation guide, not a claim that GPT-5.2 is the newest model.",
+    "realWorldImpact": "Compare the baseline and candidate on the same fixed task set with the same acceptance rubric. Record incorrect outputs, tool errors, cost and wall time.",
+    "whatChanged": [
+      "Read the original benchmark definitions and settings.",
+      "Pin the model and task fixtures when comparing results.",
+      "Keep factual accuracy and output format checks distinct."
     ],
-    whoItAffects: ["Builders", "Analysts", "People using AI for real deliverables (not chatting)"],
-    whatToDoNow: [
-      "Give the model structured inputs (tables, bullet requirements, acceptance criteria)",
-      "Ask for a plan first, then execution (reduces mistakes)",
-      "Request output as JSON/Markdown tables when you need consistency",
+    "whoItAffects": [
+      "Developers, creators and teams evaluating this workflow"
     ],
-    relatedUpdates: ["u7", "u8"],
-    additionalResources: "Review OpenAI's migration guide. Test your existing prompts against both models to verify improvement matches your use case.",
-    tldr: "More useful for shipping work, especially with structure.",
-    tags: ["models", "dev", "productivity"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Create a representative regression set.",
+      "Run baseline and candidate without changing the task definition.",
+      "Decide whether any measured improvement justifies cost or latency changes."
+    ],
+    "relatedUpdates": [
+      "u7",
+      "u8"
+    ],
+    "tags": [
+      "models",
+      "dev",
+      "productivity"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI GPT-5.2 launch report",
+        "url": "https://openai.com/index/introducing-gpt-5-2/"
+      },
+      {
+        "label": "GPT-5.2 safety system card",
+        "url": "https://deploymentsafety.openai.com/gpt-5-2/introduction"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {

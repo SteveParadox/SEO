@@ -1,0 +1,10 @@
+export type Document = {id:string;text:string};
+export type Query = {query:string;expected:string};
+export type Method = "phrase"|"overlap"|"bm25";
+export type RetrievalResult = {method:Method;cases:{query:string;expected:string;top3:string[];rank:number}[];top1:number;top3:number;mrr:number;total:number};
+export type ChunkResult={length:number;size:number;overlap:number;span:number;windows:number;covered:number;total:number;stored:number;duplicate:number};
+export const documents:Document[];
+export const queries:Query[];
+export function rank(query:string,documents:Document[],method:Method):{id:string;score:number}[];
+export function retrievalBenchmark(documents:Document[],queries:Query[]):RetrievalResult[];
+export function chunkCoverage(length:number,size:number,overlap:number,span:number):ChunkResult;
