@@ -1,0 +1,103 @@
+{
+  "fixtureVersion": "xavkit-engineering-v1",
+  "documents": [
+    {
+      "id": "auth",
+      "text": "Token expiry and refresh: renew access credentials using a refresh token before the access token expires."
+    },
+    {
+      "id": "queue",
+      "text": "Queue workers acknowledge completed jobs. Unacknowledged jobs may be retried after a visibility timeout."
+    },
+    {
+      "id": "retry",
+      "text": "Retry transient HTTP failures with exponential backoff and jitter. Respect the Retry-After header."
+    },
+    {
+      "id": "rate",
+      "text": "Rate limiting uses a token bucket to bound requests over time and allow short bursts."
+    },
+    {
+      "id": "cache",
+      "text": "Cache invalidation removes outdated entries. A time to live limits how long cached data remains stale."
+    },
+    {
+      "id": "index",
+      "text": "An inverted index maps terms to document identifiers for keyword search and retrieval."
+    },
+    {
+      "id": "chunk",
+      "text": "Document chunking splits long passages into overlapping windows to preserve text near boundaries."
+    },
+    {
+      "id": "trace",
+      "text": "Distributed tracing links spans with trace identifiers to follow requests between services."
+    },
+    {
+      "id": "sql",
+      "text": "A database transaction uses commit or rollback to keep a set of operations atomic."
+    },
+    {
+      "id": "tls",
+      "text": "TLS certificate verification checks the server identity and trust chain before encrypted communication."
+    },
+    {
+      "id": "embedding",
+      "text": "Vector embeddings represent text as numeric vectors for similarity search; related concepts may share nearby vectors."
+    },
+    {
+      "id": "idempotency",
+      "text": "An idempotency key prevents duplicate writes when a client repeats a request after a timeout."
+    }
+  ],
+  "queries": [
+    {
+      "query": "refresh access token"
+    },
+    {
+      "query": "worker visibility timeout"
+    },
+    {
+      "query": "exponential backoff jitter"
+    },
+    {
+      "query": "token bucket bursts"
+    },
+    {
+      "query": "stale cache time to live"
+    },
+    {
+      "query": "keyword document index"
+    },
+    {
+      "query": "overlapping chunk boundaries"
+    },
+    {
+      "query": "trace identifiers services"
+    },
+    {
+      "query": "atomic commit rollback"
+    },
+    {
+      "query": "server certificate trust chain"
+    },
+    {
+      "query": "numeric vectors similarity"
+    },
+    {
+      "query": "duplicate writes timeout"
+    },
+    {
+      "query": "how to avoid double submission"
+    },
+    {
+      "query": "how to renew expired credentials"
+    },
+    {
+      "query": "request timeout retry"
+    },
+    {
+      "query": "tokens"
+    }
+  ]
+}
