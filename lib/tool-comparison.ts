@@ -21,7 +21,6 @@ export type ComparisonUiState = {
 
 export type ToolScoreMetrics = {
   price: number;
-  rating: number;
   versatility: number;
   beginner: number;
   serious: number;
@@ -172,8 +171,7 @@ function getScoringText(tool: Tool) {
 
 function getToolMetrics(tool: Tool): ToolScoreMetrics {
   const scoringText = getScoringText(tool);
-  // Missing ratings should not zero out a tool, so we use a neutral default.
-  const ratingScore = clamp(((tool.rating ?? 3.8) / 5) * 100);
+  // Legacy scores have no verified provenance; do not use them for ranking.
   const priceScore = PRICING_SCORES[tool.pricing.tier];
   const versatilityScore = clamp(
     tool.useCases.length * 14 + tool.tags.length * 6 + tool.alternatives.length * 5
@@ -189,16 +187,14 @@ function getToolMetrics(tool: Tool): ToolScoreMetrics {
       (tool.cons.length <= 2 ? 6 : 0)
   );
   const seriousScore = clamp(
-    ratingScore * 0.35 +
-      stabilityScore * 0.25 +
-      versatilityScore * 0.2 +
+    18 + stabilityScore * 0.35 +
+      versatilityScore * 0.3 +
       countCueMatches(scoringText, SERIOUS_POSITIVE_CUES) * 7 -
       countCueMatches(scoringText, SERIOUS_NEGATIVE_CUES) * 9
   );
 
   return {
     price: priceScore,
-    rating: ratingScore,
     versatility: versatilityScore,
     beginner: beginnerScore,
     serious: seriousScore,
@@ -210,46 +206,41 @@ function scoreToolForPriority(metrics: ToolScoreMetrics, priority: ComparisonPri
   // The weights stay intentionally simple so ranking is understandable and easy to tune.
   if (priority === "cost") {
     return (
-      metrics.price * 0.6 +
-      metrics.beginner * 0.15 +
-      metrics.rating * 0.15 +
+      metrics.price * 0.7 +
+      metrics.beginner * 0.2 +
       metrics.stability * 0.1
     );
   }
 
   if (priority === "beginners") {
     return (
-      metrics.beginner * 0.45 +
-      metrics.price * 0.2 +
-      metrics.rating * 0.2 +
-      metrics.versatility * 0.15
+      metrics.beginner * 0.55 +
+      metrics.price * 0.25 +
+      metrics.versatility * 0.2
     );
   }
 
   if (priority === "versatile") {
     return (
-      metrics.versatility * 0.55 +
-      metrics.rating * 0.2 +
-      metrics.serious * 0.15 +
-      metrics.beginner * 0.1
+      metrics.versatility * 0.65 +
+      metrics.serious * 0.2 +
+      metrics.beginner * 0.15
     );
   }
 
   if (priority === "serious") {
     return (
-      metrics.serious * 0.45 +
-      metrics.rating * 0.25 +
-      metrics.stability * 0.15 +
-      metrics.versatility * 0.15
+      metrics.serious * 0.55 +
+      metrics.stability * 0.2 +
+      metrics.versatility * 0.25
     );
   }
 
   return (
-    metrics.rating * 0.25 +
-    metrics.price * 0.2 +
-    metrics.versatility * 0.2 +
-    metrics.beginner * 0.2 +
-    metrics.serious * 0.15
+    metrics.price * 0.25 +
+    metrics.versatility * 0.25 +
+    metrics.beginner * 0.25 +
+    metrics.serious * 0.25
   );
 }
 
@@ -268,10 +259,6 @@ function getStrengthPhrases(tool: Tool, metrics: ToolScoreMetrics, priority: Com
     phrases.push("it keeps cost pressure low with a fully free tier");
   } else if (tool.pricing.tier === "freemium") {
     phrases.push("it offers a lower-friction freemium starting point");
-  }
-
-  if ((tool.rating ?? 0) >= 4.5) {
-    phrases.push("its rating is one of the stronger signals in this set");
   }
 
   if (tool.useCases.length >= 5) {
@@ -411,9 +398,10 @@ export function getToolComparisonResult(
   tools: Tool[],
   priority: ComparisonPriority
 ): ToolComparisonResult | null {
-  if (tools.length < 2) return null;
+  const unique = [...new Map(tools.map(tool => [tool.slug, tool])).values()];
+  if (unique.length < 2) return null;
 
-  const ranked = tools
+  const ranked = unique
     .map((tool) => {
       const metrics = getToolMetrics(tool);
       const score = scoreToolForPriority(metrics, priority);
@@ -427,22 +415,22 @@ export function getToolComparisonResult(
         watchOut: tool.cons[0] ?? null,
       } satisfies ToolComparisonRecommendation;
     })
-    .sort((left, right) => right.score - left.score);
+    .sort((left, right) => right.score - left.score || left.tool.slug.localeCompare(right.tool.slug));
 
   const winner = ranked[0];
   const runnerUp = ranked[1];
   const scoreGap = winner.score - runnerUp.score;
   const closeCall = scoreGap < 6;
   const confidenceNote = closeCall
-    ? "This is a close call. The builder sees a small edge, not a blowout."
-    : "The builder sees a clearer gap based on the current structured data.";
+    ? "The catalog signals are close; test both candidates. This is not measured performance or user satisfaction."
+    : "This is a heuristic based on catalog descriptions and pricing tiers, not measured performance or user satisfaction.";
 
   return {
     winner,
     ranked,
     closeCall,
-    editorialComparisons: getEditorialComparisonMatches(tools),
-    bestPages: getRelevantBestPages(tools),
+    editorialComparisons: getEditorialComparisonMatches(unique),
+    bestPages: getRelevantBestPages(unique),
     confidenceNote,
   };
 }
@@ -512,7 +500,7 @@ export function getPickerMatches(query: string, selectedSlugs: string[], limit =
 
   if (!normalizedQuery) {
     return [...candidates]
-      .sort((left, right) => (right.rating ?? 0) - (left.rating ?? 0))
+      .sort((left, right) => left.name.localeCompare(right.name) || left.slug.localeCompare(right.slug))
       .slice(0, limit);
   }
 
@@ -535,7 +523,7 @@ export function getPickerMatches(query: string, selectedSlugs: string[], limit =
       return { tool, score };
     })
     .filter((entry) => entry.score > 0)
-    .sort((left, right) => right.score - left.score || (right.tool.rating ?? 0) - (left.tool.rating ?? 0))
+    .sort((left, right) => right.score - left.score || left.tool.name.localeCompare(right.tool.name) || left.tool.slug.localeCompare(right.tool.slug))
     .slice(0, limit)
     .map((entry) => entry.tool);
 }

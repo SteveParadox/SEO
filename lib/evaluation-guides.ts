@@ -1,4 +1,5 @@
 // Documentation-based decision aids, not completed product benchmarks.
+export const EVALUATION_GUIDES_REVISED = "2026-12-08";
 export type EvaluationGuide = {
  heading:string; summary:string;
  choices:{name:string;fit:string;tradeoff:string}[];

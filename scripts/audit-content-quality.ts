@@ -5,6 +5,7 @@ import { EVALUATION_GUIDES } from "../lib/evaluation-guides";
 const flags: {url:string;reason:string}[]=[];
 const flag=(url:string,reason:string)=>flags.push({url,reason});
 const seen=new Map<string,string>();
+const seenPrompts=new Map<string,string>();
 function checkText(url:string,text:string){
  const normalized=text.toLowerCase().replace(/\s+/g," ").trim();
  if(!normalized){flag(url,"Missing summary");return;}
@@ -12,9 +13,10 @@ function checkText(url:string,text:string){
  if(previous&&previous!==url)flag(url,"Exact repeated summary: "+previous);else seen.set(normalized,url);
 }
 for(const t of DATA.tools){const url="/tools/"+t.slug;checkText(url,t.description);if(!t.officialUrl)flag(url,"Missing official URL");if(t.rating!==undefined||t.users)flag(url,"Legacy rating/popularity lacks explicit evidence field");}
-for(const p of DATA.prompts){const url="/prompts/"+p.slug;checkText(url,p.purpose);if(!p.prompt.trim())flag(url,"Missing usable prompt");}
+for(const p of DATA.prompts){const url="/prompts/"+p.slug;checkText(url,p.purpose);if(!p.prompt.trim())flag(url,"Missing usable prompt");else {const normalized=p.prompt.trim().replace(/\s+/g," ").toLowerCase();const previous=seenPrompts.get(normalized);if(previous&&previous!==url)flag(url,"Exact repeated prompt: "+previous);else seenPrompts.set(normalized,url);}}
 for(const u of DATA.updates){const url="/updates/"+u.slug;checkText(url,u.tldr);if(!u.sources?.length)flag(url,"No explicit primary references");}
 for(const c of DATA.collections)checkText("/collections/"+c.slug,c.description);
+for(const b of DATA.bestPages){const url="/best/"+b.slug;checkText(url,b.description);if(!b.picks.length)flag(url,"Missing resolved recommendation candidates");flag(url,"Review claims, ranking evidence and affiliate disclosures");}
 for(const c of DATA.comparisons){const url="/comparisons/"+c.slug;checkText(url,c.description);if(!EVALUATION_GUIDES["comparisons/"+c.slug])flag(url,"No new structured trial guide; inspect existing evidence");}
 for(const slug of getAlternativePageStaticSlugs())if(!EVALUATION_GUIDES["alternatives/"+slug])flag("/alternatives/"+slug,"Catalog-generated shortlist; review relevance and original value");
 for(const g of SEARCH_DEMAND_GUIDES){checkText("/guides/"+g.slug,g.description);if(!g.sources.length)flag("/guides/"+g.slug,"Missing references");}
