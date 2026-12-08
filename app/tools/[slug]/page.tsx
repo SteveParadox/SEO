@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const baseName = tool.name?.trim() || "Unnamed Tool";
   const baseDescription = (tool.description || tool.oneLiner)?.trim() || "AI tool information";
-  const title = `${baseName} review`;
+  const title = `${baseName}: features, use cases and alternatives`;
   const socialTitle = `${title} | Xavkit`;
   const description = baseDescription.slice(0, 160);
   const url = absoluteUrl(`/tools/${tool.slug}`);
@@ -170,22 +170,13 @@ export default async function ToolPage({ params }: PageProps) {
 
       <h1 className="mt-4 text-3xl font-semibold">{tool.name}</h1>
       <p className="mt-3 max-w-3xl text-muted-foreground">{tool.description}</p>
+      <p className="mt-2 text-sm text-muted-foreground">Catalog overview; not a hands-on review unless supported by a published test report. <Link className="underline" href="/editorial-policy">Editorial methodology</Link>.</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <SaveButton kind="tool" id={tool.id} className="rounded-xl" />
         <Badge variant="outline" className="rounded-full capitalize">
           {tool.pricing.tier}
         </Badge>
-        {tool.rating ? (
-          <Badge variant="outline" className="rounded-full">
-            Rated {tool.rating}/5
-          </Badge>
-        ) : null}
-        {tool.users ? (
-          <Badge variant="outline" className="rounded-full">
-            {tool.users}
-          </Badge>
-        ) : null}
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">

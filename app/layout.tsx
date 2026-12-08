@@ -8,6 +8,8 @@ import { INDEXABLE_ROBOTS, siteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 
 const ADSENSE_CLIENT_ID = "ca-pub-7847727460275515";
+// Explicit production opt-in only after provider review and consent setup.
+const adsenseEnabled = process.env.VERCEL_ENV === "production" && process.env.XAVKIT_ADSENSE_ENABLED === "true";
 const googleVerificationToken = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 const geistSans = Geist({
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
   // Optional: enter the verification token in Vercel to prove site ownership
   // to Google Search Console without changing any public page content.
   verification: googleVerificationToken ? { google: googleVerificationToken } : undefined,
+  other: { "google-adsense-account": ADSENSE_CLIENT_ID },
   openGraph: {
     siteName: "Xavkit",
     type: "website",
@@ -74,21 +77,13 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <head>
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="305394"
-          async
-          data-cfasync="false"
-        />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script
+        {adsenseEnabled ? <script
           id="google-adsense"
           async
           crossOrigin="anonymous"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-        />
+        /> : null}
         <JsonLd data={websiteSchema} />
         <div className="min-h-screen flex flex-col">
           <SiteHeader />

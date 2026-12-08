@@ -53,16 +53,6 @@ const ROWS: Array<{
     ),
   },
   {
-    key: "rating",
-    label: "Rating",
-    render: (tool) => (
-      <div className="space-y-1 text-sm">
-        <div className="font-medium">{tool.rating ? `${tool.rating.toFixed(1)} / 5` : "No rating listed"}</div>
-        {tool.users ? <p className="text-muted-foreground">{tool.users}</p> : null}
-      </div>
-    ),
-  },
-  {
     key: "one-liner",
     label: "Quick take",
     render: (tool) => <p className="text-sm leading-relaxed text-muted-foreground">{tool.oneLiner}</p>,

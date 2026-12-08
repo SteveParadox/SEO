@@ -9,6 +9,8 @@ export function SiteFooter() {
         </div>
 
         <nav className="flex flex-wrap items-center gap-4 text-sm">
+          <Link href="/about" className="text-muted-foreground transition hover:text-foreground">About</Link>
+          <Link href="/editorial-policy" className="text-muted-foreground transition hover:text-foreground">Editorial policy</Link>
           <Link href="/guides" className="text-muted-foreground transition hover:text-foreground">Guides</Link>
           <Link
             href="/ai-stack-builder"

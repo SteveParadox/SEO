@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SaveButton } from "@/components/save-button";
 import { TrackRecent } from "@/components/track-recent";
+import { EvaluationGuideSection } from "@/components/evaluation-guide";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -104,7 +105,8 @@ export default async function ComparisonPage({ params }: PageProps) {
         <SaveButton kind="comparison" id={cmp.id} className="rounded-xl" />
       </div>
 
-      {/* Intro section with all guidance (NEW) */}
+      <EvaluationGuideSection guideKey={`comparisons/${cmp.slug}`} />
+      <p className="mt-5 text-sm text-muted-foreground">This comparison is editorial guidance, not a verified benchmark. <Link href="/editorial-policy" className="underline">Review our methodology</Link>.</p>
       <div className="mt-8 max-w-3xl space-y-4 text-muted-foreground">
         {cmp.whenToUse ? (
           <div>

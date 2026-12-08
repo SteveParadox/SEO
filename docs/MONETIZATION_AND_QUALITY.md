@@ -1,0 +1,17 @@
+# Content quality and monetization remediation
+## Evidence (8 December 2026)
+Owner screenshots show 1.23k impressions, 3 clicks, 0.2% CTR, average position 32.3; 73 indexed / 78 excluded known URLs (39 noindex, 32 crawled not indexed, 4 not found, 3 redirect). AdSense reports Low-value content; ownership verified, site not Ready. These figures do not establish causation or guarantee approval.
+## Changes
+- Source-linked evaluation procedures and interactive worksheets for Linear alternatives, Streamlabs alternatives, Linear/Jira/Asana, React/Vue/Svelte and AI coding editors. No fabricated benchmarks or authors. Worksheet state is local to the page.
+- Add About and editorial policy, accurate advertising disclosure, sitemap and self-canonicals for trust pages. Remove unsupported ratings on detail and alternatives pages; other legacy catalog scores need provenance review.
+- Keep intentional utility noindex and redirects. Do not blindly index the 39 exclusions.
+- Add Google ads.txt using the existing publisher ID and account meta tag. Confirm the line against AdSense. Pause Monetag pending verification: previous layout used quge5.com/88/tag.min.js zone 305394; existing worker used 5gvci.com zone 12184202. Confirm which formats and zones belong to the account. Disable push/popunder in Monetag too. The worker retirement runs on browser update; old subscriptions may remain until then. Revoke notification permissions if needed. Restore only the actual provider-supplied configuration after consent and CSP review.
+- AdSense serving defaults OFF (including preview/local). Ownership meta and ads.txt remain available. Only after the site is Ready and applicable certified consent management is configured and tested, set XAVKIT_ADSENSE_ENABLED=true for Vercel production and redeploy. This flag is not a CMP or proof of approval. Start with nonintrusive Auto ads and dashboard page exclusions for utility/legal pages. Manual slots require real ad unit IDs; none invented.
+- Keep CSP. Inspect browser network and console for documented required ad origins, and authorize only exact origins. No wildcards or disabled CSP. Do not click your own ads.
+## Remaining work and review gate
+1. Export actual Search Console URLs for noindex, 404, redirect and crawled-not-indexed, plus queries/pages/positions. Map URLs to canonical pages; fix unexpected exclusions and broken internal links. Redirect only equivalent moved content.
+2. Run npm run audit:quality; this inventories source-level flags, not Google quality decisions. Review flagged content, stale pricing, unverified ratings and missing sources. Consolidate duplicates after checking search intent. Do not mass-publish filler.
+3. Run the published trials with actual versions, inputs, raw results and repeatable methodology before adding benchmark claims.
+4. Run npm run validate-seo, npm run validate-data, npm run typecheck, npm test, npm run build, npm run validate-seo:built with NEXT_PUBLIC_SITE_URL=https://xavkit.com. Check preview on mobile and desktop. Verify ads.txt, robots, sitemap, canonicals, links, worksheet and utility noindex. Ads must stay disabled on preview.
+5. Monitor impressions, CTR and indexing after deployment. Request indexing selectively for substantial improvements. Request AdSense review only after completing outstanding checks. Approval remains Google's decision.
+References: https://support.google.com/adsense/answer/12176698 ; https://support.google.com/adsense/answer/12171612 ; https://support.google.com/adsense/answer/12170222 .

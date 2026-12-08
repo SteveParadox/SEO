@@ -82,6 +82,8 @@ const publicRouteFiles = [
   "app/alternatives/page.tsx",
   "app/ai-stack-builder/page.tsx",
   "app/compare-tools/page.tsx",
+  "app/about/page.tsx",
+  "app/editorial-policy/page.tsx",
   "app/contact/page.tsx",
   "app/privacy/page.tsx",
   "app/terms/page.tsx",
@@ -205,7 +207,7 @@ if (process.argv.includes("--built")) {
 
   for (const route of ["/", "/tools", "/alternatives", "/prompts", "/prompts/topics",
     "/guides", "/updates", "/collections", "/comparisons", "/best", "/tags",
-    "/ai-stack-builder", "/compare-tools"]) {
+    "/ai-stack-builder", "/compare-tools", "/about", "/editorial-policy", "/contact", "/privacy", "/terms"]) {
     if (!routes.has(route)) errors.push(`Built sitemap omits ${route}.`);
   }
 }

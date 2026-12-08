@@ -20,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/comparisons") },
     { url: absoluteUrl("/best") },
     { url: absoluteUrl("/tags") },
+    { url: absoluteUrl("/about") },
+    { url: absoluteUrl("/editorial-policy") },
+    { url: absoluteUrl("/contact") },
+    { url: absoluteUrl("/privacy") },
+    { url: absoluteUrl("/terms") },
   ];
 
   const tools = DATA.tools.map((t) => ({
