@@ -11,10 +11,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/content.test.ts tests/search-demand-guides.test.ts tests/evaluation-guides.test.ts tests/labs.test.mjs tests/editorial-archive.test.ts",
+    "test": "tsx --test tests/content.test.ts tests/search-demand-guides.test.ts tests/evaluation-guides.test.ts tests/labs.test.mjs tests/editorial-archive.test.ts tests/advanced-labs.test.mjs",
     "discover-content": "tsx scripts/discover-content.ts",
     "audit:quality": "tsx scripts/audit-content-quality.ts",
-    "labs": "node scripts/run-labs.mjs"
+    "labs": "node scripts/run-labs.mjs",
+    "labs:advanced": "node scripts/run-advanced-labs.mjs"
   },
   "dependencies": {
     "@radix-ui/react-separator": "^1.1.8",

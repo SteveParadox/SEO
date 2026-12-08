@@ -393,32 +393,40 @@ export const updates: ModelUpdate[] = [
   },
 
   {
-    id: "u12",
-    slug: "context-window-wars-2026",
-    model: "Models",
-    headline: "Context windows are now absurdly long, but retrieval still matters.",
-    context: "Major models now support 200k-2M token context windows, but performance degrades with very long contexts. Retrieval-augmented generation (RAG) remains more reliable for large knowledge bases than stuffing everything into context.",
-    why: "Large context windows enable new use cases but don't eliminate the need for smart information retrieval. Models struggle with needle-in-haystack tasks in mega-contexts. Cost and latency scale with context size.",
-    commonMistakes: "Dumping entire codebases into context without organization. Assuming longer context means better results. Not testing retrieval quality before abandoning RAG. Ignoring cost implications of huge contexts.",
-    realWorldImpact: "Teams that thoughtfully use large contexts see productivity gains on document analysis. Teams that blindly stuff contexts report inconsistent results and cost surprises. RAG systems still outperform for knowledge retrieval at scale.",
-    whenToIgnore: "Applications with naturally bounded context needs. Cost-insensitive research work. Situations where retrieval complexity isn't worth it.",
-    whatChanged: [
-      "Context windows expanded to 200k-2M tokens across major providers",
-      "Performance degrades in middle regions of very long contexts",
-      "Cost and latency scale roughly linearly with context size",
+    "id": "u12",
+    "slug": "context-window-wars-2026",
+    "model": "Models",
+    "headline": "Context windows and retrieval: measure evidence coverage",
+    "tldr": "Long context and retrieval solve related but different problems. A large input allowance does not establish answer accuracy.",
+    "context": "Measure whether each required source appears in the assembled context, then separately grade answers against known evidence. Use the same source documents for both configurations.",
+    "why": "Compare full-context and retrieved-context runs on fixed questions, keeping the model, instructions and acceptance rubric constant. Record actual input tokens and latency.",
+    "realWorldImpact": "Test with the Xavkit retrieval and chunking experiments before running a model trial.",
+    "whatChanged": [
+      "Long context and retrieval solve related but different problems. A large input allowance does not establish answer accuracy.",
+      "Measure whether each required source appears in the assembled context, then separately grade answers against known evidence. Use the same source documents for both configurations."
     ],
-    whoItAffects: ["Developers building RAG systems", "Teams analyzing large documents", "Anyone considering ditching retrieval for huge contexts"],
-    whatToDoNow: [
-      "Test needle-in-haystack performance with your actual content",
-      "Calculate cost at scale before committing to large contexts",
-      "Keep using retrieval for knowledge bases unless testing proves otherwise",
-      "Organize long contexts with clear structure and navigation aids",
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u6"],
-    additionalResources: "Study context window performance benchmarks. Test your specific use case rather than trusting marketing materials.",
-    tldr: "Long contexts are impressive, but retrieval isn't obsolete yet.",
-    tags: ["models", "rag", "performance"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Test with the Xavkit retrieval and chunking experiments before running a model trial."
+    ],
+    "tags": [
+      "models",
+      "rag",
+      "performance"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI prompt caching",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+      },
+      {
+        "label": "Xavkit retrieval lab",
+        "url": "https://xavkit.com/labs/retrieval-benchmark"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
@@ -451,32 +459,40 @@ export const updates: ModelUpdate[] = [
   },
 
   {
-    id: "u14",
-    slug: "embedding-models-quality-leap",
-    model: "Embeddings",
-    headline: "Embedding models made a quiet quality leap (RAG got better).",
-    context: "New embedding models from OpenAI, Cohere, and open source show 15-30% improvement on retrieval benchmarks. Better semantic understanding means more accurate RAG systems with less prompt engineering.",
-    why: "Training focused on hard negatives and multilingual performance. Models better understand domain-specific terminology. Improvements compound in retrieval accuracy.",
-    commonMistakes: "Sticking with old embedding models out of inertia. Not re-evaluating retrieval quality after model updates. Assuming bigger models are always better for embeddings.",
-    realWorldImpact: "RAG systems report fewer irrelevant retrievals and better answer quality. Semantic search applications show improved user satisfaction. Cost per query decreased for some newer models.",
-    whenToIgnore: "Systems where retrieval quality is already sufficient. Applications where embeddings aren't the bottleneck. Situations where migration costs outweigh benefits.",
-    whatChanged: [
-      "New embedding models show 15-30% improvement on retrieval benchmarks",
-      "Better multilingual and domain-specific understanding",
-      "Some newer models are both better and cheaper than predecessors",
+    "id": "u14",
+    "slug": "embedding-models-quality-leap",
+    "model": "Embeddings",
+    "headline": "How to evaluate embedding models with relevance labels",
+    "tldr": "Choose embeddings using a fixed evaluation corpus and labeled retrieval queries rather than a generic quality claim.",
+    "context": "Vector similarity measures relatedness in a model-specific representation. A higher embedding dimension does not automatically establish retrieval quality.",
+    "why": "Generate document and query vectors for the same fixture with each model's recommended encoding procedure, then compare top-k hits and reciprocal rank.",
+    "realWorldImpact": "Use the embedding evaluator and extend the small fixture with representative, independently labeled production queries.",
+    "whatChanged": [
+      "Choose embeddings using a fixed evaluation corpus and labeled retrieval queries rather than a generic quality claim.",
+      "Vector similarity measures relatedness in a model-specific representation. A higher embedding dimension does not automatically establish retrieval quality."
     ],
-    whoItAffects: ["RAG builders", "Semantic search applications", "Anyone doing vector similarity matching"],
-    whatToDoNow: [
-      "Benchmark new embeddings on your actual retrieval tasks",
-      "Test migration on a subset before full re-embedding",
-      "Monitor retrieval quality metrics after switching",
-      "Consider domain-specific embeddings for specialized content",
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u12"],
-    additionalResources: "Review MTEB leaderboards for embedding quality. Test with your specific content and queries. Calculate re-embedding costs.",
-    tldr: "RAG quality improved quietly—test new embeddings on your content.",
-    tags: ["embeddings", "rag", "search"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Use the embedding evaluator and extend the small fixture with representative, independently labeled production queries."
+    ],
+    "tags": [
+      "embeddings",
+      "rag",
+      "search"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI embeddings",
+        "url": "https://developers.openai.com/api/docs/guides/embeddings"
+      },
+      {
+        "label": "Xavkit embedding evaluator",
+        "url": "https://xavkit.com/labs/embedding-evaluation"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
@@ -509,32 +525,44 @@ export const updates: ModelUpdate[] = [
   },
 
   {
-    id: "u16",
-    slug: "ai-costs-dropping-capabilities-rising",
-    model: "Economics",
-    headline: "AI costs keep dropping while capabilities rise (classic tech curve).",
-    context: "Per-token costs have dropped 60-80% across major providers over the past year while model capabilities improved. The trend mirrors historical computing cost curves and shows no signs of stopping.",
-    why: "Infrastructure optimization, competition, and improved training efficiency. Providers can afford lower margins to gain market share. Hardware improvements continue at pace.",
-    commonMistakes: "Designing around current costs without planning for further drops. Not periodically re-evaluating what's economically feasible. Sticking with inferior models purely for cost reasons.",
-    realWorldImpact: "Use cases that were cost-prohibitive six months ago are now viable. High-volume applications can upgrade to better models without budget increases. Experimentation costs decreased dramatically.",
-    whenToIgnore: "Applications where cost was never a constraint. Situations where switching costs exceed savings. Use cases where model selection depends on factors beyond economics.",
-    whatChanged: [
-      "Per-token costs dropped 60-80% while capabilities improved",
-      "Previously expensive use cases now economically viable",
-      "Competition driving continued price pressure",
+    "id": "u16",
+    "slug": "ai-costs-dropping-capabilities-rising",
+    "model": "Economics",
+    "headline": "Estimate inference costs from measured token usage",
+    "tldr": "Calculate spend from actual usage and provider rates; avoid assuming all model prices move in the same direction.",
+    "context": "Token billing can distinguish input, cached input and output. Eligibility and pricing for caching depend on the provider and model.",
+    "why": "Compare two configurations on the same completed tasks, including failed attempts, and enter actual billed token categories into a cost estimate.",
+    "realWorldImpact": "Use the cost calculator with current provider prices and verify the estimate against an invoice.",
+    "whatChanged": [
+      "Calculate spend from actual usage and provider rates; avoid assuming all model prices move in the same direction.",
+      "Token billing can distinguish input, cached input and output. Eligibility and pricing for caching depend on the provider and model."
     ],
-    whoItAffects: ["Budget-conscious builders", "High-volume applications", "Anyone who avoided AI due to cost"],
-    whatToDoNow: [
-      "Re-evaluate use cases you shelved as too expensive",
-      "Test upgrading to better models at new pricing",
-      "Build with assumption of continued cost decreases",
-      "Monitor provider pricing updates quarterly",
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u13"],
-    additionalResources: "Track historical pricing trends. Calculate cost sensitivity for your application. Model what's possible at projected future prices.",
-    tldr: "AI is getting better and cheaper—revisit what's now possible.",
-    tags: ["economics", "pricing", "strategy"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Use the cost calculator with current provider prices and verify the estimate against an invoice."
+    ],
+    "tags": [
+      "economics",
+      "pricing",
+      "strategy"
+    ],
+    "sources": [
+      {
+        "label": "OpenAI API pricing",
+        "url": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "label": "Prompt caching",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+      },
+      {
+        "label": "Xavkit cost calculator",
+        "url": "https://xavkit.com/labs/llm-cost-calculator"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
@@ -567,32 +595,36 @@ export const updates: ModelUpdate[] = [
   },
 
   {
-    id: "u18",
-    slug: "prompt-injection-defenses-maturing",
-    model: "Security",
-    headline: "Prompt injection defenses are maturing (but still not bulletproof).",
-    context: "Techniques for defending against prompt injection attacks have improved significantly. Input validation, output filtering, and model-level defenses reduce risk but don't eliminate it entirely.",
-    why: "Economic incentives to attack AI systems are increasing. Researchers developed better attack vectors and corresponding defenses. Providers implemented model-level protections.",
-    commonMistakes: "Assuming model improvements eliminate injection risks. Not separating user input from system instructions. Trusting user-provided content without validation. Skipping output verification.",
-    realWorldImpact: "Production systems implement defense-in-depth strategies. Financial and healthcare apps add extra validation layers. Security teams include prompt injection in threat models.",
-    whenToIgnore: "Low-stakes applications where manipulation has minimal consequences. Internal tools with trusted users. Heavily constrained systems where injection is impractical.",
-    whatChanged: [
-      "Model-level defenses improved but aren't perfect",
-      "Best practices documented and widely available",
-      "Architectural patterns for defense-in-depth established",
+    "id": "u18",
+    "slug": "prompt-injection-defenses-maturing",
+    "model": "Security",
+    "headline": "Test prompt-injection safeguards at tool boundaries",
+    "tldr": "Treat retrieved content as untrusted data; do not rely on an instruction alone to authorize sensitive actions.",
+    "context": "OWASP describes prompt injection as a risk inherent to current generative systems. Application-level authorization and least privilege reduce the consequences of incorrect model behavior.",
+    "why": "In an isolated test environment, provide synthetic retrieved text that requests an out-of-scope action. Confirm the tool layer refuses unauthorized operations regardless of model output.",
+    "realWorldImpact": "Separate permissions from model instructions, restrict tool scopes, require review for consequential actions, and log security decisions without secrets.",
+    "whatChanged": [
+      "Treat retrieved content as untrusted data; do not rely on an instruction alone to authorize sensitive actions.",
+      "OWASP describes prompt injection as a risk inherent to current generative systems. Application-level authorization and least privilege reduce the consequences of incorrect model behavior."
     ],
-    whoItAffects: ["Security teams", "Production AI builders", "Anyone handling user-generated content"],
-    whatToDoNow: [
-      "Separate system instructions from user content architecturally",
-      "Validate and sanitize all user inputs",
-      "Implement output verification for sensitive operations",
-      "Monitor for unusual behavior patterns",
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u9"],
-    additionalResources: "Study OWASP guidelines for LLM security. Test your system against known injection patterns. Implement layered defenses, not single points of failure.",
-    tldr: "Defenses improved but aren't magic—implement defense-in-depth.",
-    tags: ["security", "safety", "dev"],
-    updatedAtISO: "2026-01-24",
+    "whatToDoNow": [
+      "Separate permissions from model instructions, restrict tool scopes, require review for consequential actions, and log security decisions without secrets."
+    ],
+    "tags": [
+      "security",
+      "safety",
+      "dev"
+    ],
+    "sources": [
+      {
+        "label": "OWASP prompt injection guidance",
+        "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
 
   {
@@ -711,32 +743,40 @@ export const updates: ModelUpdate[] = [
   },
 
   {
-    id: "u23",
-    slug: "thin-taxonomy-pages-need-stricter-indexing-choices",
-    model: "Taxonomy",
-    headline: "Thin taxonomy pages need stricter index-or-not decisions.",
-    context: "Tag, category, and archive pages are still useful for navigation, but many of them are not strong enough to earn indexation by default. Sites that treat every taxonomy page as a destination often end up with large pools of low-value URLs.",
-    why: "Not every taxonomy page has enough unique value, content diversity, or demand to justify indexing. Search engines are better at ignoring thin archives, especially when they look templated and add little beyond links.",
-    commonMistakes: "Including every tag page in the sitemap. Assuming a page should be indexed just because it exists. Leaving archives with one or two weak items as crawl targets. Writing the same intro for every taxonomy page.",
-    realWorldImpact: "Publishers are becoming more selective: index stronger taxonomy hubs, improve them with editorial framing and richer internal paths, and leave weaker ones as navigational only. This improves crawl quality and reduces wasted attention on pages that were never likely to rank.",
-    whenToIgnore: "Large archives with strong demand and lots of varied content. Ecommerce categories with clear commercial intent. Topic hubs that genuinely help users navigate choices.",
-    whatChanged: [
-      "Taxonomy pages are being judged more strictly on standalone value",
-      "Editorialized topic hubs perform better than empty archives",
-      "Selective indexing is often healthier than blanket indexing"
+    "id": "u23",
+    "slug": "thin-taxonomy-pages-need-stricter-indexing-choices",
+    "model": "Taxonomy",
+    "headline": "Review thin taxonomy pages using actual content and search intent",
+    "tldr": "Choose indexing rules based on whether a page serves a distinct user task, not a fixed site-wide count.",
+    "context": "Google's SEO guidance prioritizes useful content and explains canonicalization for duplicate pages. A tag archive is not automatically useful or harmful because of its size.",
+    "why": "Review a sample of tag pages, check whether each adds navigation value or duplicates other pages, and verify actual index status in Search Console.",
+    "realWorldImpact": "Retain valuable hubs, consolidate equivalent pages where appropriate, and keep intentional noindex decisions consistent with the sitemap.",
+    "whatChanged": [
+      "Choose indexing rules based on whether a page serves a distinct user task, not a fixed site-wide count.",
+      "Google's SEO guidance prioritizes useful content and explains canonicalization for duplicate pages. A tag archive is not automatically useful or harmful because of its size."
     ],
-    whoItAffects: ["Directory sites", "Publishers", "Blog-heavy sites", "Anyone using tags and archives aggressively"],
-    whatToDoNow: [
-      "Review taxonomy pages by content count and usefulness",
-      "Noindex or omit weak archives from the sitemap",
-      "Improve stronger hubs with unique intros and related-topic guidance",
-      "Focus indexing effort on pages with real demand and breadth"
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u21", "u22"],
-    additionalResources: "Segment taxonomy pages by item count, intent clarity, and uniqueness. Treat taxonomies like products: some deserve improvement, some deserve restraint.",
-    tldr: "Taxonomy pages can help users, but only stronger ones should be pushed as indexable destinations.",
-    tags: ["seo", "taxonomy", "indexing"],
-    updatedAtISO: "2026-04-10",
+    "whatToDoNow": [
+      "Retain valuable hubs, consolidate equivalent pages where appropriate, and keep intentional noindex decisions consistent with the sitemap."
+    ],
+    "tags": [
+      "seo",
+      "taxonomy",
+      "indexing"
+    ],
+    "sources": [
+      {
+        "label": "Google SEO starter guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      },
+      {
+        "label": "Google canonicalization",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
   {
     id: "u24",
@@ -766,31 +806,41 @@ export const updates: ModelUpdate[] = [
     updatedAtISO: "2026-04-10",
   },
   {
-    id: "u25",
-    slug: "sites-are-merging-overlapping-pages-instead-of-chasing-long-tail",
-    model: "Publishing",
-    headline: "More sites are merging overlapping pages instead of endlessly chasing long-tail variations.",
-    context: "A growing number of content teams are consolidating similar pages into stronger, more complete assets instead of maintaining clusters of near-duplicate intent. This is showing up across niche sites, SaaS blogs, and tool directories.",
-    why: "Overlapping pages confuse crawlers, split internal authority, and create libraries full of URLs that are individually too weak to stand out. A stronger merged page often performs better than three thin pages targeting the same user need.",
-    commonMistakes: "Keeping duplicate pages because each has a slightly different keyword. Merging URLs without preserving the best material. Redirecting pages before deciding what the new canonical asset should become.",
-    realWorldImpact: "Editorial teams are spending more time on consolidation, refreshes, and page upgrading. Search Console cleanup becomes easier when the site has fewer low-signal URLs competing with each other.",
-    whenToIgnore: "When two pages genuinely serve different intents or audiences. Consolidation only helps when overlap is real.",
-    whatChanged: [
-      "Consolidation is becoming a more common response to weak content libraries",
-      "Template-level overlap is being treated as a structural problem, not just a keyword problem",
-      "Stronger merged pages often outperform scattered long-tail posts"
+    "id": "u25",
+    "slug": "sites-are-merging-overlapping-pages-instead-of-chasing-long-tail",
+    "model": "Publishing",
+    "headline": "Consolidate duplicate URLs without losing distinct content",
+    "tldr": "Inspect search intent and page equivalence before deciding whether to merge or redirect.",
+    "context": "Google describes canonical URLs as representative URLs for duplicate or very similar content. Canonicals are not a substitute for useful distinct pages.",
+    "why": "Compare overlapping URLs, inspect their content and query reports, retain distinct information, and map equivalent moved pages to a relevant destination.",
+    "realWorldImpact": "Verify redirects, internal links and sitemap URLs after changes; monitor affected pages without promising ranking improvements.",
+    "whatChanged": [
+      "Inspect search intent and page equivalence before deciding whether to merge or redirect.",
+      "Google describes canonical URLs as representative URLs for duplicate or very similar content. Canonicals are not a substitute for useful distinct pages."
     ],
-    whoItAffects: ["Publishers", "SEO teams", "Affiliate sites", "Tool directories"],
-    whatToDoNow: [
-      "Audit overlapping pages by user intent, not just keyword string",
-      "Merge weak variants into one stronger page when the intent is effectively the same",
-      "Use redirects and internal-link cleanup after consolidation"
+    "whoItAffects": [
+      "Developers and site operators evaluating this workflow"
     ],
-    relatedUpdates: ["u21", "u23"],
-    additionalResources: "Group pages by the job they do for the user. If multiple URLs solve the same problem weakly, that is often a merge opportunity rather than a publishing opportunity.",
-    tldr: "Fewer, stronger pages are often healthier than sprawling long-tail overlap.",
-    tags: ["seo", "content", "consolidation", "indexing"],
-    updatedAtISO: "2026-04-10",
+    "whatToDoNow": [
+      "Verify redirects, internal links and sitemap URLs after changes; monitor affected pages without promising ranking improvements."
+    ],
+    "tags": [
+      "seo",
+      "content",
+      "consolidation",
+      "indexing"
+    ],
+    "sources": [
+      {
+        "label": "Google canonicalization",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      },
+      {
+        "label": "Google SEO starter guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ],
+    "updatedAtISO": "2026-12-08"
   },
   {
     id: "u26",

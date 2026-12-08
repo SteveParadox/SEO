@@ -77,6 +77,13 @@ const publicRouteFiles = [
   "app/labs/page.tsx",
   "app/labs/retrieval-benchmark/page.tsx",
   "app/labs/chunk-overlap/page.tsx",
+  "app/labs/llm-cost-calculator/page.tsx",
+  "app/labs/hybrid-retrieval/page.tsx",
+  "app/labs/embedding-evaluation/page.tsx",
+  "app/labs/prompt-compression/page.tsx",
+  "app/labs/model-memory-calculator/page.tsx",
+  "app/labs/coding-assistant-benchmark/page.tsx",
+  "app/labs/rag-retrieval-latency/page.tsx",
   "app/updates/page.tsx",
   "app/collections/page.tsx",
   "app/comparisons/page.tsx",
@@ -147,7 +154,7 @@ const sitemapRoute = read("app/sitemap.ts");
 if (!sitemapRoute.includes('absoluteUrl("/guides")') || !sitemapRoute.includes("...guides,")) {
   errors.push("app/sitemap.ts must include the guide hub and detail URLs.");
 }
-for (const route of ["/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap"]) {
+for (const route of ["/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/labs/llm-cost-calculator", "/labs/hybrid-retrieval", "/labs/embedding-evaluation", "/labs/prompt-compression", "/labs/model-memory-calculator", "/labs/coding-assistant-benchmark", "/labs/rag-retrieval-latency"]) {
   if (!sitemapRoute.includes(`absoluteUrl("${route}")`)) errors.push(`app/sitemap.ts must include ${route}.`);
 }
 const utilityRoutes = ["/search", "/recent", "/saved", "/trending"];
@@ -212,7 +219,7 @@ if (process.argv.includes("--built")) {
   }
 
   for (const route of ["/", "/tools", "/alternatives", "/prompts", "/prompts/topics",
-    "/guides", "/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/updates", "/collections", "/comparisons", "/best", "/tags",
+    "/guides", "/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/labs/llm-cost-calculator", "/labs/hybrid-retrieval", "/labs/embedding-evaluation", "/labs/prompt-compression", "/labs/model-memory-calculator", "/labs/coding-assistant-benchmark", "/labs/rag-retrieval-latency", "/updates", "/collections", "/comparisons", "/best", "/tags",
     "/ai-stack-builder", "/compare-tools", "/about", "/editorial-policy", "/contact", "/privacy", "/terms"]) {
     if (!routes.has(route)) errors.push(`Built sitemap omits ${route}.`);
   }
