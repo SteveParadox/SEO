@@ -2,12 +2,18 @@
 // environment without credentials, network access or sensitive mounts.
 import {spawnSync} from "node:child_process";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {resolve} from "node:path";
+import {resolve,extname} from "node:path";
+import {statSync,realpathSync} from "node:fs";
 import {codingTasks} from "../lib/advanced-labs.mjs";
 const path=process.argv[2];
 if(!path){console.error("Usage: node scripts/coding-benchmark.mjs ./candidate.mjs");process.exit(2);}
+let candidate;
+try{candidate=realpathSync(resolve(path));if(extname(candidate)!==".mjs"||!statSync(candidate).isFile())throw Error("Expected .mjs file");}catch{console.error("Candidate must be an existing local .mjs file.");process.exit(2);}
 const worker=fileURLToPath(new URL("./coding-benchmark-worker.mjs",import.meta.url));
-const child=spawnSync(process.execPath,[worker,pathToFileURL(resolve(path)).href],{encoding:"utf8",timeout:15000,maxBuffer:256*1024,killSignal:"SIGKILL"});
+// Reduce accidental leakage through inherited environment variables. This is
+// NOT a sandbox: the process can still read files, spawn children and use network.
+const env=Object.fromEntries(["SystemRoot","WINDIR","TEMP","TMP","TMPDIR","LANG","LC_ALL"].flatMap(key=>process.env[key]===undefined?[]:[[key,process.env[key]]]));
+const child=spawnSync(process.execPath,[worker,pathToFileURL(candidate).href],{encoding:"utf8",timeout:15000,maxBuffer:256*1024,killSignal:"SIGKILL",env});
 if(child.error||child.signal||child.status!==0){
  console.error("Benchmark worker failed or exceeded its time/output limit; no score recorded.");
  process.exit(2);
