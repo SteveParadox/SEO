@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JsonLd } from "@/components/json-ld";
+import { EvaluationGuideSection } from "@/components/evaluation-guide";
 import {
   getAlternativePageDataBySlug,
   getAlternativePageStaticSlugs,
@@ -13,10 +14,6 @@ import { INDEXABLE_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/se
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-function formatRating(value?: number) {
-  return typeof value === "number" ? `${value.toFixed(1)}/5` : null;
-}
 
 export function generateStaticParams() {
   return getAlternativePageStaticSlugs().map((slug) => ({ slug }));
@@ -34,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const topNames = page.alternatives.slice(0, 3).map((item) => item.tool.name).join(", ");
-  const title = `Best alternatives to ${page.source.name} (2026)`;
+  const title = `${page.source.name} alternatives: compare workflow and trade-offs`;
   const socialTitle = `${title} | Xavkit`;
   const description = `Compare the best ${page.source.name} alternatives, including ${topNames}. See who should switch, who should stay, and which option fits your workflow.`;
   const url = absoluteUrl(`/alternatives/${page.source.slug}`);
@@ -163,6 +160,8 @@ export default async function AlternativesPage({ params }: PageProps) {
         ))}
       </div>
 
+      <EvaluationGuideSection guideKey={`alternatives/${page.source.slug}`} />
+      <p className="mt-5 text-sm text-muted-foreground">The shortlist uses catalog relationships and relevance signals, not controlled product tests or verified customer ratings. <Link href="/editorial-policy" className="underline">How we evaluate tools</Link>.</p>
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
         <Link
           href={`/tools/${page.source.slug}`}
@@ -196,18 +195,13 @@ export default async function AlternativesPage({ params }: PageProps) {
               <Badge variant="outline" className="rounded-full capitalize">
                 {page.source.pricing.tier}
               </Badge>
-              {formatRating(page.source.rating) ? (
-                <Badge variant="outline" className="rounded-full">
-                  Rated {formatRating(page.source.rating)}
-                </Badge>
-              ) : null}
             </div>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-base">Top alternative right now</CardTitle>
+            <CardTitle className="text-base">First catalog match</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
             <Link
@@ -222,7 +216,7 @@ export default async function AlternativesPage({ params }: PageProps) {
 
         <Card className="rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-base">Best next read</CardTitle>
+            <CardTitle className="text-base">Related reading</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
             {page.relatedComparisons[0] ? (
@@ -273,11 +267,6 @@ export default async function AlternativesPage({ params }: PageProps) {
                   <Badge variant="outline" className="rounded-full capitalize">
                     {item.tool.pricing.tier}
                   </Badge>
-                  {formatRating(item.tool.rating) ? (
-                    <Badge variant="outline" className="rounded-full">
-                      Rated {formatRating(item.tool.rating)}
-                    </Badge>
-                  ) : null}
                   {item.tool.tags.slice(0, 3).map((tag) => {
                     const tagSlug = encodeURIComponent(tag.trim().toLowerCase());
                     return (
@@ -338,7 +327,6 @@ export default async function AlternativesPage({ params }: PageProps) {
                 <th className="px-4 py-3 font-medium">Tool</th>
                 <th className="px-4 py-3 font-medium">Best fit</th>
                 <th className="px-4 py-3 font-medium">Pricing</th>
-                <th className="px-4 py-3 font-medium">Rating</th>
               </tr>
             </thead>
             <tbody>
@@ -354,9 +342,6 @@ export default async function AlternativesPage({ params }: PageProps) {
                   </td>
                   <td className="px-4 py-3 align-top capitalize text-muted-foreground">
                     {item.tool.pricing.tier}
-                  </td>
-                  <td className="px-4 py-3 align-top text-muted-foreground">
-                    {formatRating(item.tool.rating) ?? "Not listed"}
                   </td>
                 </tr>
               ))}

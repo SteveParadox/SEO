@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { INDEXABLE_ROBOTS } from "@/lib/seo";
+import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact | XavKit",
   description: "Get in touch with XavKit for questions, feedback, or corrections.",
+  alternates: { canonical: absoluteUrl("/contact") },
   robots: INDEXABLE_ROBOTS,
 };
 
@@ -44,7 +45,7 @@ export default function ContactPage() {
         <section>
           <h2 className="font-medium">How to reach us</h2>
           <p className="mt-2 text-muted-foreground">Send an email to:</p>
-          <p className="mt-1 font-medium">contact@xavkit.com</p>
+          <p className="mt-1 font-medium"><a className="underline" href="mailto:contact@xavkit.com">contact@xavkit.com</a></p>
           <p className="mt-2 text-muted-foreground">
             We review every message and reply when a response is needed.
           </p>

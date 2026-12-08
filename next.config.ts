@@ -23,11 +23,11 @@ const adSenseFrameOrigins = [
   "https://ep2.adtrafficquality.google",
 ];
 
-const thirdPartyAdScriptOrigins = ["https://quge5.com"];
+// Monetag is paused until formats, consent and required origins are reviewed.
 
 const scriptSourcePolicy = `script-src 'self' 'unsafe-inline'${
   process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"
-} ${[...adSenseOrigins, ...thirdPartyAdScriptOrigins].join(" ")}`;
+} ${adSenseOrigins.join(" ")}`;
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -55,6 +55,10 @@ const nextConfig: NextConfig = {
 
   // Security and performance headers
   headers: async () => [
+    {
+      source: "/sw.js",
+      headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+    },
     {
       source: "/:path*",
       headers: [

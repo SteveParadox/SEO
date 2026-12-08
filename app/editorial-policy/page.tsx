@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { absoluteUrl, INDEXABLE_ROBOTS } from "@/lib/seo";
+export const metadata: Metadata={title:"Editorial policy and evaluation methodology",description:"Xavkit's evidence standards, evaluation methods, corrections and advertising disclosures.",alternates:{canonical:absoluteUrl("/editorial-policy")},robots:INDEXABLE_ROBOTS};
+export default function EditorialPolicy(){return <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
+ <h1 className="text-3xl font-semibold">Editorial policy and evaluation methodology</h1>
+ <p>Our goal is to make software decisions more transparent. These standards apply to new and revised pages. Older catalog entries are being reviewed and may not yet meet every standard.</p>
+ <section className="space-y-2"><h2 className="text-xl font-semibold">Evidence and testing</h2><p>Documentation-based analysis identifies features, constraints and trade-offs from available references. A proposed trial is not a completed experiment. Hands-on test reports should include the date, versions, environment, inputs, procedure, measurements and limitations. Do not claim first-hand use or performance gains without evidence.</p></section>
+ <section className="space-y-2"><h2 className="text-xl font-semibold">Recommendations and rankings</h2><p>Catalog suggestions can use relationships, tags and editorial data. These indicate possible relevance, not validated universal rankings. Legacy numeric scores and popularity labels are not verified user reviews. Confirm pricing and availability with the vendor.</p></section>
+ <section className="space-y-2"><h2 className="text-xl font-semibold">AI assistance and updates</h2><p>AI assistance may be used in drafts and organization. It does not substitute for verification. New or revised articles should identify sources, distinguish examples from measured results and avoid invented quotations, ratings or dates.</p></section>
+ <section className="space-y-2"><h2 className="text-xl font-semibold">Advertising and affiliate links</h2><p>Xavkit may earn money through advertising or affiliate links. Compensation is not evidence of product quality. Mark commercial links and separate paid placements from editorial recommendations. Advertising must not interfere with navigation or mislead users into clicking.</p></section>
+ <section className="space-y-2"><h2 className="text-xl font-semibold">Corrections</h2><p>Report factual errors, outdated prices, missing disclosures or broken links to <a className="underline" href="mailto:contact@xavkit.com">contact@xavkit.com</a>. Include the affected page and supporting evidence. We aim to review material errors and document significant changes.</p></section>
+ <Link className="underline" href="/about">About Xavkit</Link>
+ </div>;}

@@ -4,6 +4,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { getAlternativePageStaticSlugs } from "@/lib/alternatives";
 import { PROMPT_TOPICS } from "@/lib/prompt-topics";
 import { SEARCH_DEMAND_GUIDES } from "@/lib/content/search-demand-guides";
+import { evaluationGuide, EVALUATION_GUIDES_REVISED } from "@/lib/evaluation-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -20,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/comparisons") },
     { url: absoluteUrl("/best") },
     { url: absoluteUrl("/tags") },
+    { url: absoluteUrl("/about") },
+    { url: absoluteUrl("/editorial-policy") },
+    { url: absoluteUrl("/contact") },
+    { url: absoluteUrl("/privacy") },
+    { url: absoluteUrl("/terms") },
   ];
 
   const tools = DATA.tools.map((t) => ({
@@ -54,11 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const comparisons = DATA.comparisons.map((c) => ({
     url: absoluteUrl(`/comparisons/${c.slug}`),
-    lastModified: new Date(c.updatedAtISO),
+    lastModified: new Date(evaluationGuide(`comparisons/${c.slug}`) && EVALUATION_GUIDES_REVISED > c.updatedAtISO ? EVALUATION_GUIDES_REVISED : c.updatedAtISO),
   }));
 
   const alternatives = getAlternativePageStaticSlugs().map((slug) => ({
     url: absoluteUrl(`/alternatives/${slug}`),
+    ...(evaluationGuide(`alternatives/${slug}`) ? { lastModified: new Date(EVALUATION_GUIDES_REVISED) } : {}),
   }));
 
   const bestPages = DATA.bestPages.map((b) => ({

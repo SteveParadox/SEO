@@ -159,7 +159,7 @@ export function ToolComparisonBuilder() {
               <CardDescription className="mt-2 text-sm leading-relaxed">
                 Pick any two or three tools, then switch the priority to see which option
                 looks strongest for your goals. The recommendation only uses existing
-                tool-page data such as pricing, ratings, use cases, tags, pros, and cons.
+                tool-page data such as pricing tiers, use cases, tags, pros, and cons. These are catalog signals, not test results.
               </CardDescription>
             </div>
 
@@ -221,11 +221,6 @@ export function ToolComparisonBuilder() {
                         <Badge variant="outline" className="rounded-full">
                           {formatPricingTier(tool.pricing.tier)}
                         </Badge>
-                        {tool.rating ? (
-                          <Badge variant="outline" className="rounded-full">
-                            {tool.rating.toFixed(1)} / 5
-                          </Badge>
-                        ) : null}
                         {tool.tags.slice(0, 2).map((tag) => (
                           <Badge key={`${tool.slug}-${tag}`} variant="secondary" className="rounded-full">
                             {tag}
@@ -347,12 +342,6 @@ export function ToolComparisonBuilder() {
                             <div className="text-base font-semibold">{tool.name}</div>
                             <p className="mt-1 text-sm text-muted-foreground">{tool.oneLiner}</p>
                           </div>
-
-                          {tool.rating ? (
-                            <Badge variant="outline" className="rounded-full">
-                              {tool.rating.toFixed(1)}
-                            </Badge>
-                          ) : null}
                         </div>
 
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -411,7 +400,7 @@ export function ToolComparisonBuilder() {
               Add two tools to unlock the full comparison
             </div>
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              Once you have at least two picks, this builder will recommend a winner for
+              Once you have at least two picks, this builder will suggest a catalog match for
               your selected priority, lay out the tradeoffs side by side, and surface any
               editorial comparisons or best lists that match the same decision.
             </p>
@@ -435,10 +424,10 @@ export function ToolComparisonBuilder() {
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="max-w-3xl">
                   <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                    Best for me
+                    Catalog match
                   </div>
                   <CardTitle className="mt-2 text-2xl">
-                    {comparisonResult.winner.tool.name} is the current winner for {priorityLabel.toLowerCase()}
+                    {comparisonResult.winner.tool.name} is a catalog match for {priorityLabel.toLowerCase()}
                   </CardTitle>
                   <CardDescription className="mt-2 text-sm leading-relaxed">
                     {comparisonResult.winner.rationale} {comparisonResult.confidenceNote}
@@ -448,7 +437,7 @@ export function ToolComparisonBuilder() {
                 <div className="rounded-2xl border bg-background/80 px-4 py-3 text-sm shadow-sm">
                   <div className="font-medium">What this is based on</div>
                   <div className="mt-2 text-muted-foreground">
-                    Pricing, ratings, use-case breadth, tags, listed pros, and listed tradeoffs.
+                    Pricing tiers, use-case breadth, tags and listed tradeoffs. Not measured performance, verified reviews or actual total cost.
                   </div>
                 </div>
               </div>
@@ -465,13 +454,13 @@ export function ToolComparisonBuilder() {
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        {index === 0 ? "Recommended" : `Option ${index + 1}`}
+                        {index === 0 ? "First catalog match" : `Option ${index + 1}`}
                       </div>
                       <div className="mt-1 text-lg font-semibold">{entry.tool.name}</div>
                     </div>
 
                     <Badge variant={index === 0 ? "default" : "secondary"} className="rounded-full">
-                      Score {Math.round(entry.score)}
+                      Fit heuristic {Math.round(entry.score)}
                     </Badge>
                   </div>
 
@@ -481,7 +470,7 @@ export function ToolComparisonBuilder() {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button asChild variant="outline" className="rounded-full">
-                      <Link href={`/tools/${entry.tool.slug}`}>Read tool review</Link>
+                      <Link href={`/tools/${entry.tool.slug}`}>Read tool overview</Link>
                     </Button>
                     <SaveButton kind="tool" id={entry.tool.id} className="rounded-full" />
                   </div>

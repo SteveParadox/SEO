@@ -8,6 +8,8 @@ import { INDEXABLE_ROBOTS, siteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 
 const ADSENSE_CLIENT_ID = "ca-pub-7847727460275515";
+// Explicit production opt-in only after provider review and consent setup.
+const adsenseEnabled = process.env.VERCEL_ENV === "production" && siteUrl() === "https://xavkit.com" && process.env.XAVKIT_ADSENSE_ENABLED === "true" && process.env.XAVKIT_ADSENSE_CONSENT_READY === "true";
 const googleVerificationToken = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 const geistSans = Geist({
@@ -31,11 +33,12 @@ export const metadata: Metadata = {
     template: "%s — Xavkit",
   },
   description:
-    "Discover vetted AI tools, effective prompts, and significant model updates. Updated when new information has been verified.",
+    "Explore software overviews, practical prompts, comparisons and model updates. Check sources and trial candidates against your requirements.",
   robots: INDEXABLE_ROBOTS,
   // Optional: enter the verification token in Vercel to prove site ownership
   // to Google Search Console without changing any public page content.
   verification: googleVerificationToken ? { google: googleVerificationToken } : undefined,
+  other: { "google-adsense-account": ADSENSE_CLIENT_ID },
   openGraph: {
     siteName: "Xavkit",
     type: "website",
@@ -64,7 +67,7 @@ export default function RootLayout({
     name: "Xavkit",
     url: siteUrl(),
     description:
-      "Discover vetted AI tools, effective prompts, and important model updates with practical guidance.",
+      "Explore software overviews, prompts, comparisons and practical evaluation guides.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${siteUrl()}/search?q={search_term_string}`,
@@ -74,21 +77,13 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <head>
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="305394"
-          async
-          data-cfasync="false"
-        />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script
+        {adsenseEnabled ? <script
           id="google-adsense"
           async
           crossOrigin="anonymous"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-        />
+        /> : null}
         <JsonLd data={websiteSchema} />
         <div className="min-h-screen flex flex-col">
           <SiteHeader />

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { INDEXABLE_ROBOTS } from "@/lib/seo";
+import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Xavkit",
   description: "How Xavkit collects, uses, and protects your information.",
+  alternates: { canonical: absoluteUrl("/privacy") },
   robots: INDEXABLE_ROBOTS,
 };
 
@@ -12,7 +13,7 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl px-4 py-12">
       <h1 className="text-3xl font-semibold">Privacy Policy</h1>
       <p className="mt-4 text-muted-foreground">
-        Last updated: January 2026
+        Last updated: December 2026
       </p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed">
@@ -46,16 +47,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-medium">Cookies and tracking</h2>
           <p className="mt-2 text-muted-foreground">
-            We may use lightweight analytics tools. We do not sell personal data
-            or run invasive third-party trackers.
+            We use Vercel Analytics and local browser storage for saved and recently viewed items. When advertising is enabled, providers may use cookies, identifiers, IP addresses or similar technologies to deliver and measure ads, subject to applicable consent requirements.
           </p>
         </section>
 
         <section>
           <h2 className="font-medium">Third-party services</h2>
           <p className="mt-2 text-muted-foreground">
-            Xavkit may link to external tools and services. We are not
-            responsible for their privacy practices.
+            Xavkit may link to external services. Google AdSense may serve advertising when enabled. See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a> and <a className="underline" href="https://myadcenter.google.com/">Google ad controls</a>. Monetag was previously integrated; its advertising script and push worker are paused during review. Existing notification permissions can be revoked in browser settings.
           </p>
         </section>
 
@@ -63,7 +62,7 @@ export default function PrivacyPage() {
           <h2 className="font-medium">Your choices</h2>
           <p className="mt-2 text-muted-foreground">
             You can use this site without creating an account. You may block
-            cookies via your browser settings at any time.
+            cookies via browser settings at any time. Where required, advertising consent choices must be offered before serving ads. Contact us if you cannot access the available privacy controls.
           </p>
         </section>
 

@@ -39,7 +39,7 @@ export default function ToolsIndexClient() {
   const [query, setQuery] = React.useState("");
   const [pricing, setPricing] = React.useState<"all" | "free" | "freemium" | "paid">("all");
   const [activeTag, setActiveTag] = React.useState<string>("all");
-  const [sortBy, setSortBy] = React.useState<"recent" | "rating" | "name">("recent");
+  const [sortBy, setSortBy] = React.useState<"recent" | "name">("recent");
   const deferredQuery = React.useDeferredValue(query);
 
   const sortedTools = React.useMemo(
@@ -80,10 +80,6 @@ export default function ToolsIndexClient() {
         return a.name.localeCompare(b.name);
       }
 
-      if (sortBy === "rating") {
-        return (b.rating ?? 0) - (a.rating ?? 0) || a.name.localeCompare(b.name);
-      }
-
       return new Date(b.updatedAtISO).getTime() - new Date(a.updatedAtISO).getTime();
     });
   }, [activeTag, deferredQuery, pricing, sortBy, sortedTools]);
@@ -117,7 +113,7 @@ export default function ToolsIndexClient() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {(["recent", "rating", "name"] as const).map((value) => (
+              {(["recent", "name"] as const).map((value) => (
                 <Button
                   key={value}
                   type="button"
@@ -127,9 +123,7 @@ export default function ToolsIndexClient() {
                 >
                   {value === "recent"
                     ? "Newest first"
-                    : value === "rating"
-                      ? "Top rated"
-                      : "Name A-Z"}
+                    : "Name A-Z"}
                 </Button>
               ))}
             </div>
@@ -235,8 +229,6 @@ export default function ToolsIndexClient() {
                 <Badge variant="outline" className="rounded-full capitalize">
                   {tool.pricing.tier}
                 </Badge>
-                {tool.rating ? <span>{tool.rating}/5</span> : null}
-                {tool.users ? <span>{tool.users}</span> : null}
                 <span>Updated {formatUpdated(tool.updatedAtISO)}</span>
               </div>
 

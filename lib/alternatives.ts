@@ -240,7 +240,6 @@ function scoreCandidate(
   score += comparisons.length * 5;
   score += bestPages.length * 4;
   score += richerToolSignal;
-  score += Math.round((candidate.rating ?? 0) * 2);
 
   if (pricingRank(candidate.pricing.tier) < pricingRank(source.pricing.tier)) {
     score += 8;
@@ -248,8 +247,6 @@ function scoreCandidate(
     score += 4;
   }
 
-  if (candidate.users === "Popular") score += 2;
-  if (candidate.users === "Growing") score += 1;
 
   return {
     score,
@@ -294,7 +291,7 @@ function pickDecisionAlternative(
   scoreFn: (item: RankedAlternative) => number,
   usedIds: Set<string>
 ) {
-  const sorted = [...alternatives].sort((a, b) => scoreFn(b) - scoreFn(a));
+  const sorted = [...alternatives].sort((a, b) => scoreFn(b) - scoreFn(a) || a.tool.slug.localeCompare(b.tool.slug));
   return sorted.find((item) => !usedIds.has(item.tool.id)) ?? sorted[0] ?? null;
 }
 
@@ -304,7 +301,6 @@ function buildDecisionPicks(source: Tool, alternatives: RankedAlternative[]) {
   const beginner = pickDecisionAlternative(
     alternatives,
     (item) =>
-      (item.tool.rating ?? 0) * 3 +
       (item.tool.pricing.tier === "free" ? 7 : item.tool.pricing.tier === "freemium" ? 4 : 1) +
       Math.min(item.tool.useCases.length, 4) -
       item.tool.cons.length * 0.5,
@@ -317,8 +313,7 @@ function buildDecisionPicks(source: Tool, alternatives: RankedAlternative[]) {
     alternatives,
     (item) =>
       (item.tool.pricing.tier === "free" ? 12 : item.tool.pricing.tier === "freemium" ? 8 : 1) +
-      (pricingRank(source.pricing.tier) > pricingRank(item.tool.pricing.tier) ? 5 : 0) +
-      (item.tool.rating ?? 0) * 2,
+      (pricingRank(source.pricing.tier) > pricingRank(item.tool.pricing.tier) ? 5 : 0),
     usedIds
   );
 
@@ -345,21 +340,21 @@ function buildDecisionPicks(source: Tool, alternatives: RankedAlternative[]) {
 
   return {
     beginnerPick: toDecisionPick(
-      "Best alternative for beginners",
+      "Catalog pick to investigate for beginners",
       beginner,
       beginner
-        ? `${beginner.tool.name} is the easiest starting point here because it combines a ${pricingLabel(beginner.tool.pricing.tier)} path with broad use cases like ${joinList(beginner.tool.useCases.slice(0, 2))}.`
+        ? `${beginner.tool.name} may be worth evaluating because the catalog lists a ${pricingLabel(beginner.tool.pricing.tier)} path with broad use cases like ${joinList(beginner.tool.useCases.slice(0, 2))}.`
         : ""
     ),
     budgetPick: toDecisionPick(
-      "Best alternative for budget-conscious users",
+      "Catalog pick to investigate for a lower-cost start",
       budget,
       budget
-        ? `${budget.tool.name} is the strongest value pick if price matters first. Its ${pricingLabel(budget.tool.pricing.tier)} model is easier to try without giving up category coverage.`
+        ? `${budget.tool.name} may be worth evaluating if entry cost matters. Its ${pricingLabel(budget.tool.pricing.tier)} model is easier to try without giving up category coverage.`
         : ""
     ),
     powerPick: toDecisionPick(
-      "Best alternative for power users",
+      "Catalog pick to investigate for broader workflows",
       power,
       power
         ? `${power.tool.name} stands out when breadth matters most, with strengths in ${joinList(power.tool.useCases.slice(0, 2))} and a deeper upside around ${joinList(power.tool.pros.slice(0, 2).map(lowerFirst))}.`
@@ -492,7 +487,7 @@ function buildFaq(
     {
       q: `Which ${source.name} alternative is best for beginners?`,
       a: beginnerPick
-        ? `${beginnerPick.alternative.tool.name} is the easiest place to start because it pairs a ${pricingLabel(
+        ? `${beginnerPick.alternative.tool.name} may be a starting point because the catalog lists a ${pricingLabel(
             beginnerPick.alternative.tool.pricing.tier
           )} entry point with broader everyday use cases.`
         : `The beginner-friendly answer depends on your workflow, but lower-friction pricing and broader use cases usually win.`,
@@ -625,7 +620,7 @@ export function getAlternativePageDataBySlug(slug: string): AlternativePageData 
           entry.sharedTags.length > 0 ||
           entry.score >= 38)
     )
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || a.tool.slug.localeCompare(b.tool.slug))
     .slice(0, MAX_ALTERNATIVES);
 
   if (alternatives.length < MIN_ALTERNATIVES) {
