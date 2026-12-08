@@ -147,6 +147,9 @@ const sitemapRoute = read("app/sitemap.ts");
 if (!sitemapRoute.includes('absoluteUrl("/guides")') || !sitemapRoute.includes("...guides,")) {
   errors.push("app/sitemap.ts must include the guide hub and detail URLs.");
 }
+for (const route of ["/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap"]) {
+  if (!sitemapRoute.includes(`absoluteUrl("${route}")`)) errors.push(`app/sitemap.ts must include ${route}.`);
+}
 const utilityRoutes = ["/search", "/recent", "/saved", "/trending"];
 for (const route of utilityRoutes) {
   if (sitemapRoute.includes(`absoluteUrl("${route}")`) || sitemapRoute.includes(`absoluteUrl('${route}')`)) {
@@ -194,9 +197,9 @@ if (process.argv.includes("--built")) {
     if (canonical !== url && !(route === "/" && canonical === expectedOrigin)) {
       errors.push(`Built sitemap page ${route} must declare its sitemap URL as canonical.`);
     }
-    const isPreviewGuide = process.env.VERCEL_ENV === "preview" &&
-      (route === "/guides" || route.startsWith("/guides/"));
-    if (!isPreviewGuide && /<meta name="robots" content="[^"]*noindex/i.test(html)) {
+    const isPreviewOnlyNoindex = process.env.VERCEL_ENV === "preview" &&
+      (route === "/guides" || route.startsWith("/guides/") || route === "/labs" || route.startsWith("/labs/"));
+    if (!isPreviewOnlyNoindex && /<meta name="robots" content="[^"]*noindex/i.test(html)) {
       errors.push(`Built sitemap page ${route} emits a noindex robots meta tag.`);
     }
   }
@@ -209,7 +212,7 @@ if (process.argv.includes("--built")) {
   }
 
   for (const route of ["/", "/tools", "/alternatives", "/prompts", "/prompts/topics",
-    "/guides", "/updates", "/collections", "/comparisons", "/best", "/tags",
+    "/guides", "/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/updates", "/collections", "/comparisons", "/best", "/tags",
     "/ai-stack-builder", "/compare-tools", "/about", "/editorial-policy", "/contact", "/privacy", "/terms"]) {
     if (!routes.has(route)) errors.push(`Built sitemap omits ${route}.`);
   }

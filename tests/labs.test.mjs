@@ -28,3 +28,20 @@ test("coverage agrees with exhaustive reference for small fixtures",()=>{
   assert.equal(chunkCoverage(n,size,o,span).covered,expected);
  }
 });
+
+test("reject invalid evaluation inputs rather than publishing misleading metrics",()=>{
+ assert.throws(()=>retrievalBenchmark(documents,[]));
+ assert.throws(()=>retrievalBenchmark(documents,[{query:"token",expected:"missing"}]));
+ assert.throws(()=>retrievalBenchmark(documents,[{query:"token",expected:"auth"},{query:"TOKEN!",expected:"rate"}]));
+ assert.throws(()=>rank("token",[documents[0],documents[0]],"bm25"));
+ assert.throws(()=>rank("token",[],"bm25"));
+ assert.throws(()=>rank("token",[{id:"empty",text:"  "}],"overlap"));
+ assert.throws(()=>rank("token",documents,"unknown"));
+});
+test("positive and negative controls isolate phrase behavior without altering the benchmark fixture",()=>{
+ for(const method of ["phrase","overlap","bm25"]){
+  assert.equal(rank("visibility timeout",documents,method)[0].id,"queue");
+  assert.deepEqual(rank("unfindablexyz",documents,method),[]);
+ }
+ assert.deepEqual(rank("rate",[{id:"partial",text:"corporate"}],"phrase"),[]);
+});

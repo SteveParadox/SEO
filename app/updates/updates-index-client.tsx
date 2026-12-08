@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { DATA } from "@/lib/data";
+import { PUBLIC_UPDATES } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,7 +22,7 @@ function formatUpdated(iso: string) {
 function getTopUpdateTags() {
   const counts = new Map<string, number>();
 
-  for (const update of DATA.updates) {
+  for (const update of PUBLIC_UPDATES) {
     for (const tag of update.tags) {
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
@@ -37,7 +37,7 @@ function getTopUpdateTags() {
 function getTopModels() {
   const counts = new Map<string, number>();
 
-  for (const update of DATA.updates) {
+  for (const update of PUBLIC_UPDATES) {
     counts.set(update.model, (counts.get(update.model) ?? 0) + 1);
   }
 
@@ -61,7 +61,7 @@ export default function UpdatesIndexClient() {
   const filteredUpdates = React.useMemo(() => {
     const normalizedQuery = deferredQuery.trim().toLowerCase();
 
-    const matches = DATA.updates.filter((update) => {
+    const matches = PUBLIC_UPDATES.filter((update) => {
       const haystack = [
         update.model,
         update.headline,

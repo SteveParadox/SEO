@@ -17,3 +17,8 @@ Run npm ci, npm test, npm run audit:quality, npm run validate-seo, npm run valid
 
 ## Executed verification
 Node.js 22.16.0: all four isolated Labs regression tests passed, including exhaustive small-fixture coverage and token-boundary behavior. The generated raw result file matched the staged Git blob exactly. Full repository build, lint, typecheck, editorial archive integration tests and browser tests remain unverified locally (repository checkout unavailable in this environment).
+
+## Follow-up review
+Archive records remain addressable but are excluded from public discovery, related updates, search, home feed, collection picks and tag counts. Empty collections are noindex and omitted from the sitemap. Existing saved-item identity is retained. Preview-only noindex for Labs is recognized by the built SEO validator; production still requires indexable Lab pages. Invalid/duplicate retrieval inputs fail explicitly; positive/negative controls are separate from the original fixture. The original results are unchanged. New tests require execution; no full CI success claimed.
+
+Follow-up verification: all six Labs regression cases passed against the exact staged JavaScript source in a V8 assertion harness, with the committed raw results matching exactly. This was not an execution of the Node test runner. Archive integration tests, full lint/typecheck/build and browser behavior remain unverified. The previous quality check failed; its detailed steps were unavailable. Do not infer CI success from the isolated results.

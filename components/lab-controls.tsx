@@ -31,6 +31,7 @@ export function ChunkExplorer(){
     <div className="rounded-lg border p-3"><p className="text-sm">Stored words</p><strong className="text-xl">{result.stored}</strong></div>
     <div className="rounded-lg border p-3"><p className="text-sm">Extra word copies</p><strong className="text-xl">{result.duplicate}</strong><p className="text-xs">{(100*result.duplicate/result.length).toFixed(1)}% overhead</p></div>
   </div>
+  <button type="button" className="rounded-lg border px-4 py-2 text-sm" onClick={()=>{setSize(64);setOverlap(8);setSpan(8);}}>Reset experiment</button>
   <p className="text-sm text-muted-foreground">Fixed 512-word document, every possible answer position tested. Coverage measures whether one window contains the entire answer, not whether a retriever will find it.</p>
  </section>;
 }

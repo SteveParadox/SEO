@@ -26,7 +26,7 @@ import { highIntentExpansionPrompts } from "@/lib/content/high-intent-expansion"
 // saved items and collection references. Do not expose unsupported assertions
 // through lists, search, metadata or article bodies while review is pending.
 export function publicUpdate(update: ModelUpdate): ModelUpdate {
-  if (update.sources?.length) return update;
+  if (!update.archived && update.sources?.length) return update;
   return {
     id: update.id, slug: update.slug, model: update.model,
     headline: "Archived update: " + update.slug.replace(/-/g, " "),
@@ -47,6 +47,9 @@ export const DATA: DataBundle & { bestPages: BestPage[] } = {
   comparisons,
   bestPages: [...BEST_PAGES, ...searchIntentBestPages],
 } as const;
+
+/** Only reviewed records participate in discovery; archive URLs remain resolvable. */
+export const PUBLIC_UPDATES = DATA.updates.filter(update => !update.archived);
 
 // ---- Slug lookups ----
 function normalizeSlug(slug: string) {
@@ -91,7 +94,7 @@ export function resolveCollectionItems(col: { items: { kind: "tool" | "prompt" |
     .map((ref) => {
       if (ref.kind === "tool") return { kind: "tool" as const, item: DATA.tools.find((t) => t.id === ref.id) };
       if (ref.kind === "prompt") return { kind: "prompt" as const, item: DATA.prompts.find((p) => p.id === ref.id) };
-      return { kind: "update" as const, item: DATA.updates.find((u) => u.id === ref.id) };
+      return { kind: "update" as const, item: PUBLIC_UPDATES.find((u) => u.id === ref.id) };
     })
     .filter((x) => x.item);
 }
@@ -140,7 +143,7 @@ export function getRelatedTools(idOrSlug: string, limit = 6) {
 export function getRelatedUpdates(idOrSlug: string, limit = 6) {
   const u = findByIdOrSlug(DATA.updates, idOrSlug);
   if (!u) return [];
-  return relatedByTags(DATA.updates, u, limit);
+  return u.archived ? [] : relatedByTags(PUBLIC_UPDATES, u, limit);
 }
 
 export function getRelatedCollections(collectionId: string, limit = 6): Collection[] {
@@ -261,7 +264,7 @@ export function getUnifiedIndex(): UnifiedItem[] {
     })
   );
 
-  DATA.updates.forEach((u) =>
+  PUBLIC_UPDATES.forEach((u) =>
     idx.push({
       kind: "update",
       id: u.id,
@@ -313,12 +316,18 @@ export function getUnifiedIndex(): UnifiedItem[] {
   return idx;
 }
 
+function archivedUnified(update: ModelUpdate | undefined): UnifiedItem | null {
+  if (!update?.archived) return null;
+  return {kind:"update",id:update.id,slug:update.slug,title:update.headline,subtitle:update.tldr,tags:[],updatedAtISO:update.updatedAtISO};
+}
 export function getUnifiedItem(kind: UnifiedKind, id: string) {
-  return getUnifiedIndex().find((item) => item.kind === kind && item.id === id) ?? null;
+  return getUnifiedIndex().find((item) => item.kind === kind && item.id === id) ??
+    (kind === "update" ? archivedUnified(DATA.updates.find(u => u.id === id)) : null);
 }
 
 export function getUnifiedItemBySlug(kind: UnifiedKind, slug: string) {
-  return getUnifiedIndex().find((item) => item.kind === kind && item.slug === slug) ?? null;
+  return getUnifiedIndex().find((item) => item.kind === kind && item.slug === slug) ??
+    (kind === "update" ? archivedUnified(getUpdateBySlug(slug)) : null);
 }
 
 
@@ -358,7 +367,7 @@ export function getItemsByTag(tagRaw: string) {
     }
   }
 
-  for (const u of DATA.updates) {
+  for (const u of PUBLIC_UPDATES) {
     if (hasNormalizedTag(u.tags, tag)) {
       out.push({ kind: "update", id: u.id, slug: u.slug, title: u.headline, subtitle: u.tldr });
     }
@@ -401,7 +410,7 @@ export function getAllTagsWithCounts() {
 
   for (const t of DATA.tools) t.tags?.forEach(add);
   for (const p of DATA.prompts) p.tags?.forEach(add);
-  for (const u of DATA.updates) u.tags?.forEach(add);
+  for (const u of PUBLIC_UPDATES) u.tags?.forEach(add);
   for (const c of DATA.collections) c.tags?.forEach(add);
   for (const cmp of DATA.comparisons) cmp.tags?.forEach(add);
   for (const page of DATA.bestPages) page.tags?.forEach(add);
@@ -439,7 +448,7 @@ export function getRelatedTags(tagRaw: string, limit = 8) {
 
   for (const item of DATA.tools) bumpTags(item.tags);
   for (const item of DATA.prompts) bumpTags(item.tags);
-  for (const item of DATA.updates) bumpTags(item.tags);
+  for (const item of PUBLIC_UPDATES) bumpTags(item.tags);
   for (const item of DATA.collections) bumpTags(item.tags);
   for (const item of DATA.comparisons) bumpTags(item.tags);
   for (const item of DATA.bestPages) bumpTags(item.tags);
@@ -463,7 +472,7 @@ export function getLatestUpdatedForTag(tagRaw: string) {
 
   for (const item of DATA.tools) consider(item.updatedAtISO, item.tags);
   for (const item of DATA.prompts) consider(item.updatedAtISO, item.tags);
-  for (const item of DATA.updates) consider(item.updatedAtISO, item.tags);
+  for (const item of PUBLIC_UPDATES) consider(item.updatedAtISO, item.tags);
   for (const item of DATA.collections) consider(item.updatedAtISO, item.tags);
   for (const item of DATA.comparisons) consider(item.updatedAtISO, item.tags);
   for (const item of DATA.bestPages) consider(item.updatedAtISO, item.tags);

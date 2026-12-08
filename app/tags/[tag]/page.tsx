@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JsonLd } from "@/components/json-ld";
 import {
-  DATA,
+  DATA, PUBLIC_UPDATES,
   getItemsByTag,
   getRelatedTags,
   getTagKindCounts,
@@ -78,7 +78,7 @@ export function generateStaticParams() {
 
   for (const t of DATA.tools) for (const tag of t.tags ?? []) set.add(tag.trim().toLowerCase());
   for (const p of DATA.prompts) for (const tag of p.tags ?? []) set.add(tag.trim().toLowerCase());
-  for (const u of DATA.updates) for (const tag of u.tags ?? []) set.add(tag.trim().toLowerCase());
+  for (const u of PUBLIC_UPDATES) for (const tag of u.tags ?? []) set.add(tag.trim().toLowerCase());
   for (const c of DATA.collections) for (const tag of c.tags ?? []) set.add(tag.trim().toLowerCase());
   for (const c of DATA.comparisons) for (const tag of c.tags ?? []) set.add(tag.trim().toLowerCase());
   for (const b of DATA.bestPages) for (const tag of b.tags ?? []) set.add(tag.trim().toLowerCase());

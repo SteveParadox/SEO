@@ -11,7 +11,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { INDEXABLE_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/seo";
+import { INDEXABLE_ROBOTS, NOINDEX_FOLLOW_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/seo";
 import { SaveButton } from "@/components/save-button";
 import { TrackRecent } from "@/components/track-recent";
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: url },
-    robots: INDEXABLE_ROBOTS,
+    robots: resolveCollectionItems(c).length ? INDEXABLE_ROBOTS : NOINDEX_FOLLOW_ROBOTS,
     openGraph: {
       title: socialTitle,
       description,
@@ -103,6 +103,7 @@ export default async function CollectionPage({ params }: PageProps) {
       </div>
 
       <div className="mt-6 grid gap-3">
+        {!items.length && <p className="rounded-xl border p-4 text-sm">This collection is under editorial review. Explore <Link href="/guides" className="underline">current guides</Link> or <Link href="/labs" className="underline">Xavkit Labs</Link>.</p>}
         {items.map((x, i) => {
           const item: any = x.item;
           const itemSlug = item.slug;
