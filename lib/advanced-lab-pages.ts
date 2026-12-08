@@ -43,7 +43,7 @@ export const ADVANCED_LAB_PAGES = [
     "description": "Compare actual embedding vectors from different models using a fixed corpus and identical relevance labels.",
     "kind": "Bring your own model results",
     "body": "Generate vectors for the provided documents and queries using any compatible embedding model. Import JSON locally to calculate top-1, top-3 and MRR. The tool retains separate evaluations for up to five runs; it never calls model APIs. Use the exact same input text, record model version and preprocessing, and follow the provider's query/document encoding conventions.",
-    "method": "Cosine similarity ranks all 12 documents, including negative similarities. Compare against BM25 and an RRF hybrid that fuses up to five candidates from each method. The hybrid has a limited candidate pool; ranks beyond that pool count as missing. Reject missing, duplicate, zero or inconsistent vectors. The label fixture is fixed across runs; dimensions may differ between models. Download the fixture or use the local Python runner in the repository.",
+    "method": "Cosine similarity ranks all 12 documents, including negative similarities. Each method returns at most five results; reciprocal rank fusion combines up to five candidates from each list and also returns at most five. MRR@5 treats missing expected documents as zero. Reject altered fixture text, missing, duplicate, zero or inconsistent vectors. Download the versioned fixture or use the local Python runner.",
     "limits": "No real embedding model has been executed for this release. Imported results are user-supplied, not independently verified by Xavkit. The tiny in-sample fixture cannot establish real-world model superiority; model access and compute are the user's responsibility.",
     "sources": [
       [
@@ -61,7 +61,7 @@ export const ADVANCED_LAB_PAGES = [
     "title": "Prompt compression and constraint preservation",
     "description": "Inspect a conservative blank-line compression transform, actual byte savings and explicit constraint checks.",
     "kind": "Executed text experiment",
-    "body": "We remove repeated blank lines from three authored task prompts, preserve nonblank line text, and test whether exact required substrings survive. The interactive tool lets you try your own prompt locally and review both versions. The transform skips common fenced, indented, markup and triple-quoted content.",
+    "body": "We remove repeated blank lines from three authored task prompts, preserve nonblank line text, and test whether exact required substrings survive. The interactive tool lets you try your own prompt locally and review both versions. The transform skips common fenced, indented, markup and triple-quoted content, and reverts if it would remove a supplied required literal.",
     "method": "Measure UTF-8 byte lengths before and after; check required literal strings in both versions. The transform is intentionally small and deterministic. It does not invoke a language model or tokenizer.",
     "limits": "Bytes are not tokens. Literal preservation is not semantic equivalence, and blank lines can carry meaning even outside detected markup. Review the output before use. To measure effectiveness, compare model outputs and actual token counts against a held-out task rubric.",
     "sources": [
@@ -111,7 +111,7 @@ export const ADVANCED_LAB_PAGES = [
     "description": "Measure evidence retrieval coverage at different top-k settings and run a local retrieval-only latency trial.",
     "kind": "Executed coverage experiment + live local timing",
     "body": "Vary the number of returned documents from one to 12 and inspect whether each expected evidence document is included. Run a short timed trial in your own browser. It measures synchronous retrieval on the 12-document fixture, without an LLM, network or vector database.",
-    "method": "Coverage at k is the fraction of queries whose one expected document occurs in the returned top-k. Warm up the same retrieval function, then measure 40 batches of 16 queries using performance.now; report per-query batch-average milliseconds, median and nearest-rank p95.",
+    "method": "Coverage at k is the fraction of queries whose one expected document occurs in the returned top-k. Warm up the same retrieval function, then measure 40 batches of 16 queries using performance.now, yielding to the browser between batches; report per-query batch-average milliseconds, median and nearest-rank p95.",
     "limits": "The timing is device/browser-dependent and excludes generation, indexing, embedding inference and network time. Timer quantization, JIT and contention can affect results; p95 describes batch averages, not individual requests. This is evidence availability, not RAG answer accuracy.",
     "sources": [
       [
