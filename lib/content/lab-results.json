@@ -1,0 +1,464 @@
+{
+  "retrieval": [
+    {
+      "method": "phrase",
+      "cases": [
+        {
+          "query": "refresh access token",
+          "expected": "auth",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "worker visibility timeout",
+          "expected": "queue",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "exponential backoff jitter",
+          "expected": "retry",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "token bucket bursts",
+          "expected": "rate",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "stale cache time to live",
+          "expected": "cache",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "keyword document index",
+          "expected": "index",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "overlapping chunk boundaries",
+          "expected": "chunk",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "trace identifiers services",
+          "expected": "trace",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "atomic commit rollback",
+          "expected": "sql",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "server certificate trust chain",
+          "expected": "tls",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "numeric vectors similarity",
+          "expected": "embedding",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "duplicate writes timeout",
+          "expected": "idempotency",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "how to avoid double submission",
+          "expected": "idempotency",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "how to renew expired credentials",
+          "expected": "auth",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "request timeout retry",
+          "expected": "retry",
+          "top3": [],
+          "rank": 0
+        },
+        {
+          "query": "tokens",
+          "expected": "rate",
+          "top3": [],
+          "rank": 0
+        }
+      ],
+      "top1": 0,
+      "top3": 0,
+      "mrr": 0,
+      "total": 16
+    },
+    {
+      "method": "overlap",
+      "cases": [
+        {
+          "query": "refresh access token",
+          "expected": "auth",
+          "top3": [
+            "auth",
+            "rate"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "worker visibility timeout",
+          "expected": "queue",
+          "top3": [
+            "queue",
+            "idempotency"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "exponential backoff jitter",
+          "expected": "retry",
+          "top3": [
+            "retry"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "token bucket bursts",
+          "expected": "rate",
+          "top3": [
+            "rate",
+            "auth"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "stale cache time to live",
+          "expected": "cache",
+          "top3": [
+            "cache",
+            "rate",
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "keyword document index",
+          "expected": "index",
+          "top3": [
+            "index",
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "overlapping chunk boundaries",
+          "expected": "chunk",
+          "top3": [
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "trace identifiers services",
+          "expected": "trace",
+          "top3": [
+            "trace",
+            "index"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "atomic commit rollback",
+          "expected": "sql",
+          "top3": [
+            "sql"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "server certificate trust chain",
+          "expected": "tls",
+          "top3": [
+            "tls"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "numeric vectors similarity",
+          "expected": "embedding",
+          "top3": [
+            "embedding"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "duplicate writes timeout",
+          "expected": "idempotency",
+          "top3": [
+            "idempotency",
+            "queue"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "how to avoid double submission",
+          "expected": "idempotency",
+          "top3": [
+            "cache",
+            "chunk",
+            "index"
+          ],
+          "rank": 0
+        },
+        {
+          "query": "how to renew expired credentials",
+          "expected": "auth",
+          "top3": [
+            "auth",
+            "cache",
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "request timeout retry",
+          "expected": "retry",
+          "top3": [
+            "idempotency",
+            "queue",
+            "retry"
+          ],
+          "rank": 3
+        },
+        {
+          "query": "tokens",
+          "expected": "rate",
+          "top3": [],
+          "rank": 0
+        }
+      ],
+      "top1": 13,
+      "top3": 14,
+      "mrr": 0.8333333333333334,
+      "total": 16
+    },
+    {
+      "method": "bm25",
+      "cases": [
+        {
+          "query": "refresh access token",
+          "expected": "auth",
+          "top3": [
+            "auth",
+            "rate"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "worker visibility timeout",
+          "expected": "queue",
+          "top3": [
+            "queue",
+            "idempotency"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "exponential backoff jitter",
+          "expected": "retry",
+          "top3": [
+            "retry"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "token bucket bursts",
+          "expected": "rate",
+          "top3": [
+            "rate",
+            "auth"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "stale cache time to live",
+          "expected": "cache",
+          "top3": [
+            "cache",
+            "rate",
+            "trace"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "keyword document index",
+          "expected": "index",
+          "top3": [
+            "index",
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "overlapping chunk boundaries",
+          "expected": "chunk",
+          "top3": [
+            "chunk"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "trace identifiers services",
+          "expected": "trace",
+          "top3": [
+            "trace",
+            "index"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "atomic commit rollback",
+          "expected": "sql",
+          "top3": [
+            "sql"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "server certificate trust chain",
+          "expected": "tls",
+          "top3": [
+            "tls"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "numeric vectors similarity",
+          "expected": "embedding",
+          "top3": [
+            "embedding"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "duplicate writes timeout",
+          "expected": "idempotency",
+          "top3": [
+            "idempotency",
+            "queue"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "how to avoid double submission",
+          "expected": "idempotency",
+          "top3": [
+            "cache",
+            "trace",
+            "chunk"
+          ],
+          "rank": 0
+        },
+        {
+          "query": "how to renew expired credentials",
+          "expected": "auth",
+          "top3": [
+            "auth",
+            "cache",
+            "trace"
+          ],
+          "rank": 1
+        },
+        {
+          "query": "request timeout retry",
+          "expected": "retry",
+          "top3": [
+            "idempotency",
+            "retry",
+            "queue"
+          ],
+          "rank": 2
+        },
+        {
+          "query": "tokens",
+          "expected": "rate",
+          "top3": [],
+          "rank": 0
+        }
+      ],
+      "top1": 13,
+      "top3": 14,
+      "mrr": 0.84375,
+      "total": 16
+    }
+  ],
+  "chunks": [
+    {
+      "length": 512,
+      "size": 64,
+      "overlap": 0,
+      "span": 8,
+      "windows": 8,
+      "covered": 456,
+      "total": 505,
+      "stored": 512,
+      "duplicate": 0
+    },
+    {
+      "length": 512,
+      "size": 64,
+      "overlap": 4,
+      "span": 8,
+      "windows": 9,
+      "covered": 481,
+      "total": 505,
+      "stored": 544,
+      "duplicate": 32
+    },
+    {
+      "length": 512,
+      "size": 64,
+      "overlap": 8,
+      "span": 8,
+      "windows": 9,
+      "covered": 505,
+      "total": 505,
+      "stored": 576,
+      "duplicate": 64
+    },
+    {
+      "length": 512,
+      "size": 64,
+      "overlap": 16,
+      "span": 8,
+      "windows": 11,
+      "covered": 505,
+      "total": 505,
+      "stored": 672,
+      "duplicate": 160
+    },
+    {
+      "length": 512,
+      "size": 64,
+      "overlap": 32,
+      "span": 8,
+      "windows": 15,
+      "covered": 505,
+      "total": 505,
+      "stored": 960,
+      "duplicate": 448
+    }
+  ]
+}

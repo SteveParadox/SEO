@@ -334,6 +334,7 @@ export const tools: Tool[] = [
     id: "t15",
     slug: "vscode-copilot",
     name: "VS Code + GitHub Copilot",
+    officialUrl: "https://code.visualstudio.com/",
     oneLiner: "Most flexible dev setup, if you don't install 47 extensions you'll regret.",
     description:
       "VS Code with Copilot gives strong inline suggestions and chat assistance while keeping you in the most popular editor ecosystem.",
@@ -352,6 +353,7 @@ export const tools: Tool[] = [
     id: "t16",
     slug: "jetbrains-ai",
     name: "JetBrains AI",
+    officialUrl: "https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html",
     oneLiner: "Convenient AI inside IntelliJ/WebStorm for people already deep in JetBrains.",
     description:
       "JetBrains AI integrates into JetBrains IDEs for code generation, explanation, and assistance without switching tools.",
@@ -773,6 +775,7 @@ export const tools: Tool[] = [
     id: "t34",
     slug: "linear",
     name: "Linear",
+    officialUrl: "https://linear.app/",
     oneLiner: "Project management built for engineering velocity, not process bureaucracy.",
     description:
       "Linear is an issue tracker and project management tool designed for speed with keyboard shortcuts, clean design, and Git integration. Loved by engineering teams who hate Jira.",
@@ -795,6 +798,7 @@ export const tools: Tool[] = [
     id: "t35",
     slug: "jira",
     name: "Jira",
+    officialUrl: "https://www.atlassian.com/software/jira",
     oneLiner: "Enterprise project management that your company bought and your team tolerates.",
     description:
       "Jira is Atlassian's project management platform with maximum flexibility and enterprise features. Powerful but complex, requiring dedicated admins and often becoming bloated.",
@@ -817,6 +821,7 @@ export const tools: Tool[] = [
     id: "t36",
     slug: "asana",
     name: "Asana",
+    officialUrl: "https://asana.com/",
     oneLiner: "Project management that works for mixed teams doing more than just engineering.",
     description:
       "Asana is a flexible project management tool that bridges engineering and non-engineering work. Good for cross-functional teams who need coordination without Jira's complexity.",
@@ -2268,6 +2273,7 @@ export const tools: Tool[] = [
   id: "t79",
   slug: "obs",
   name: "OBS Studio",
+    officialUrl: "https://obsproject.com/",
   oneLiner: "Free, open-source broadcasting and recording for absolute control.",
   description:
     "OBS Studio is an open-source tool for screen recording and live streaming. It’s widely used by streamers, educators, and professionals who need full control over scenes, sources, and output quality.",
@@ -3153,6 +3159,7 @@ export const tools: Tool[] = [
   id: "t101",
   slug: "streamlabs",
   name: "Streamlabs",
+    officialUrl: "https://streamlabs.com/faq",
   oneLiner: "All-in-one live streaming with overlays, alerts, and monetization baked in.",
   description:
     "Streamlabs is a live streaming platform built on top of OBS that simplifies streaming with built-in overlays, alerts, chat tools, and monetization features. It’s popular with streamers who want quick setup and fewer knobs to tweak.",
@@ -3633,6 +3640,7 @@ export const tools: Tool[] = [
   id: "t113",
   slug: "plane",
   name: "Plane",
+    officialUrl: "https://plane.so/",
   oneLiner: "Open-source project management built for modern teams.",
   description:
     "Plane is an open-source project management tool designed as a modern alternative to Jira and Linear. It focuses on issues, cycles, and roadmaps with a clean interface and self-hosting flexibility.",

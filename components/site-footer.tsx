@@ -12,6 +12,7 @@ export function SiteFooter() {
           <Link href="/about" className="text-muted-foreground transition hover:text-foreground">About</Link>
           <Link href="/editorial-policy" className="text-muted-foreground transition hover:text-foreground">Editorial policy</Link>
           <Link href="/guides" className="text-muted-foreground transition hover:text-foreground">Guides</Link>
+          <Link href="/labs" className="text-muted-foreground transition hover:text-foreground">Labs</Link>
           <Link
             href="/ai-stack-builder"
             className="text-muted-foreground transition hover:text-foreground"

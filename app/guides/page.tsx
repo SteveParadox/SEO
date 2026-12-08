@@ -42,6 +42,7 @@ export default function GuidesIndexPage() {
       <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
         Step-by-step instructions for research, data, SEO and creative tasks. Each guide includes practical examples, checklists and links to relevant tools or templates.
       </p>
+      <div className="mt-6 rounded-2xl border p-5"><h2 className="text-xl font-semibold"><Link href="/labs" className="underline">Xavkit Labs</Link></h2><p className="mt-2 text-sm text-muted-foreground">Reproducible engineering experiments, raw results and interactive retrieval tools.</p></div>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         {SEARCH_DEMAND_GUIDES.map((guide) => (
           <article key={guide.id} className="rounded-2xl border p-6">

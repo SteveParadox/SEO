@@ -126,6 +126,8 @@ export type Prompt = BaseContent & {
 // ---------- Updates ----------
 
 export type ModelUpdate = BaseContent & {
+  /** Historical unsourced material is withheld until individually verified. */
+  archived?: boolean;
   model: string;
   headline: string;
 

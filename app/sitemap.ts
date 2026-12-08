@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/prompts") },
     { url: absoluteUrl("/prompts/topics") },
     { url: absoluteUrl("/guides") },
+    { url: absoluteUrl("/labs") },
+    { url: absoluteUrl("/labs/retrieval-benchmark"), lastModified: new Date("2026-12-08") },
+    { url: absoluteUrl("/labs/chunk-overlap"), lastModified: new Date("2026-12-08") },
     { url: absoluteUrl("/ai-stack-builder") },
     { url: absoluteUrl("/compare-tools") },
     { url: absoluteUrl("/updates") },
@@ -48,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(guide.updatedAtISO),
   }));
 
-  const updates = DATA.updates.map((u) => ({
+  const updates = DATA.updates.filter(u => !u.archived).map((u) => ({
     url: absoluteUrl(`/updates/${u.slug}`),
     lastModified: new Date(u.updatedAtISO),
   }));

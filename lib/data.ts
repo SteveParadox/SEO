@@ -1,5 +1,5 @@
 // lib/data.ts
-import type { DataBundle, Comparison, Collection } from "@/lib/data-types";
+import type { DataBundle, Comparison, Collection, ModelUpdate } from "@/lib/data-types";
 export type {
   PricingTier,
   Tool,
@@ -22,10 +22,27 @@ import { searchIntentPrompts, searchIntentUpdates, searchIntentBestPages } from 
 import { highIntentPrompts } from "@/lib/content/high-intent-prompts";
 import { highIntentExpansionPrompts } from "@/lib/content/high-intent-expansion";
 
+// Keep original legacy records in source control and retain every ID/URL for
+// saved items and collection references. Do not expose unsupported assertions
+// through lists, search, metadata or article bodies while review is pending.
+export function publicUpdate(update: ModelUpdate): ModelUpdate {
+  if (update.sources?.length) return update;
+  return {
+    id: update.id, slug: update.slug, model: update.model,
+    headline: "Archived update: " + update.slug.replace(/-/g, " "),
+    tldr: "Historical entry withheld pending source verification.",
+    whatChanged: ["The historical claims are not available pending editorial review."],
+    whoItAffects: ["Readers following a historical link"],
+    whatToDoNow: ["Consult the current primary documentation before making a decision."],
+    updatedAtISO: update.updatedAtISO, tags: update.tags,
+    archived: true,
+  };
+}
+
 export const DATA: DataBundle & { bestPages: BestPage[] } = {
   tools,
   prompts: [...prompts, ...expandedPrompts, ...searchIntentPrompts, ...highIntentPrompts, ...highIntentExpansionPrompts],
-  updates: [...recentUpdates, ...searchIntentUpdates, ...updates],
+  updates: [...recentUpdates, ...searchIntentUpdates, ...updates].map(publicUpdate),
   collections: [...collections, ...expandedCollections],
   comparisons,
   bestPages: [...BEST_PAGES, ...searchIntentBestPages],

@@ -9,7 +9,7 @@ import {
 } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { INDEXABLE_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/seo";
+import { INDEXABLE_ROBOTS, NOINDEX_FOLLOW_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/seo";
 import { SaveButton } from "@/components/save-button";
 import { TrackRecent } from "@/components/track-recent";
 import { JsonLd } from "@/components/json-ld";
@@ -33,6 +33,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       robots: NOINDEX_NOFOLLOW_ROBOTS,
     };
   }
+
+  if (u.archived) return {
+    title: u.headline, description: u.tldr,
+    alternates: { canonical: absoluteUrl(`/updates/${u.slug}`) },
+    robots: NOINDEX_FOLLOW_ROBOTS,
+  };
 
   // Sanitize and ensure title/description are not empty
   const baseHeadline = u.headline?.trim() || "Model Update";
@@ -72,7 +78,13 @@ export default async function UpdatePage({ params }: PageProps) {
 
   if (!u) return notFound();
 
-  const related = getRelatedUpdates(u.id, 6);
+  if (u.archived) return <div className="mx-auto max-w-3xl space-y-5 px-4 py-12">
+    <h1 className="text-3xl font-semibold">{u.headline}</h1>
+    <p>This historical article is withheld pending verification of its original sources. The URL is preserved for existing readers and saved links.</p>
+    <p>Browse <Link className="underline" href="/guides">current guides</Link>, <Link className="underline" href="/labs">reproducible experiments</Link> or our <Link className="underline" href="/editorial-policy">editorial methodology</Link>.</p>
+  </div>;
+
+  const related = getRelatedUpdates(u.id, 6).filter(item => !item.archived);
   const inCollections = findCollectionsContaining({ kind: "update", id: u.id });
   const pageUrl = absoluteUrl(`/updates/${u.slug}`);
   const articleSchema = buildUpdateArticleSchema(u, pageUrl);
@@ -122,7 +134,7 @@ export default async function UpdatePage({ params }: PageProps) {
       <div className="mt-6 grid gap-4">
         {u.context ? (
           <Card className="rounded-2xl">
-            <CardHeader><CardTitle>What happened</CardTitle></CardHeader>
+            <CardHeader><CardTitle>{u.announcedAtISO ? "What happened" : "Context and evidence"}</CardTitle></CardHeader>
             <CardContent className="text-sm leading-relaxed">{u.context}</CardContent>
           </Card>
         ) : null}
@@ -148,7 +160,7 @@ export default async function UpdatePage({ params }: PageProps) {
 
         <Card className="rounded-2xl">
           <CardHeader>
-            <CardTitle>What changed</CardTitle>
+            <CardTitle>{u.announcedAtISO ? "What changed" : "Practical takeaways"}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {u.whatChanged.map((x) => (
