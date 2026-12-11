@@ -532,6 +532,7 @@ export function getAlternativePageDataBySlug(slug: string): AlternativePageData 
     alternativePageCache.set(cacheKey, null);
     return null;
   }
+  const isPostHog = source.slug === "posthog";
 
   const candidates = new Map<
     string,
@@ -582,8 +583,10 @@ export function getAlternativePageDataBySlug(slug: string): AlternativePageData 
   }
 
   const alternatives = Array.from(candidates.values())
+    // This editorial guide compares analytics products, not generic dev tools.
+    .filter((entry) => !isPostHog || entry.origins.has("explicit"))
     .map((entry) => {
-      const comparisons = uniqueById(Array.from(entry.supportingComparisons.values()));
+      const comparisons = isPostHog ? [] : uniqueById(Array.from(entry.supportingComparisons.values()));
       const bestPages = uniqueById(Array.from(entry.supportingBestPages.values()));
       const { score, overlapTags, overlapConcepts } = scoreCandidate(
         source,
@@ -628,9 +631,11 @@ export function getAlternativePageDataBySlug(slug: string): AlternativePageData 
     return null;
   }
 
-  const relatedComparisons = buildRelatedComparisons(source, alternatives);
-  const relatedBestPages = buildRelatedBestPages(source, alternatives);
-  const { beginnerPick, budgetPick, powerPick } = buildDecisionPicks(source, alternatives);
+  const relatedComparisons = isPostHog ? [] : buildRelatedComparisons(source, alternatives);
+  const relatedBestPages = isPostHog ? [] : buildRelatedBestPages(source, alternatives);
+  const { beginnerPick, budgetPick, powerPick } = isPostHog
+    ? { beginnerPick: null, budgetPick: null, powerPick: null }
+    : buildDecisionPicks(source, alternatives);
   const relatedTags = Array.from(
     new Set([
       ...source.tags,
@@ -642,15 +647,21 @@ export function getAlternativePageDataBySlug(slug: string): AlternativePageData 
   const result = {
     source,
     alternatives,
-    intro: buildIntro(source, alternatives),
-    whoShouldSwitch: buildWhoShouldSwitch(source, alternatives),
-    whoShouldStay: buildWhoShouldStay(source),
+    intro: isPostHog ? [
+      "Amplitude, Mixpanel and Heap are worth comparing if you’re replacing PostHog for product analytics. Start with the signup pilot below to see whether each tool counts the same users and conversions.",
+      "If you also use PostHog for feature flags, experiments or session replay, write those requirements down separately. A matching analytics funnel doesn’t mean the rest of your stack can move with it.",
+    ] : buildIntro(source, alternatives),
+    whoShouldSwitch: isPostHog ? ["Your main requirement is product analytics, and a candidate matches your funnel counts, privacy needs and export requirements in a pilot."] : buildWhoShouldSwitch(source, alternatives),
+    whoShouldStay: isPostHog ? ["Keeping analytics, flags and experiments together saves more work than replacing individual tools would."] : buildWhoShouldStay(source),
     beginnerPick,
     budgetPick,
     powerPick,
     relatedComparisons,
     relatedBestPages,
-    faq: buildFaq(source, alternatives, beginnerPick, budgetPick),
+    faq: isPostHog ? [
+      { q: "Can I replace just PostHog’s product analytics?", a: "You can test a separate analytics tool while keeping flags and experiments in place. Run both analytics tools against the same events before switching reports." },
+      { q: "Why do two tools show different funnel conversion rates?", a: "Check event order, conversion windows, unique users versus sessions, duplicate events and how anonymous activity is linked to accounts." },
+    ] : buildFaq(source, alternatives, beginnerPick, budgetPick),
     relatedTags,
   };
 

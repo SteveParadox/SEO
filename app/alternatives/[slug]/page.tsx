@@ -31,9 +31,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const topNames = page.alternatives.slice(0, 3).map((item) => item.tool.name).join(", ");
-  const title = `${page.source.name} alternatives: compare workflow and trade-offs`;
+  const isPostHog = page.source.slug === "posthog";
+  const title = isPostHog
+    ? "PostHog Alternatives: Amplitude, Mixpanel and Heap"
+    : `${page.source.name} alternatives: compare workflow and trade-offs`;
   const socialTitle = `${title} | Xavkit`;
-  const description = `Compare the best ${page.source.name} alternatives, including ${topNames}. See who should switch, who should stay, and which option fits your workflow.`;
+  const description = isPostHog
+    ? "Compare Amplitude, Mixpanel and Heap for product analytics. Use a sample signup funnel to check conversion counts, identity and costs before switching."
+    : `Compare the best ${page.source.name} alternatives, including ${topNames}. See who should switch, who should stay, and which option fits your workflow.`;
   const url = absoluteUrl(`/alternatives/${page.source.slug}`);
 
   return {
