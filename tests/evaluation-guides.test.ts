@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { EVALUATION_GUIDES,evaluationGuide } from "../lib/evaluation-guides";
-import { getAlternativePageStaticSlugs } from "../lib/alternatives";
+import { getAlternativePageDataBySlug, getAlternativePageStaticSlugs } from "../lib/alternatives";
 import { DATA } from "../lib/data";
 import { getToolComparisonResult, COMPARISON_PRIORITY_OPTIONS } from "../lib/tool-comparison";
 import { readFileSync } from "node:fs";
@@ -26,6 +26,14 @@ test("evaluation guides attach to existing canonical pages and contain actionabl
  }
 });
 test("unknown guide keys do not resolve inherited properties",()=>{assert.equal(evaluationGuide("toString"),undefined);assert.equal(evaluationGuide("__proto__"),undefined);});
+
+test("PostHog shortlist contains only editorially selected analytics alternatives", () => {
+  const page = getAlternativePageDataBySlug("posthog");
+  assert.ok(page);
+  assert.deepEqual(page.alternatives.map(({ tool }) => tool.slug).sort(), ["amplitude", "heap", "mixpanel"]);
+  assert.deepEqual(page.relatedComparisons, []);
+  assert.match(evaluationGuide("alternatives/posthog")?.checks[0]?.pass ?? "", /4 → 3 → 2/);
+});
 
 test("legacy ratings and popularity do not influence comparison rankings",()=>{
  const [a,b]=DATA.tools;

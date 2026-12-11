@@ -2,12 +2,37 @@
 export const EVALUATION_GUIDES_REVISED = "2026-12-08";
 export type EvaluationGuide = {
  heading:string; summary:string;
+ revisedAt?: string;
  choices:{name:string;fit:string;tradeoff:string}[];
  checks:{task:string;pass:string}[];
  sources:{label:string;url:string}[];
  next:{label:string;href:string}[];
 };
 export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
+  "alternatives/posthog": {
+    revisedAt: "2026-12-11",
+    heading: "Test a PostHog alternative with a real signup funnel",
+    summary: "Start with the part of PostHog you want to replace. If it’s product analytics, move one funnel first and check that the numbers still mean the same thing. Feature flags, session replay and experiments have their own migration checks.",
+    choices: [
+      { name: "Amplitude", fit: "Evaluate it when your team needs to compare activation across cohorts.", tradeoff: "Set the same conversion window and counting method before comparing results." },
+      { name: "Mixpanel", fit: "Evaluate it when your team works from an explicit event schema and wants event-based funnels.", tradeoff: "Test how anonymous activity joins up with signed-in activity before you move historical data." },
+      { name: "Heap", fit: "Evaluate it when your team wants to define funnels from captured interactions.", tradeoff: "Review what is captured and what should be excluded before using production data." },
+      { name: "Stay with PostHog", fit: "Keep it as your baseline if analytics, flags and experiments already work together.", tradeoff: "Price and test each replacement separately before comparing the combined result with your current setup." },
+    ],
+    checks: [
+      { task: "Create four synthetic users. All four sign up, three create a project and two of those three invite a teammate. Use the same ordered steps and a 24-hour window in both tools.", pass: "Count unique users: 4 → 3 → 2. Overall conversion is 50%, not 2 divided by 3. This is the expected result for the sample, not a measured vendor result." },
+      { task: "Repeat one invite and move the other invite more than 24 hours after signup.", pass: "The duplicate does not add a converter, and the late invite no longer counts. Overall conversion drops to 25%." },
+      { task: "Run a separate test in which a visitor goes from anonymous to signed-in midway through the funnel.", pass: "The visitor is counted once and appears in the right funnel step. Check that the event payloads contain no email addresses, tokens or private form text." },
+      { task: "Write down projected monthly usage, then check the provider’s billing units, retention and export limits.", pass: "You can estimate the total at normal and peak usage and export the fields your team needs. Price flags and replay separately if you still need them." },
+    ],
+    sources: [
+      { label: "PostHog product analytics", url: "https://posthog.com/docs/product-analytics" },
+      { label: "Amplitude funnel conversion rules", url: "https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-how-amplitude-computes-conversions" },
+      { label: "Mixpanel funnels", url: "https://docs.mixpanel.com/docs/reports/funnels/funnels-overview" },
+      { label: "Heap funnel analysis", url: "https://help.heap.io/hc/en-us/articles/37271972717073-Funnel-analysis-overview" },
+    ],
+    next: [{ label: "Compare tools side by side", href: "/compare-tools" }],
+  },
   "alternatives/linear": {
     "heading": "Choose a Linear alternative with a real migration trial",
     "summary": "Separate the actual constraint (workflow, cross-team coordination, data ownership or cost) from familiarity. Test a disposable workspace before moving an entire backlog.",

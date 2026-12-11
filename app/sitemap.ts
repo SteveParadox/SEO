@@ -73,10 +73,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(evaluationGuide(`comparisons/${c.slug}`) && EVALUATION_GUIDES_REVISED > c.updatedAtISO ? EVALUATION_GUIDES_REVISED : c.updatedAtISO),
   }));
 
-  const alternatives = getAlternativePageStaticSlugs().map((slug) => ({
-    url: absoluteUrl(`/alternatives/${slug}`),
-    ...(evaluationGuide(`alternatives/${slug}`) ? { lastModified: new Date(EVALUATION_GUIDES_REVISED) } : {}),
-  }));
+  const alternatives = getAlternativePageStaticSlugs().map((slug) => {
+    const guide = evaluationGuide(`alternatives/${slug}`);
+    return {
+      url: absoluteUrl(`/alternatives/${slug}`),
+      ...(guide ? { lastModified: new Date(guide.revisedAt ?? EVALUATION_GUIDES_REVISED) } : {}),
+    };
+  });
 
   const bestPages = DATA.bestPages.map((b) => ({
     url: absoluteUrl(`/best/${b.slug}`),
