@@ -131,6 +131,7 @@ test("OWASP 2026 GenAI security update is dated and linked to primary sources", 
   assert.equal(update.id, "u46");
   assert.equal(update.announcedAtISO, "2026-09-01");
   assert.equal(update.publishedAtISO, "2026-11-04");
+  assert.ok(typeof update.context === "string", "missing OWASP update context");
   assert.ok(update.context.includes("Agent Control Standard"));
   assert.ok(update.context.includes("Top 10 for Agentic Applications"));
   assert.ok(update.whatToDoNow.some((step) => step.includes("do not describe a framework mapping as certification")));
