@@ -169,7 +169,7 @@ const CATEGORIES = [
     key: "tools" as CategoryKey,
     label: "AI Tools",
     icon: Cpu,
-    blurb: "Vetted. Not 300 fake directories.",
+    blurb: "Browse products by task and pricing model.",
     bullets: ["Free", "Latest", "Gems"],
     to: "/tools",
   },
@@ -543,16 +543,16 @@ export default function ToolDropAI({
 
   const faqs = [
     {
-      q: "Why visit regularly?",
-      a: "Because AI changes daily and humans love reinventing the same tool with a new name. This filters the noise.",
+      q: "How do I compare two tools fairly?",
+      a: "Keep the inputs and acceptance criteria the same. Save each first attempt and time any edits you need before you can use the result.",
     },
     {
-      q: "How do you curate?",
-      a: "New, clearly useful, or showing real traction. If it's vague or hype-first, it doesn't get featured.",
+      q: "Has every product been tested?",
+      a: "No. Directory entries describe products. Check each guide for its sources and look for published inputs and results in Labs before treating a comparison as a measured result.",
     },
     {
-      q: "Who is this for?",
-      a: "Builders, students, and working humans who want signal, not a 40-tab research session.",
+      q: "Can I use the sample prices for my budget?",
+      a: "Use your provider’s rates and token counts from a typical request. Include retries, then check the estimate against a small batch of actual usage.",
     },
   ];
 
@@ -597,12 +597,12 @@ export default function ToolDropAI({
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Live feed
+              Xavkit Labs & directory
             </span>
           </div>
           <div className="flex items-center gap-4">
             <span className="font-mono text-[10px] text-muted-foreground/60 hidden sm:block uppercase tracking-widest">
-              Signal / Noise ratio: ∞
+              Software selection guide
             </span>
             <Button
               variant="outline"
@@ -627,9 +627,9 @@ export default function ToolDropAI({
               className="flex flex-wrap gap-2 mb-6"
             >
               {[
-                { icon: Flame, label: "Daily updates" },
-                { icon: ShieldCheck, label: "Curated for quality" },
-                { icon: Globe, label: "Signal over noise" },
+                { icon: Flame, label: "Tool comparisons" },
+                { icon: ShieldCheck, label: "Test methods" },
+                { icon: Globe, label: "Worked examples" },
               ].map(({ icon: Icon, label }) => (
                 <motion.span
                   key={label}
@@ -661,10 +661,10 @@ export default function ToolDropAI({
                 transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT }}
                 className="text-[2.4rem] sm:text-[3.5rem] md:text-[4.5rem] font-bold tracking-tight leading-[1.05] relative"
               >
-                What changed
+                Which AI tool
                 <br />
                 <span className="relative inline-block">
-                  in AI
+                  fits your
                   <motion.span
                     initial={{ scaleX: 0 }}
                     animate={heroInView ? { scaleX: 1 } : {}}
@@ -673,7 +673,7 @@ export default function ToolDropAI({
                     aria-hidden
                   />
                 </span>{" "}
-                today?
+                task?
               </motion.h1>
             </div>
 
@@ -683,7 +683,7 @@ export default function ToolDropAI({
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-5 sm:mt-6 text-base sm:text-lg text-muted-foreground max-w-lg"
             >
-              Vetted tools, reusable prompts and model updates that actually matter.
+              Compare tools on the same task, check the cost of a usable result and try the experiments in Xavkit Labs.
              
             </motion.p>
 
@@ -693,7 +693,7 @@ export default function ToolDropAI({
               transition={{ duration: 0.5, delay: 0.35 }}
               className="mt-4 text-xs text-muted-foreground"
             >
-              Tracking updates across leading AI tools
+              Some products in the directory
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -710,9 +710,9 @@ export default function ToolDropAI({
               transition={{ duration: 0.5, delay: 0.4 }}
               className="mt-6 sm:mt-8 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg"
             >
-              <StatStrip icon={Zap} value="Daily" label="Fresh content" tone="primary" />
-              <StatStrip icon={ScanLine} value="100%" label="Vetted" tone="green" />
-              <StatStrip icon={Radio} value="Live" label="Updates" tone="orange" />
+              <StatStrip icon={Zap} value="Plan" label="Workflows" tone="primary" />
+              <StatStrip icon={ScanLine} value="Test" label="Prompts" tone="green" />
+              <StatStrip icon={Radio} value="Read" label="Updates" tone="orange" />
             </motion.div>
 
             {/* CTA row */}
@@ -723,8 +723,8 @@ export default function ToolDropAI({
               className="mt-6 sm:mt-8 flex flex-col xs:flex-row gap-2 sm:gap-3"
             >
               <Button className="rounded-2xl h-11 group text-sm font-medium" asChild>
-                <Link href="/trending" className="inline-flex items-center gap-2">
-                  Explore trending
+                <Link href="/labs" className="inline-flex items-center gap-2">
+                  Explore Xavkit Labs
                   <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
               </Button>
@@ -778,6 +778,43 @@ export default function ToolDropAI({
           <div className="border-t border-b border-border/60 bg-muted/10">
             <HorizontalTicker items={latestFeed} />
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="trial-heading" className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-14">
+        <SectionLabel>Worked example</SectionLabel>
+        <h2 id="trial-heading" className="text-2xl font-semibold tracking-tight">Which model costs less per usable answer?</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Suppose you need to extract an invoice number, total and currency. Pick ten sample invoices, including one with a missing number.
+          Write the expected values first. Count a result only if all fields match and missing values stay blank.
+        </p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <article className="rounded-2xl border p-5">
+            <h3 className="font-semibold">Count the answers you can use</h3>
+            <p className="mt-2 text-sm leading-6">
+              In this hypothetical trial, model A costs $0.02 per invoice and passes five of ten.
+              Its $0.20 total buys five correct records, or 4 cents each. Model B costs $0.03 per invoice
+              and passes nine. That works out to $0.30 ÷ 9, about 3.33 cents per correct record.
+            </p>
+            <p className="mt-2 text-sm leading-6">
+              If B passes only seven, its cost rises to 4.29 cents. It needs at least eight passes to beat A.
+              Include failed calls in total spend and track manual corrections separately.
+            </p>
+            <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="/labs/llm-cost-calculator">Estimate token costs with your own rates</Link>
+          </article>
+          <article className="rounded-2xl border p-5">
+            <h3 className="font-semibold">Find out why a field was missed</h3>
+            <p className="mt-2 text-sm leading-6">
+              If your system searches documents before answering, inspect the passage it selected.
+              A passage ending at “Total due” may leave the amount in the next block. Give the model the entire invoice once.
+              If that fixes the error, test the document split before paying for a different model.
+            </p>
+            <p className="mt-2 text-sm leading-6">
+              Keep the block size fixed and change only the overlap. Count how often the label and amount appear together,
+              then check whether the extra tokens improve the final pass count on fresh invoices.
+            </p>
+            <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="/labs/chunk-overlap">Try the chunk overlap experiment</Link>
+          </article>
         </div>
       </section>
 
