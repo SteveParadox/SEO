@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import ToolDropAI, { type IndexItem, type CategoryKey, type HomePageData } from "./home";
-import { DATA, PUBLIC_UPDATES } from "@/lib/data";
+import { DATA, PUBLIC_UPDATES, resolveCollectionItems } from "@/lib/data";
 import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Find the Right AI Tools, Prompts and Comparisons",
   description:
-    "Explore practical AI tool reviews, task-focused prompts, side-by-side comparisons and curated guides to choose tools that fit your work.",
+    "Compare AI tools, estimate token costs and try document retrieval experiments. See how to calculate cost per correct answer using a sample invoice task.",
   alternates: { canonical: absoluteUrl("/") },
   robots: INDEXABLE_ROBOTS,
 };
@@ -17,6 +17,7 @@ const SORT_RECENT = (a: IndexItem, b: IndexItem) =>
 export default function Page() {
   // Keep the full content corpus in the server component. The interactive
   // homepage only needs 9 recent links per type, 9 global links and 4 collections.
+  const collections = DATA.collections.filter((item) => resolveCollectionItems(item).length > 0);
   const rows: IndexItem[] = [
     ...DATA.tools.map((item) => ({
       kind: "tool" as const,
@@ -48,7 +49,7 @@ export default function Page() {
       minutes: 4,
       updatedAtISO: item.updatedAtISO,
     })),
-    ...DATA.collections.map((item) => ({
+    ...collections.map((item) => ({
       kind: "collection" as const,
       id: item.id,
       slug: item.slug,
@@ -89,7 +90,7 @@ export default function Page() {
   return (
     <ToolDropAI
       latestFeed={rows.slice(0, 9)}
-      featuredCols={DATA.collections.slice(0, 4).map((item) => ({
+      featuredCols={collections.slice(0, 4).map((item) => ({
         id: item.id,
         slug: item.slug,
         title: item.title,
