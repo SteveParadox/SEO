@@ -14,6 +14,7 @@ import {
   Clock,
   Tag,
   BookOpen,
+  FlaskConical,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -33,8 +34,8 @@ interface UtilityItem {
 }
 
 const PRIMARY_NAV: NavItem[] = [
-  { href: "/tools", label: "Tools", description: "Browse vetted AI products by use case." },
-  { href: "/alternatives", label: "Alternatives", description: "Compare substitute tools for high-intent searches." },
+  { href: "/tools", label: "Tools", description: "Browse AI products by use case." },
+  { href: "/alternatives", label: "Alternatives", description: "Find alternatives to a tool you already use." },
   { href: "/prompts", label: "Prompts", description: "Find reusable prompts with real guidance." },
   { href: "/best", label: "Tool Rankings", description: "Compare AI tools by use case, budget, and skill level." },
   { href: "/ai-stack-builder", label: "Builder", description: "Generate a practical AI stack by goal, budget, and skill level." },
@@ -44,6 +45,7 @@ const PRIMARY_NAV: NavItem[] = [
 ];
 
 const SECONDARY_NAV: UtilityItem[] = [
+  { href: "/labs", label: "Labs", icon: FlaskConical },
   { href: "/guides", label: "Guides", icon: BookOpen },
   { href: "/tags", label: "Tags", icon: Tag },
   { href: "/trending", label: "Trending", icon: Flame },
