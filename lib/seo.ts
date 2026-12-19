@@ -30,7 +30,9 @@ export function siteUrl() {
   const env = process.env.NEXT_PUBLIC_SITE_URL;
 
   // Use localhost only in dev. In prod, require explicit config.
-  if (!env) {
+  if (!env?.trim()) {
+    // Preview builds may lack production variables. Keep canonical links on the public site.
+    if (process.env.VERCEL_ENV === "preview") return "https://xavkit.com";
     if (process.env.NODE_ENV === "development") {
       return "http://localhost:3000";
     }
