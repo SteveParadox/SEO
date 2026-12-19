@@ -1,3 +1,4 @@
+import { PromptWorkbench } from "@/components/prompt-workbench";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -210,6 +211,7 @@ export default async function PromptPage({ params }: PageProps) {
           </CardHeader>
           <CardContent>
             <pre className="whitespace-pre-wrap rounded-xl border p-4 text-sm">{prompt.prompt}</pre>
+            <PromptWorkbench key={prompt.id} template={prompt.prompt} tokens={placeholders} goal={prompt.expectedOutput || prompt.purpose} />
             {guides.length > 0 ? (
               <ul className="mt-4 space-y-2 text-sm">
                 {guides.map((guide) => (
