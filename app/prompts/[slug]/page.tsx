@@ -53,30 +53,60 @@ function buildSections(prompt: NonNullable<ReturnType<typeof getPromptBySlug>>) 
   return sections.filter((section) => Boolean(section.body?.trim()));
 }
 
-function SplitShipmentExample({ template }: { template: string }) {
-  const message = "I ordered two notebooks and only one arrived. Can you send the missing one?";
-  const facts = "Two parcels shipped. One arrived. The carrier estimates delivery of the other on Friday.";
-  const policy = "If the parcel hasn’t arrived by Friday evening, the customer can reply here for help tracking it. A replacement needs approval.";
-  const example = template
-    .replace("{CUSTOMER_MESSAGE}", message)
-    .replace("{ORDER_FACTS}", facts)
-    .replace("{POLICY}", policy);
+const supportSlug = "customer-support-email-reply-writer";
+const supportTitle = "Customer support email reply prompt with examples";
+const supportDescription = "Copy the prompt or adapt a reply for a missing item or refund request. See when to pause because the order records disagree.";
 
+const supportExamples = [
+  {
+    title: "Missing item in a split shipment",
+    message: "I ordered two notebooks and only one arrived. Can you send the missing one?",
+    facts: "Two parcels shipped. One arrived. The carrier estimates delivery of the other on Friday.",
+    policy: "If the parcel hasn’t arrived by Friday evening, the customer can reply here for help tracking it. A replacement needs approval.",
+    reply: "Your second notebook is on its way. We sent the notebooks in separate parcels, and I’m sorry for the confusion.\n\nThe carrier expects to deliver it on Friday. If it hasn’t arrived by Friday evening, reply to this email and we can check with the carrier.",
+  },
+  {
+    title: "Refund awaiting approval",
+    message: "It’s been a week since you received my return. Where’s my refund?",
+    facts: "The warehouse received the return last Tuesday. The refund is waiting for manager approval. No payment has been issued.",
+    policy: "You can email a status update by Thursday afternoon. Only a manager can approve the refund.",
+    reply: "We received your return last Tuesday. I’m sorry you’ve had to wait a week for an update. Your refund still needs a manager’s approval, so we haven’t issued it yet.\n\nI’ll email you by Thursday afternoon with an update. You don’t need to send us anything else.",
+  },
+  {
+    title: "Conflicting delivery records",
+    message: "Has my replacement shipped?",
+    facts: "The order page says dispatched, but the warehouse marked the replacement as cancelled. Both records have the same order number.",
+    policy: "Confirm dispatch with the warehouse before sharing tracking details.",
+    check: "Can the warehouse confirm whether the carrier collected the replacement? Check that first. A tracking link alone could send the customer looking for a parcel that never left.",
+  },
+];
+
+function SupportExamples({ template }: { template: string }) {
   return (
-    <Card className="rounded-2xl">
-      <CardHeader>
-        <CardTitle className="text-base">Example reply for a split shipment</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4 text-sm leading-relaxed">
-        <blockquote>“{message}”</blockquote>
-        <p className="text-muted-foreground">{facts} {policy}</p>
-        <div className="space-y-3 rounded-xl bg-slate-50 p-4 text-slate-900">
-          <p>Your second notebook is on its way. We sent the notebooks in separate parcels, and I’m sorry for the confusion.</p>
-          <p>The carrier expects to deliver it on Friday. If it hasn’t arrived by Friday evening, reply to this email and we can check with the carrier.</p>
-        </div>
-        <CopyButton text={example} analyticsEvent="prompt_copy" label="Copy filled prompt" />
-      </CardContent>
-    </Card>
+    <section className="space-y-3">
+      <h2 className="text-lg font-semibold">Sample tickets and replies</h2>
+      {supportExamples.map(({ title, message, facts, policy, reply, check }, index) => {
+        const example = template
+          .replace("{CUSTOMER_MESSAGE}", message)
+          .replace("{ORDER_FACTS}", facts)
+          .replace("{POLICY}", policy);
+        return (
+          <details key={title} open={index === 0} className="rounded-xl border p-4 text-sm leading-relaxed">
+            <summary className="cursor-pointer font-semibold">{title}</summary>
+            <blockquote className="mt-3">“{message}”</blockquote>
+            <p className="mt-3 text-muted-foreground">{facts} {policy}</p>
+            <div className="my-3 rounded-lg bg-slate-50 p-4 text-slate-900">
+              <h3 className="font-semibold">{reply ? "Sample reply" : "Check before replying"}</h3>
+              <p className="mt-2 whitespace-pre-line">{reply ?? check}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <CopyButton text={example} analyticsEvent="prompt_copy" label="Copy filled prompt" />
+              {reply && <CopyButton text={reply} label="Copy reply" />}
+            </div>
+          </details>
+        );
+      })}
+    </section>
   );
 }
 
@@ -97,9 +127,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const baseTitle = prompt.title?.trim() || "Unnamed Prompt";
   const baseDescription = (prompt.description || prompt.purpose)?.trim() || "AI prompt template";
-  const title = `${baseTitle}`;
+  const title = prompt.slug === supportSlug ? supportTitle : baseTitle;
   const socialTitle = `${title} | Xavkit`;
-  const description = baseDescription.slice(0, 160);
+  const description = prompt.slug === supportSlug ? supportDescription : baseDescription.slice(0, 160);
   const url = absoluteUrl(`/prompts/${prompt.slug}`);
 
   return {
@@ -131,9 +161,11 @@ export default async function PromptPage({ params }: PageProps) {
   const related = getRelatedPrompts(prompt.id, 6);
   const inCollections = findCollectionsContaining({ kind: "prompt", id: prompt.id });
   const placeholders = extractPlaceholders(prompt.prompt);
-  const showShipmentExample = prompt.slug === "customer-support-email-reply-writer";
+  const isSupport = prompt.slug === supportSlug;
+  const title = isSupport ? supportTitle : prompt.title;
+  const description = isSupport ? supportDescription : prompt.description || prompt.purpose;
   const sections = buildSections(prompt).filter(
-    (section) => !showShipmentExample || section.key !== "description"
+    (section) => !isSupport || ["when-to-use", "success-metrics"].includes(section.key)
   );
   const guides = getGuidesRelatedToUrl(`/prompts/${prompt.slug}`);
   const pageUrl = absoluteUrl(`/prompts/${prompt.slug}`);
@@ -144,8 +176,8 @@ export default async function PromptPage({ params }: PageProps) {
   const promptSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    name: prompt.title,
-    description: prompt.description || prompt.purpose,
+    name: title,
+    description,
     text: prompt.prompt,
     url: pageUrl,
     dateModified: prompt.updatedAtISO,
@@ -218,8 +250,11 @@ export default async function PromptPage({ params }: PageProps) {
         </nav>
       ) : null}
 
-      <h1 className="mt-4 text-3xl font-semibold">{prompt.title}</h1>
-      <p className="mt-3 max-w-3xl text-muted-foreground">{prompt.description || prompt.purpose}</p>
+      <h1 className="mt-4 text-3xl font-semibold">{title}</h1>
+      <p className="mt-3 max-w-3xl text-muted-foreground">{description}</p>
+      {isSupport && (
+        <p className="mt-2 text-sm">Remove identifying details first. Check the dates and promises in the reply against the actual ticket before sending it.</p>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <SaveButton kind="prompt" id={prompt.id} className="rounded-xl" />
@@ -233,14 +268,14 @@ export default async function PromptPage({ params }: PageProps) {
         ) : null}
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-[1.3fr_minmax(0,0.8fr)]">
+      <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)]">
         <Card className="rounded-2xl">
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <CardTitle>Prompt</CardTitle>
             <CopyButton text={prompt.prompt} analyticsEvent="prompt_copy" label="Copy prompt" className="rounded-xl" />
           </CardHeader>
           <CardContent>
-            <pre className="whitespace-pre-wrap rounded-xl border p-4 text-sm">{prompt.prompt}</pre>
+            <pre className="whitespace-pre-wrap break-words rounded-xl border p-4 text-sm">{prompt.prompt}</pre>
             <PromptWorkbench key={prompt.id} template={prompt.prompt} tokens={placeholders} goal={prompt.expectedOutput || prompt.purpose} />
             {guides.length > 0 ? (
               <ul className="mt-4 space-y-2 text-sm">
@@ -257,8 +292,8 @@ export default async function PromptPage({ params }: PageProps) {
         </Card>
 
         <div className="grid gap-4 self-start">
-          {showShipmentExample ? (
-            <SplitShipmentExample template={prompt.prompt} />
+          {isSupport ? (
+            <SupportExamples template={prompt.prompt} />
           ) : (
             <Card className="rounded-2xl">
               <CardHeader>
@@ -280,7 +315,7 @@ export default async function PromptPage({ params }: PageProps) {
 
           )}
 
-          {placeholders.length > 0 ? (
+          {!isSupport && placeholders.length > 0 ? (
             <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle className="text-base">Customize before copying</CardTitle>
@@ -300,18 +335,20 @@ export default async function PromptPage({ params }: PageProps) {
             </Card>
           ) : null}
 
-          <Card className="rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-base">Works well with</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {prompt.modelCompatibility.map((model) => (
-                <div key={model} className="rounded-xl border px-3 py-2 text-sm">
-                  {model}
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+          {!isSupport && (
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="text-base">Works well with</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {prompt.modelCompatibility.map((model) => (
+                  <div key={model} className="rounded-xl border px-3 py-2 text-sm">
+                    {model}
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
 

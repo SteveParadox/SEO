@@ -1,486 +1,93 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JsonLd } from "@/components/json-ld";
-import { EvaluationGuideSection } from "@/components/evaluation-guide";
-import {
-  getAlternativePageDataBySlug,
-  getAlternativePageStaticSlugs,
-} from "@/lib/alternatives";
+import { EvaluationWorksheet } from "@/components/evaluation-worksheet";
+import { getAlternativePageDataBySlug, getAlternativePageStaticSlugs } from "@/lib/alternatives";
 import { INDEXABLE_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, absoluteUrl } from "@/lib/seo";
 
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
+type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getAlternativePageStaticSlugs().map((slug) => ({ slug }));
+  return getAlternativePageStaticSlugs().map(slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const page = getAlternativePageDataBySlug(slug);
-
-  if (!page) {
-    return {
-      title: "Alternatives page not found",
-      robots: NOINDEX_NOFOLLOW_ROBOTS,
-    };
-  }
-
-  const topNames = page.alternatives.slice(0, 3).map((item) => item.tool.name).join(", ");
-  const isPostHog = page.source.slug === "posthog";
-  const title = isPostHog
-    ? "PostHog Alternatives: Amplitude, Mixpanel and Heap"
-    : `${page.source.name} alternatives: compare workflow and trade-offs`;
-  const socialTitle = `${title} | Xavkit`;
-  const description = isPostHog
-    ? "Compare Amplitude, Mixpanel and Heap for product analytics. Use a sample signup funnel to check conversion counts, identity and costs before switching."
-    : `Compare the best ${page.source.name} alternatives, including ${topNames}. See who should switch, who should stay, and which option fits your workflow.`;
+  const page = getAlternativePageDataBySlug((await params).slug);
+  if (!page) return { title: "Guide unavailable", robots: NOINDEX_NOFOLLOW_ROBOTS };
+  const { title, description } = page;
   const url = absoluteUrl(`/alternatives/${page.source.slug}`);
-
   return {
-    title,
-    description: description.slice(0, 160),
-    alternates: { canonical: url },
-    robots: INDEXABLE_ROBOTS,
-    openGraph: {
-      title: socialTitle,
-      description,
-      url,
-      siteName: "Xavkit",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-    },
+    title, description, alternates: { canonical: url }, robots: INDEXABLE_ROBOTS,
+    openGraph: { title, description, url, siteName: "Xavkit", type: "article", modifiedTime: page.revisedAt },
+    twitter: { card: "summary", title, description },
   };
 }
 
+const extraLinks: Record<string, [string, string]> = {
+  streamlabs: ["/calculators/video-bitrate-calculator", "Estimate recording size from bitrate"],
+  riverside: ["/calculators/video-bitrate-calculator", "Budget storage for separate camera files"],
+  langfuse: ["/labs/embedding-evaluation", "Run a retrieval experiment"],
+  helicone: ["/calculators/ai-api-cost-calculator", "Estimate API costs from the token count"],
+  "google-domains": ["/alternatives/bluehost", "Moving your hosting as well?"],
+  bluehost: ["/alternatives/google-domains", "Check domain ownership before a transfer"],
+};
+
 export default async function AlternativesPage({ params }: PageProps) {
-  const { slug } = await params;
-  const page = getAlternativePageDataBySlug(slug);
-
+  const page = getAlternativePageDataBySlug((await params).slug);
   if (!page) return notFound();
-
-  const pageUrl = absoluteUrl(`/alternatives/${page.source.slug}`);
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: absoluteUrl("/"),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Tools",
-        item: absoluteUrl("/tools"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: page.source.name,
-        item: absoluteUrl(`/tools/${page.source.slug}`),
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: `Alternatives to ${page.source.name}`,
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `Best alternatives to ${page.source.name}`,
-    description: `Ranked alternatives to ${page.source.name} with pricing, fit, and related editorial links.`,
-    url: pageUrl,
-    numberOfItems: page.alternatives.length,
-    itemListElement: page.alternatives.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.tool.name,
-      url: absoluteUrl(`/tools/${item.tool.slug}`),
-      description: item.whyConsiderIt,
-    })),
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
-  const decisionPicks = [page.beginnerPick, page.budgetPick, page.powerPick].filter(
-    (pick): pick is NonNullable<typeof page.beginnerPick> => Boolean(pick)
-  );
-
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={itemListSchema} />
-      <JsonLd data={faqSchema} />
-
-      <div className="flex flex-wrap gap-2">
-        <Badge variant="outline" className="rounded-full">
-          Alternatives
-        </Badge>
-        {page.source.tags.slice(0, 3).map((tag) => {
-          const tagSlug = encodeURIComponent(tag.trim().toLowerCase());
-          return (
-            <Link key={tagSlug} href={`/tags/${tagSlug}`}>
-              <Badge variant="secondary" className="rounded-full">
-                {tag}
-              </Badge>
-            </Link>
-          );
-        })}
-      </div>
-
-      <h1 className="mt-4 text-3xl font-semibold">Best alternatives to {page.source.name}</h1>
-
-      <div className="mt-4 max-w-4xl space-y-4 text-muted-foreground">
-        {page.intro.map((paragraph, index) => (
-          <p key={`${page.source.id}-intro-${index}`} className="text-base leading-relaxed">
-            {paragraph}
-          </p>
-        ))}
-      </div>
-
-      <EvaluationGuideSection guideKey={`alternatives/${page.source.slug}`} />
-      <p className="mt-5 text-sm text-muted-foreground">The shortlist uses catalog relationships and relevance signals, not controlled product tests or verified customer ratings. <Link href="/editorial-policy" className="underline">How we evaluate tools</Link>.</p>
-      <div className="mt-6 flex flex-wrap gap-3 text-sm">
-        <Link
-          href={`/tools/${page.source.slug}`}
-          className="inline-flex items-center rounded-xl border px-4 py-2 transition hover:bg-muted/40"
-        >
-          View {page.source.name}
-        </Link>
-        <Link
-          href="/comparisons"
-          className="inline-flex items-center rounded-xl border px-4 py-2 transition hover:bg-muted/40"
-        >
-          Browse comparisons
-        </Link>
-        <Link
-          href="/best"
-          className="inline-flex items-center rounded-xl border px-4 py-2 transition hover:bg-muted/40"
-        >
-          Browse best lists
-        </Link>
-      </div>
-
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <Card className="rounded-2xl">
-          <CardHeader>
-            <CardTitle className="text-base">What people are trying to replace</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm text-muted-foreground">
-            <div className="font-medium text-foreground">{page.source.name}</div>
-            <p>{page.source.oneLiner}</p>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="rounded-full capitalize">
-                {page.source.pricing.tier}
-              </Badge>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="rounded-2xl">
-          <CardHeader>
-            <CardTitle className="text-base">First catalog match</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm text-muted-foreground">
-            <Link
-              href={`/tools/${page.alternatives[0].tool.slug}`}
-              className="font-medium text-foreground hover:underline"
-            >
-              {page.alternatives[0].tool.name}
-            </Link>
-            <p>{page.alternatives[0].whyConsiderIt}</p>
-          </CardContent>
-        </Card>
-
-        <Card className="rounded-2xl">
-          <CardHeader>
-            <CardTitle className="text-base">Related reading</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm text-muted-foreground">
-            {page.relatedComparisons[0] ? (
-              <Link
-                href={`/comparisons/${page.relatedComparisons[0].slug}`}
-                className="block rounded-xl border p-3 transition hover:bg-muted/40"
-              >
-                <div className="font-medium text-foreground">{page.relatedComparisons[0].title}</div>
-                <div className="mt-1 line-clamp-2">{page.relatedComparisons[0].description}</div>
-              </Link>
-            ) : page.relatedBestPages[0] ? (
-              <Link
-                href={`/best/${page.relatedBestPages[0].slug}`}
-                className="block rounded-xl border p-3 transition hover:bg-muted/40"
-              >
-                <div className="font-medium text-foreground">{page.relatedBestPages[0].title}</div>
-                <div className="mt-1 line-clamp-2">
-                  {page.relatedBestPages[0].intro?.[0] ?? page.relatedBestPages[0].description}
-                </div>
-              </Link>
-            ) : (
-              <p>Start with the shortlist below and jump into the closest tool pages for deeper pricing and tradeoff detail.</p>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-semibold">Alternatives shortlist</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {page.alternatives.map((item, index) => (
-            <Card key={item.tool.id} className="rounded-2xl">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-                  <Badge variant="outline" className="rounded-full">
-                    #{index + 1}
-                  </Badge>
-                  <Link href={`/tools/${item.tool.slug}`} className="hover:underline">
-                    {item.tool.name}
-                  </Link>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 pt-0 text-sm text-muted-foreground">
-                <p>{item.tool.oneLiner}</p>
-                <p>{item.whyConsiderIt}</p>
-
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline" className="rounded-full capitalize">
-                    {item.tool.pricing.tier}
-                  </Badge>
-                  {item.tool.tags.slice(0, 3).map((tag) => {
-                    const tagSlug = encodeURIComponent(tag.trim().toLowerCase());
-                    return (
-                      <Link key={`${item.tool.id}-${tagSlug}`} href={`/tags/${tagSlug}`}>
-                        <Badge variant="secondary" className="rounded-full">
-                          {tag}
-                        </Badge>
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                <div className="space-y-2">
-                  <div className="font-medium text-foreground">Why consider it</div>
-                  <ul className="list-disc pl-5">
-                    {item.tool.useCases.slice(0, 3).map((useCase) => (
-                      <li key={`${item.tool.id}-${useCase}`}>{useCase}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href={`/tools/${item.tool.slug}`}
-                    className="underline underline-offset-4"
-                  >
-                    View {item.tool.name}
-                  </Link>
-                  {item.supportingComparisons[0] ? (
-                    <Link
-                      href={`/comparisons/${item.supportingComparisons[0].slug}`}
-                      className="underline underline-offset-4"
-                    >
-                      Read comparison
-                    </Link>
-                  ) : null}
-                  {item.supportingBestPages[0] ? (
-                    <Link
-                      href={`/best/${item.supportingBestPages[0].slug}`}
-                      className="underline underline-offset-4"
-                    >
-                      See best list
-                    </Link>
-                  ) : null}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-semibold">Side-by-side snapshot</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-muted/40 text-foreground">
-              <tr>
-                <th className="px-4 py-3 font-medium">Tool</th>
-                <th className="px-4 py-3 font-medium">Best fit</th>
-                <th className="px-4 py-3 font-medium">Pricing</th>
-              </tr>
-            </thead>
-            <tbody>
-              {page.alternatives.map((item) => (
-                <tr key={`row-${item.tool.id}`} className="border-t">
-                  <td className="px-4 py-3 align-top">
-                    <Link href={`/tools/${item.tool.slug}`} className="font-medium hover:underline">
-                      {item.tool.name}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 align-top text-muted-foreground">
-                    {item.tool.useCases.slice(0, 2).join(", ")}
-                  </td>
-                  <td className="px-4 py-3 align-top capitalize text-muted-foreground">
-                    {item.tool.pricing.tier}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div className="mt-10 grid gap-4 lg:grid-cols-2">
-        <Card className="rounded-2xl">
-          <CardHeader>
-            <CardTitle>Who should switch from {page.source.name}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            <ul className="list-disc space-y-2 pl-5">
-              {page.whoShouldSwitch.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-
-        <Card className="rounded-2xl">
-          <CardHeader>
-            <CardTitle>Who should stay with {page.source.name}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            <ul className="list-disc space-y-2 pl-5">
-              {page.whoShouldStay.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {decisionPicks.map((pick) => (
-          <Card key={pick.label} className="rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-base">{pick.label}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <Link
-                href={`/tools/${pick.alternative.tool.slug}`}
-                className="font-medium text-foreground hover:underline"
-              >
-                {pick.alternative.tool.name}
-              </Link>
-              <p>{pick.reason}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {page.relatedComparisons.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Related comparisons</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {page.relatedComparisons.map((comparison) => (
-              <Link key={comparison.id} href={`/comparisons/${comparison.slug}`}>
-                <Card className="rounded-2xl transition hover:bg-muted/40">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base">{comparison.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-0 text-sm text-muted-foreground">
-                    {comparison.description}
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {page.relatedBestPages.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Related best lists</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {page.relatedBestPages.map((bestPage) => (
-              <Link key={bestPage.id} href={`/best/${bestPage.slug}`}>
-                <Card className="rounded-2xl transition hover:bg-muted/40">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base">{bestPage.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-0 text-sm text-muted-foreground">
-                    {bestPage.intro?.[0] ?? bestPage.description}
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="mt-10 max-w-4xl">
-        <h2 className="text-2xl font-semibold">FAQ</h2>
-        <div className="mt-4 grid gap-3">
-          {page.faq.map((item) => (
-            <Card key={item.q} className="rounded-2xl">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">{item.q}</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-0 text-sm text-muted-foreground">
-                {item.a}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-semibold">Keep exploring</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href={`/tools/${page.source.slug}`}
-            className="rounded-full border px-3 py-1 text-sm transition hover:bg-muted/40"
-          >
-            Back to {page.source.name}
-          </Link>
-          {page.relatedTags.map((tag) => {
-            const tagSlug = encodeURIComponent(tag.trim().toLowerCase());
-            return (
-              <Link
-                key={`explore-${tagSlug}`}
-                href={`/tags/${tagSlug}`}
-                className="rounded-full border px-3 py-1 text-sm transition hover:bg-muted/40"
-              >
-                More {tag}
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+  const { source, title, guide, revisedAt, description } = page;
+  const { slug } = source;
+  const url = absoluteUrl(`/alternatives/${slug}`);
+  const extra = extraLinks[slug];
+  const crumbs = [["Home", "/"], ["Alternatives", "/alternatives"], [source.name, `/alternatives/${slug}`]];
+  return <article className="mx-auto max-w-4xl px-5 py-9 text-slate-950 sm:py-14">
+    <JsonLd data={{
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: crumbs.map(([name, path], i) => ({
+        "@type": "ListItem", position: i + 1, name, item: absoluteUrl(path),
+      })),
+    }} />
+    <JsonLd data={{
+      "@context": "https://schema.org", "@type": "Article", headline: title,
+      description, mainEntityOfPage: url, dateModified: revisedAt,
+      publisher: { "@type": "Organization", name: "Xavkit", url: absoluteUrl("/") },
+      citation: guide.sources.map(item => item.url),
+    }} />
+    <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap gap-2 text-sm text-slate-600">
+      <Link href="/" className="hover:underline">Home</Link> / <Link href="/alternatives" className="hover:underline">Alternatives</Link> / {source.name}
+    </nav>
+    <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{title}</h1>
+    <p className="mt-5 max-w-prose text-lg leading-8 text-slate-800">{guide.summary}</p>
+    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+      <a href="#worksheet" className="rounded-lg bg-[#1748dd] px-4 py-3 font-semibold text-white hover:bg-blue-800">Try the worksheet</a>
+      <a href="#sources" className="font-medium text-[#1748dd] hover:underline">Sources</a>
+      <span className="text-slate-600">Updated <time dateTime={revisedAt}>{new Date(revisedAt).toLocaleDateString("en-GB", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</time></span>
     </div>
-  );
+    <section className="mt-10">
+      <h2 className="text-2xl font-semibold tracking-tight">Which one fits?</h2>
+      <div className="mt-4 divide-y border-y">
+        {guide.choices.map(choice => <div key={choice.name} className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <h3 className="font-semibold">{choice.name}</h3>
+          <div className="space-y-2 leading-7"><p>{choice.fit}</p><p className="text-slate-600">{choice.tradeoff}</p></div>
+        </div>)}
+      </div>
+    </section>
+    <section id="worksheet" className="mt-10 scroll-mt-24">
+      <h2 className="text-2xl font-semibold tracking-tight">{guide.heading}</h2>
+      <EvaluationWorksheet key={slug} checks={guide.checks} choices={guide.choices} />
+    </section>
+    <section id="sources" className="mt-10 scroll-mt-24">
+      <h2 className="text-xl font-semibold">Sources</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">We used the documentation below to design the checks. The worksheet records your own results. <Link href="/editorial-policy" className="underline">Editorial policy</Link></p>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[#1748dd]">
+        {guide.sources.map(({ url, label }) => <li key={url}><a href={url} className="underline underline-offset-4">{label}</a></li>)}
+      </ul>
+    </section>
+    <nav aria-label="Related reading" className="mt-9 flex flex-wrap gap-5 border-t pt-5 text-sm font-medium text-[#1748dd]">
+      {extra && <Link className="hover:underline" href={extra[0]}>{extra[1]}</Link>}
+      {guide.next.map(link => <Link key={link.href} className="hover:underline" href={link.href}>{link.label}</Link>)}
+      <Link href={`/tools/${slug}`} className="hover:underline">{source.name} profile</Link>
+    </nav>
+  </article>;
 }

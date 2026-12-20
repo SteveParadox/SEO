@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { switchingNotes } from "./lib/switching-notes";
 
 const adSenseOrigins = [
   "https://pagead2.googlesyndication.com",
@@ -99,6 +100,11 @@ const nextConfig: NextConfig = {
       destination: "https://xavkit.com/:path*",
       permanent: true,
     },
+    ...Object.keys(switchingNotes).map(slug => ({
+      source: `/alternatives/${slug}`,
+      destination: `/tools/${slug}#alternatives`,
+      permanent: true,
+    })),
     { source: "/prompts/prompts", destination: "/prompts", permanent: true },
     { source: "/prompts/prompts/:slug", destination: "/prompts/:slug", permanent: true },
   ],

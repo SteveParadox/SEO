@@ -467,7 +467,7 @@ export function getRelatedTags(tagRaw: string, limit = 8) {
     .slice(0, limit);
 }
 
-export function getLatestUpdatedForTag(tagRaw: string) {
+export function getLatestUpdatedForTag(tagRaw: string): string | null {
   const tag = normalizeTag(tagRaw);
   let latest: string | null = null;
 

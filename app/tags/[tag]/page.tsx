@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { topicGuide } from "@/lib/topic-guides";
 import { JsonLd } from "@/components/json-ld";
 import {
   DATA, PUBLIC_UPDATES,
@@ -34,13 +35,6 @@ const KIND_LABELS: Record<TagItem["kind"], string> = {
   best: "Best List",
 };
 
-const TAG_EDITORIAL: Record<string, { intro: string }> = {
-  diagrams: {
-    intro:
-      "Diagram tools on Xavkit cover a few different jobs: quick hand-drawn thinking, collaborative whiteboarding, and more structured visual planning. The useful distinction is not whether a tool can draw boxes and arrows, but whether it helps you think faster alone, explain systems clearly to a team, or run workshops without canvas chaos.",
-  },
-};
-
 function titleCase(input: string) {
   return input
     .split("-")
@@ -50,10 +44,6 @@ function titleCase(input: string) {
 
 function normalizeTag(raw: string) {
   return decodeURIComponent(raw).trim().toLowerCase();
-}
-
-function buildTagIntro(displayTag: string, count: number) {
-  return `Browse ${count} Xavkit page${count === 1 ? "" : "s"} related to ${displayTag}. This hub connects tools, prompts, comparisons, and guides so visitors can move from discovery to a more specific page without backtracking.`;
 }
 
 function sortTagItems(items: TagItem[]) {
@@ -108,10 +98,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const displayTag = titleCase(tag).trim();
-  const title = `${displayTag} AI Resources`;
-  const description = buildTagIntro(displayTag, items.length).slice(0, 160);
+  const editorial = topicGuide(tag);
+  const title = editorial?.title ?? `${displayTag} resources`;
+  const description = editorial ? `${editorial.intro.split(". ")[0]}. ${editorial.label}.` : `Browse ${items.length} entries tagged ${displayTag}.`;
   const url = absoluteUrl(`/tags/${encodeURIComponent(tag)}`);
-  const shouldIndex = items.length >= 2;
+  const shouldIndex = items.length >= 2 && Boolean(editorial);
 
   return {
     title,
@@ -148,14 +139,13 @@ export default async function TagPage({ params }: PageProps) {
   const relatedTags = getRelatedTags(tag, 8);
   const latestUpdate = getLatestUpdatedForTag(tag);
   const pageUrl = absoluteUrl(`/tags/${encodeURIComponent(tag)}`);
-  const shouldIndex = items.length >= 2;
-  const editorial = TAG_EDITORIAL[tag];
+  const editorial = topicGuide(tag);
 
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: `${displayTag} resources`,
-    description: buildTagIntro(displayTag, items.length),
+    description: editorial?.intro,
     url: pageUrl,
     dateModified: latestUpdate ?? undefined,
     isPartOf: absoluteUrl("/tags"),
@@ -171,21 +161,12 @@ export default async function TagPage({ params }: PageProps) {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <JsonLd data={collectionSchema} />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Badge variant="secondary" className="rounded-full">
-          Tag
-        </Badge>
-        {!shouldIndex ? (
-          <Badge variant="outline" className="rounded-full">
-            Focused archive
-          </Badge>
-        ) : null}
-      </div>
-
-      <h1 className="mt-4 text-3xl font-semibold">{displayTag}</h1>
-      {editorial?.intro ? (
-        <p className="mt-3 max-w-3xl text-muted-foreground">{editorial.intro}</p>
-      ) : null}
+      <Link href="/tags" className="text-sm font-medium text-[#1748dd] hover:underline">All topics</Link>
+      <h1 className="mt-4 text-3xl font-semibold">{editorial?.title ?? displayTag}</h1>
+      {editorial && <div className="mt-4 max-w-2xl leading-7">
+        <p>{editorial.intro}</p>
+        <Link href={editorial.href} className="mt-3 inline-block font-semibold text-[#1748dd] hover:underline">{editorial.label}</Link>
+      </div>}
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="rounded-2xl">

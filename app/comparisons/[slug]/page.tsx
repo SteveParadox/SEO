@@ -13,6 +13,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SaveButton } from "@/components/save-button";
 import { TrackRecent } from "@/components/track-recent";
 import { EvaluationGuideSection } from "@/components/evaluation-guide";
+import { EditorTrial } from "@/components/editor-trial";
+
+const editorSlug = "cursor-vs-vscode-ai-vs-jetbrains-ai";
+const editorTitle = "Cursor vs VS Code vs JetBrains AI (with a Java test)";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -36,9 +40,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseTitle = cmp.title?.trim() || "Unnamed Comparison";
   const baseDescription = cmp.description?.trim() || "AI tool comparison";
 
-  const title = baseTitle;
+  const title = cmp.slug === editorSlug ? editorTitle : baseTitle;
   const socialTitle = `${title} | Xavkit`;
-  const description = baseDescription.slice(0, 160);
+  const description = cmp.slug === editorSlug
+    ? "Which editor fits your project? Compare Cursor (now Grok Build), VS Code with Copilot and IntelliJ IDEA with a Java test you can copy and run."
+    : baseDescription.slice(0, 160);
   const url = absoluteUrl(`/comparisons/${cmp.slug}`);
 
   return {
@@ -85,6 +91,30 @@ const calculators: Record<string, { href: string; label: string }[]> = {
   ],
 };
 
+const reading: Record<string, [string, string][]> = {
+  "elevenlabs-vs-playht-vs-azure-tts": [
+    ["ElevenLabs pronunciation editor", "https://elevenlabs.io/docs/help-center/product/studio/studio/how-do-i-use-the-pronunciations-editor-in-studio"],
+    ["Azure pronunciation markup", "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation"],
+    ["PlayHT closure timeline", "https://tierradar.com/tools/playht/"],
+  ],
+  "midjourney-vs-dalle-vs-stable-diffusion": [
+    ["DALL·E 3 API status", "https://developers.openai.com/api/docs/models/dall-e-3"],
+    ["OpenAI image generation guide", "https://developers.openai.com/api/docs/guides/image-generation"],
+    ["Midjourney aspect ratios", "https://docs.midjourney.com/hc/en-us/articles/31894244298125-Aspect-Ratio"],
+    ["Hugging Face inpainting guide", "https://huggingface.co/docs/diffusers/main/en/using-diffusers/inpaint"],
+  ],
+  "figma-vs-sketch-vs-adobe-xd": [
+    ["Sketch collaboration", "https://www.sketch.com/docs/sharing-and-collaborating/real-time-collaboration/"],
+    ["Adobe XD maintenance notice", "https://helpx.adobe.com/xd/desktop.html"],
+  ],
+  "stripe-vs-paypal-vs-square": [
+    ["Stripe Payment Links", "https://docs.stripe.com/payment-links"],
+    ["PayPal Checkout", "https://developer.paypal.com/checkout"],
+    ["Square payment methods", "https://developer.squareup.com/docs/payments-overview"],
+    ["Square regional availability", "https://developer.squareup.com/docs/international-development"],
+  ],
+};
+
 export default async function ComparisonPage({ params }: PageProps) {
   const { slug } = await params;
   const cmp = getComparisonBySlug(slug);
@@ -118,8 +148,14 @@ export default async function ComparisonPage({ params }: PageProps) {
         })}
       </div>
 
-      <h1 className="mt-4 text-3xl font-semibold">{cmp.title}</h1>
+      <h1 className="mt-4 text-3xl font-semibold">{cmp.slug === editorSlug ? editorTitle : cmp.title}</h1>
       <p className="mt-2 text-muted-foreground">{cmp.description}</p>
+      {cmp.slug === editorSlug && (
+        <p className="mt-3 text-sm leading-6">
+          <a className="underline underline-offset-4" href="https://grok.com/news/cursor-is-now-grok-build">Cursor became Grok Build</a>{" "}
+          on 30 November 2026. Use the desktop app for this comparison.
+        </p>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <SaveButton kind="comparison" id={cmp.id} className="rounded-xl" />
@@ -130,6 +166,7 @@ export default async function ComparisonPage({ params }: PageProps) {
         ))}
       </div>
 
+      {cmp.slug === editorSlug && <EditorTrial />}
       <EvaluationGuideSection guideKey={`comparisons/${cmp.slug}`} />
       <p className="mt-5 text-sm text-muted-foreground">Editorial comparison · <Link href="/editorial-policy" className="underline">Review our methodology</Link>.</p>
       <div className="mt-8 max-w-3xl space-y-4 text-muted-foreground">
@@ -142,7 +179,7 @@ export default async function ComparisonPage({ params }: PageProps) {
           </div>
         ) : null}
 
-        {cmp.decisionContext ? (
+        {cmp.decisionContext && cmp.slug !== editorSlug ? (
           <div>
             <h2 className="mb-2 font-semibold text-foreground">What to consider</h2>
             <p>{cmp.decisionContext}</p>
@@ -201,6 +238,13 @@ export default async function ComparisonPage({ params }: PageProps) {
           </CardContent>
         </Card>
       </div>
+
+      {reading[cmp.slug] && <section className="mt-7 border-t pt-5">
+        <h2 className="font-semibold">Sources</h2>
+        <ul className="mt-2 space-y-2 text-sm">
+          {reading[cmp.slug].map(([label, url]) => <li key={url}><a href={url} className="text-[#1748dd] underline underline-offset-4">{label}</a></li>)}
+        </ul>
+      </section>}
 
       {related.length > 0 ? (
         <Card className="mt-8 rounded-2xl">
