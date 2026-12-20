@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
@@ -29,7 +30,7 @@ export default function PrivacyPage() {
             This may include:
           </p>
           <ul className="mt-2 list-disc pl-5 text-muted-foreground">
-            <li>Basic analytics data (pages visited, device type, prompt copies, calculator actions, email-link clicks and visits to providers)</li>
+            <li>Basic analytics data (pages visited, device type, prompt copies, calculator actions, contact-link clicks and visits to providers)</li>
             <li>Saved items or preferences (stored locally or anonymously)</li>
             <li>Contact information if you explicitly choose to provide it</li>
           </ul>
@@ -69,7 +70,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-medium">Contact</h2>
           <p className="mt-2 text-muted-foreground">
-            For privacy-related questions, contact us via the site contact page.
+            Use the <Link href="/contact" className="underline">contact page</Link> for questions about privacy. GitHub posts are public. Never post private details or account information there.
           </p>
         </section>
       </div>
