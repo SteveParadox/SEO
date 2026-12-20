@@ -1,6 +1,7 @@
 // lib/content/comparisons.ts
 import type { Comparison } from "@/lib/data-types";
 
+// Contenders link to existing catalog pages. Omit subjects that have no listing.
 export const comparisons: Comparison[] = [
   {
     id: "cmp1",
@@ -88,7 +89,7 @@ export const comparisons: Comparison[] = [
     contenders: [
       { kind: "tool", id: "t4" },
       { kind: "tool", id: "t21" },
-      { kind: "tool", id: "t15" },
+      { kind: "tool", id: "t22" },
     ],
     criteria: [
       { name: "Voice quality", notes: "Naturalness, emotion control, clarity, and consistency." },
@@ -156,7 +157,6 @@ export const comparisons: Comparison[] = [
     contenders: [
       { kind: "tool", id: "t3" },
       { kind: "tool", id: "t9" },
-      { kind: "tool", id: "t21" },
     ],
     criteria: [
       { name: "Capture speed", notes: "How fast you can store ideas without friction." },
@@ -188,7 +188,7 @@ export const comparisons: Comparison[] = [
     successMetrics: "Successful adoption means generating usable images consistently, not just occasionally. Track prompt-to-success ratio—good fit means fewer iterations needed. Monitor whether images actually ship versus staying in concept phase. Measure time saved versus traditional methods.",
     specificRecommendations: "Choose Midjourney if you want beautiful results fast and don't mind Discord. Choose DALL·E for straightforward generation with clear licensing. Choose Stable Diffusion if you need control, customization, or plan to build image generation into products.",
     contenders: [
-      { kind: "tool", id: "t22" },
+      { kind: "tool", id: "t11" },
       { kind: "tool", id: "t23" },
       { kind: "tool", id: "t24" },
     ],
@@ -359,8 +359,8 @@ export const comparisons: Comparison[] = [
     specificRecommendations: "Choose Webflow for design-heavy marketing sites when designers need independence. Choose Framer for modern, component-based sites with moderate content needs. Choose WordPress for content-heavy sites, blogs, or when maximum flexibility matters more than convenience.",
     contenders: [
       { kind: "tool", id: "t37" },
+      { kind: "tool", id: "t10" },
       { kind: "tool", id: "t38" },
-      { kind: "tool", id: "t39" },
     ],
     criteria: [
       { name: "Design freedom", notes: "How much control over visual design without code." },
@@ -392,9 +392,9 @@ export const comparisons: Comparison[] = [
     successMetrics: "Successful payment processing means high checkout conversion, low payment failures, manageable transaction costs, and minimal customer payment complaints. Monitor authorization rates, dispute rates, and checkout abandonment at payment step.",
     specificRecommendations: "Choose Stripe for online businesses, SaaS, subscriptions, or when developer control matters. Choose PayPal when targeting budget-conscious buyers or need instant trust. Choose Square for retail businesses wanting unified in-person and online experience.",
     contenders: [
+      { kind: "tool", id: "t39" },
       { kind: "tool", id: "t40" },
       { kind: "tool", id: "t41" },
-      { kind: "tool", id: "t42" },
     ],
     criteria: [
       { name: "Fees", notes: "Transaction costs, monthly fees, and hidden charges." },
@@ -425,11 +425,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "All three provide excellent global infrastructure with regional availability. Network performance is comparable at scale. Specific services vary in maturity and performance. Test your actual workloads rather than trusting benchmarks.",
     successMetrics: "Successful cloud adoption means predictable costs, high uptime, team productivity, and ability to leverage platform services effectively. Monitor cost per customer, infrastructure efficiency, and developer satisfaction with tooling.",
     specificRecommendations: "Choose AWS for broadest service catalog and ecosystem maturity. Choose GCP for data-heavy workloads, ML, and cleaner pricing model. Choose Azure for Microsoft ecosystem integration and enterprise agreements.",
-    contenders: [
-      { kind: "tool", id: "t43" },
-      { kind: "tool", id: "t44" },
-      { kind: "tool", id: "t45" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Service breadth", notes: "Range of services and maturity across categories." },
       { name: "Pricing clarity", notes: "How easy it is to understand and predict costs." },
@@ -459,11 +455,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "PostgreSQL excels at complex queries and writes. MySQL is faster for simple read-heavy workloads. MongoDB performs well for document retrieval but struggles with complex joins. All scale adequately with proper architecture and indexing.",
     successMetrics: "Successful database choice means queries perform well, schema accommodates growth, team can operate it effectively, and costs remain reasonable at scale. Monitor query performance, storage growth, and operational incidents.",
     specificRecommendations: "Choose PostgreSQL for most applications requiring data integrity and powerful querying. Choose MySQL for read-heavy web applications with simple data models. Choose MongoDB only when truly document-oriented data and flexible schema justify consistency tradeoffs.",
-    contenders: [
-      { kind: "tool", id: "t46" },
-      { kind: "tool", id: "t47" },
-      { kind: "tool", id: "t48" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Features", notes: "Query capabilities, data types, and advanced functionality." },
       { name: "Performance", notes: "Speed for your specific read/write patterns." },
@@ -493,11 +485,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "Svelte delivers smallest bundle sizes and fastest runtime. React performance is good with proper optimization but requires care. Vue sits between them on performance. All are fast enough for most applications with proper practices.",
     successMetrics: "Successful framework choice means team ships features consistently, onboarding is smooth, performance meets requirements, and hiring pipeline stays healthy. Monitor development velocity, bug rates, and developer satisfaction.",
     specificRecommendations: "Choose React for largest ecosystem, hiring pool, and when framework choice is strategic hiring advantage. Choose Vue for balanced developer experience and when Asian markets are important. Choose Svelte for greenfield projects where performance matters and team is small.",
-    contenders: [
-      { kind: "tool", id: "t49" },
-      { kind: "tool", id: "t50" },
-      { kind: "tool", id: "t51" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Ecosystem", notes: "Libraries, tools, components, and community resources." },
       { name: "Learning curve", notes: "How fast developers become productive." },
@@ -528,9 +516,8 @@ export const comparisons: Comparison[] = [
     successMetrics: "Successful email infrastructure means high delivery rates, low spam placement, predictable costs, and good sender reputation. Monitor delivery rates, open rates, spam complaints, and bounce rates continuously.",
     specificRecommendations: "Choose Mailchimp for marketing-focused email with automation needs. Choose SendGrid for transactional email or when handling both marketing and transactional. Choose Postmark for mission-critical transactional email where deliverability is paramount.",
     contenders: [
-      { kind: "tool", id: "t52" },
-      { kind: "tool", id: "t53" },
-      { kind: "tool", id: "t54" },
+      { kind: "tool", id: "t89" },
+      { kind: "tool", id: "t90" },
     ],
     criteria: [
       { name: "Use case fit", notes: "Marketing vs transactional vs both." },
@@ -561,11 +548,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "Docker startup time is fast for properly sized containers. Kubernetes adds orchestration overhead but enables better resource utilization. Serverless has cold start latency but scales instantly. Performance depends heavily on application architecture.",
     successMetrics: "Successful deployment infrastructure means reliable releases, predictable costs, fast debugging, and team can ship confidently. Monitor deployment frequency, rollback rates, incident response time, and infrastructure costs as percentage of revenue.",
     specificRecommendations: "Choose Docker for early stage or simple deployments without orchestration needs. Choose Kubernetes when scale and operational requirements justify complexity. Choose serverless for event-driven workloads or when minimizing operations burden matters more than control.",
-    contenders: [
-      { kind: "tool", id: "t55" },
-      { kind: "tool", id: "t56" },
-      { kind: "tool", id: "t57" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Operational complexity", notes: "Setup, maintenance, and expertise required." },
       { name: "Scalability", notes: "How well it handles traffic growth and variation." },
@@ -595,11 +578,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "All three provide reliable hosting and fast git operations. GitHub has most stable uptime record. GitLab performance depends on deployment model. Bitbucket is adequate but not exceptional. CI/CD performance varies significantly between platforms.",
     successMetrics: "Successful code platform means fast code review cycles, reliable CI/CD, good documentation integration, and team satisfaction. Monitor pull request time-to-merge, CI/CD reliability, and developer productivity indicators.",
     specificRecommendations: "Choose GitHub for largest ecosystem, community features, and open source hosting. Choose GitLab for complete DevOps platform with generous free tier. Choose Bitbucket only if heavily invested in Atlassian ecosystem.",
-    contenders: [
-      { kind: "tool", id: "t58" },
-      { kind: "tool", id: "t59" },
-      { kind: "tool", id: "t60" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Community", notes: "Ecosystem, discoverability, and open source fit." },
       { name: "CI/CD", notes: "Pipeline features, minutes included, and build speed." },
@@ -629,11 +608,7 @@ export const comparisons: Comparison[] = [
     performanceProfile: "Contentful CDN is fast and globally distributed. Sanity provides real-time capabilities with good performance. Strapi performance depends on hosting and database optimization. All headless approaches enable better front-end performance than traditional CMS.",
     successMetrics: "Successful CMS means content team is productive, developers can build features quickly, API performance meets requirements, and costs remain predictable. Monitor content publishing velocity, API latency, and team satisfaction.",
     specificRecommendations: "Choose Contentful for best editor experience and when budget allows. Choose Sanity for flexibility, real-time features, and developer control. Choose Strapi for maximum control, customization, and when technical team can manage infrastructure.",
-    contenders: [
-      { kind: "tool", id: "t61" },
-      { kind: "tool", id: "t62" },
-      { kind: "tool", id: "t63" },
-    ],
+    contenders: [],
     criteria: [
       { name: "Editor experience", notes: "Intuitive interface for content teams." },
       { name: "Flexibility", notes: "Content modeling, API customization, and extensibility." },
@@ -664,9 +639,8 @@ export const comparisons: Comparison[] = [
     successMetrics: "Successful analytics means product team makes data-driven decisions, user behavior is understood, experimentation is reliable, and insights lead to action. Monitor how often team references analytics in product decisions.",
     specificRecommendations: "Choose Amplitude for product-focused companies needing deep retention and cohort analysis. Choose Mixpanel for balanced features with approachable interface. Choose Google Analytics 4 for marketing-focused analytics or when free is mandatory.",
     contenders: [
-      { kind: "tool", id: "t64" },
-      { kind: "tool", id: "t65" },
-      { kind: "tool", id: "t66" },
+      { kind: "tool", id: "t86" },
+      { kind: "tool", id: "t87" },
     ],
     criteria: [
       { name: "Analysis depth", notes: "Cohorts, retention, funnels, and behavioral analysis." },

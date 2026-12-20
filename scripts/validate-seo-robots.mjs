@@ -70,6 +70,7 @@ function assertDynamicPublicRoute(relativePath) {
 const publicRouteFiles = [
   "app/layout.tsx",
   "app/page.tsx",
+  "app/calculators/page.tsx",
   "app/tools/page.tsx",
   "app/prompts/page.tsx",
   "app/prompts/topics/page.tsx",
@@ -101,6 +102,7 @@ const publicRouteFiles = [
 
 const dynamicPublicRouteFiles = [
   "app/tools/[slug]/page.tsx",
+  "app/calculators/[slug]/page.tsx",
   "app/prompts/[slug]/page.tsx",
   "app/prompts/topics/[topic]/page.tsx",
   "app/guides/[slug]/page.tsx",
@@ -205,7 +207,7 @@ if (process.argv.includes("--built")) {
       errors.push(`Built sitemap page ${route} must declare its sitemap URL as canonical.`);
     }
     const isPreviewOnlyNoindex = process.env.VERCEL_ENV === "preview" &&
-      (route === "/guides" || route.startsWith("/guides/") || route === "/labs" || route.startsWith("/labs/"));
+      (route === "/" || route === "/calculators" || route.startsWith("/calculators/") || route === "/guides" || route.startsWith("/guides/") || route === "/labs" || route.startsWith("/labs/"));
     if (!isPreviewOnlyNoindex && /<meta name="robots" content="[^"]*noindex/i.test(html)) {
       errors.push(`Built sitemap page ${route} emits a noindex robots meta tag.`);
     }
@@ -218,7 +220,8 @@ if (process.argv.includes("--built")) {
     }
   }
 
-  for (const route of ["/", "/tools", "/alternatives", "/prompts", "/prompts/topics",
+  for (const route of ["/", "/calculators", "/calculators/kling-credit-calculator", "/calculators/higgsfield-video-cost-calculator",
+    "/calculators/ai-api-cost-calculator", "/calculators/ai-subscription-comparison", "/calculators/gpu-cloud-cost-calculator", "/tools", "/alternatives", "/prompts", "/prompts/topics",
     "/guides", "/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/labs/llm-cost-calculator", "/labs/hybrid-retrieval", "/labs/embedding-evaluation", "/labs/prompt-compression", "/labs/model-memory-calculator", "/labs/coding-assistant-benchmark", "/labs/rag-retrieval-latency", "/updates", "/collections", "/comparisons", "/best", "/tags",
     "/ai-stack-builder", "/compare-tools", "/about", "/editorial-policy", "/contact", "/privacy", "/terms"]) {
     if (!routes.has(route)) errors.push(`Built sitemap omits ${route}.`);

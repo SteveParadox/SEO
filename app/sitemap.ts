@@ -5,10 +5,13 @@ import { getAlternativePageStaticSlugs } from "@/lib/alternatives";
 import { PROMPT_TOPICS } from "@/lib/prompt-topics";
 import { SEARCH_DEMAND_GUIDES } from "@/lib/content/search-demand-guides";
 import { evaluationGuide, EVALUATION_GUIDES_REVISED } from "@/lib/evaluation-guides";
+import { calculatorLinks, calculatorPath, pricingReviewDate } from "@/lib/calculators/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/") },
+    { url: absoluteUrl("/"), lastModified: new Date(pricingReviewDate) },
+    { url: absoluteUrl("/calculators"), lastModified: new Date(pricingReviewDate) },
+    ...calculatorLinks.map(({slug}) => ({url: absoluteUrl(calculatorPath(slug)), lastModified: new Date(pricingReviewDate)})),
     { url: absoluteUrl("/tools") },
     { url: absoluteUrl("/alternatives") },
     { url: absoluteUrl("/prompts") },

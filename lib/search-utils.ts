@@ -1,8 +1,10 @@
 import { DATA, PUBLIC_UPDATES, hrefFor, type UnifiedKind } from "@/lib/data";
 import type { Comparison, Collection, ModelUpdate, Prompt, Tool } from "@/lib/data-types";
 import type { BestPage } from "@/lib/content/best-pages";
+import { calculatorLinks, calculatorPath, pricingReviewDate } from "@/lib/calculators/links";
 
-export type SearchContentType = "all" | UnifiedKind;
+type SearchKind = UnifiedKind | "calculator";
+export type SearchContentType = "all" | SearchKind;
 export type SearchFreshness = "all" | "new" | "week" | "recent" | "evergreen";
 export type SearchSort = "relevance" | "newest";
 
@@ -13,7 +15,7 @@ type WeightedField = {
 };
 
 export type SearchDocument = {
-  kind: UnifiedKind;
+  kind: SearchKind;
   id: string;
   slug: string;
   href: string;
@@ -43,7 +45,8 @@ export type SearchMatch = {
 
 const WHOLE_WORD_PAD = " ";
 
-const TYPE_META: Record<UnifiedKind, { label: string; tag: string; minutes: number }> = {
+const TYPE_META: Record<SearchKind, { label: string; tag: string; minutes: number }> = {
+  calculator: { label: "Calculator", tag: "CALCULATOR", minutes: 0 },
   tool: { label: "Tool", tag: "TOOL", minutes: 6 },
   prompt: { label: "Prompt", tag: "PROMPT", minutes: 5 },
   update: { label: "Update", tag: "UPDATE", minutes: 4 },
@@ -250,7 +253,7 @@ function buildBestDocument(page: BestPage): SearchDocument {
 }
 
 function createDocument(input: {
-  kind: UnifiedKind;
+  kind: SearchKind;
   id: string;
   slug: string;
   title: string;
@@ -273,7 +276,7 @@ function createDocument(input: {
     kind: input.kind,
     id: input.id,
     slug: input.slug,
-    href: hrefFor(input.kind, input.slug),
+    href: input.kind === "calculator" ? calculatorPath(input.slug) : hrefFor(input.kind, input.slug),
     title: input.title,
     subtitle: input.subtitle,
     description: input.description,
@@ -295,7 +298,29 @@ function createDocument(input: {
   };
 }
 
+function buildCalculatorDocument({ slug, title, description, keywords }: (typeof calculatorLinks)[number]) {
+  return createDocument({
+    kind: "calculator",
+    id: slug,
+    slug,
+    title,
+    subtitle: description,
+    description: keywords,
+    tags: ["calculator", "pricing"],
+    weightedFields: [
+      { label: "title", text: title, weight: 36 },
+      { label: "subtitle", text: description, weight: 18 },
+      { label: "keyword", text: keywords, weight: 48 },
+      { label: "aliases", text: "calculators costs prices", weight: 36 },
+      { label: "tag", text: "calculator", weight: 24 },
+      { label: "tag", text: "pricing", weight: 24 },
+    ],
+    updatedAtISO: pricingReviewDate,
+  });
+}
+
 const SEARCH_DOCUMENTS: SearchDocument[] = [
+  ...calculatorLinks.map(buildCalculatorDocument),
   ...DATA.tools.map(buildToolDocument),
   ...DATA.prompts.map(buildPromptDocument),
   ...PUBLIC_UPDATES.map(buildUpdateDocument),
@@ -474,6 +499,7 @@ export function getPopularSearchTags(limit = 12) {
 export function getContentTypeOptions() {
   return [
     { value: "all" as const, label: "All types" },
+    { value: "calculator" as const, label: "Calculators" },
     { value: "tool" as const, label: "Tools" },
     { value: "prompt" as const, label: "Prompts" },
     { value: "update" as const, label: "Updates" },

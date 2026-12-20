@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
+import { JsonLd } from "@/components/json-ld";
 import { ChevronRight, Home } from "lucide-react";
 
 function titleize(input: string) {
@@ -17,6 +17,11 @@ function segmentLabel(seg: string) {
   // You can customize these labels whenever you want
   const map: Record<string, string> = {
     tools: "Tools",
+    "ai-api-cost-calculator": "AI API cost calculator",
+    "ai-subscription-comparison": "AI subscription comparison",
+    "gpu-cloud-cost-calculator": "GPU cloud cost calculator",
+    "kling-credit-calculator": "Kling AI credit calculator",
+    "higgsfield-video-cost-calculator": "Higgsfield video cost calculator",
     prompts: "Prompts",
     updates: "Model Updates",
     collections: "Collections",
@@ -60,14 +65,8 @@ export function Breadcrumbs() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-3">
-      {/* JSON-LD: Google likes this more than your feelings */}
-      <Script
-        id={`breadcrumbs-jsonld-${clean}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
+      <JsonLd data={jsonLd} />
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
         {crumbs.map((c, idx) => (
           <span key={c.href} className="flex items-center gap-1">
             {idx !== 0 ? <ChevronRight className="h-3.5 w-3.5 opacity-60" /> : null}

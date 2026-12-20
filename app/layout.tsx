@@ -29,11 +29,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "XavKit",
-    template: "%s — Xavkit",
+    default: "Xavkit",
+    template: "%s | Xavkit",
   },
   description:
-    "Explore software overviews, practical prompts, comparisons and model updates. Check sources and trial candidates against your requirements.",
+    "Compare AI tools and estimate the cost of video generation, subscriptions, API calls and cloud GPUs with Xavkit.",
   robots: INDEXABLE_ROBOTS,
   // Optional: enter the verification token in Vercel to prove site ownership
   // to Google Search Console without changing any public page content.
@@ -67,7 +67,7 @@ export default function RootLayout({
     name: "Xavkit",
     url: siteUrl(),
     description:
-      "Explore software overviews, prompts, comparisons and practical evaluation guides.",
+      "Compare AI tools, estimate monthly costs and try experiments in Xavkit Labs.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${siteUrl()}/search?q={search_term_string}`,

@@ -30,23 +30,25 @@ function safeParse(raw: string | null): unknown {
 function normalize(items: unknown): RecentItem[] {
   if (!Array.isArray(items)) return [];
   return items
-    .filter(
-      (x: any) =>
-        x &&
+    .filter((value: unknown): value is Record<keyof RecentItem, string> => {
+      if (!value || typeof value !== "object") return false;
+      const x = value as Partial<Record<keyof RecentItem, unknown>>;
+      return (
         typeof x.kind === "string" &&
         typeof x.id === "string" &&
         typeof x.slug === "string" &&
         typeof x.title === "string" &&
         typeof x.subtitle === "string" &&
         typeof x.viewedAtISO === "string"
-    )
-    .map((x: any) => ({
+      );
+    })
+    .map((x) => ({
       kind: x.kind as RecentKind,
-      id: x.id as string,
-      slug: x.slug as string,
-      title: x.title as string,
-      subtitle: x.subtitle as string,
-      viewedAtISO: x.viewedAtISO as string,
+      id: x.id,
+      slug: x.slug,
+      title: x.title,
+      subtitle: x.subtitle,
+      viewedAtISO: x.viewedAtISO,
     }));
 }
 

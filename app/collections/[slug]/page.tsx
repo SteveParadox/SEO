@@ -105,34 +105,35 @@ export default async function CollectionPage({ params }: PageProps) {
       <div className="mt-6 grid gap-3">
         {!items.length && <p className="rounded-xl border p-4 text-sm">This collection is under editorial review. Explore <Link href="/guides" className="underline">current guides</Link> or <Link href="/labs" className="underline">Xavkit Labs</Link>.</p>}
         {items.map((x, i) => {
-          const item: any = x.item;
+          const { item, kind } = x;
+          if (!item) return null;
           const itemSlug = item.slug;
 
           const title =
-            x.kind === "tool"
+            kind === "tool"
               ? item.name
-              : x.kind === "prompt"
+              : kind === "prompt"
               ? item.title
               : item.headline;
 
           const subtitle =
-            x.kind === "tool"
+            kind === "tool"
               ? item.oneLiner
-              : x.kind === "prompt"
+              : kind === "prompt"
               ? item.purpose
               : item.tldr;
 
           return (
             <Link
-              key={`${x.kind}-${item.id}`}
-              href={hrefFor(x.kind, itemSlug)}
+              key={`${kind}-${item.id}`}
+              href={hrefFor(kind, itemSlug)}
               className="block"
             >
               <Card className="rounded-2xl hover:bg-muted/40 transition">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-base flex items-center gap-2">
                     <Badge variant="outline" className="rounded-full capitalize">
-                      {x.kind}
+                      {kind}
                     </Badge>
                     <span className="line-clamp-1">
                       {i + 1}. {title}

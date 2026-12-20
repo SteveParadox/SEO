@@ -1,350 +1,127 @@
-// components/site-header.tsx
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, type ComponentType } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import {
-  Sparkles,
-  Menu,
-  X,
-  Search,
-  Flame,
-  Bookmark,
-  Clock,
-  Tag,
-  BookOpen,
-  FlaskConical,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Bookmark, ChevronDown, Clock, Menu, Search, X } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SavedCountBadge } from "@/components/saved-count-badge";
 import { RecentCountBadge } from "@/components/recent-count-badge";
 
-interface NavItem {
-  href: string;
-  label: string;
-  description: string;
-}
+const primary = [
+  ["/tools", "Tools"],
+  ["/comparisons", "Comparisons"],
+  ["/guides", "Guides"],
+  ["/labs", "Labs"],
+] as const;
 
-interface UtilityItem {
-  href: string;
-  label: string;
-  icon: ComponentType<{ className?: string }>;
-}
-
-const PRIMARY_NAV: NavItem[] = [
-  { href: "/tools", label: "Tools", description: "Browse AI products by use case." },
-  { href: "/alternatives", label: "Alternatives", description: "Find alternatives to a tool you already use." },
-  { href: "/prompts", label: "Prompts", description: "Find reusable prompts with real guidance." },
-  { href: "/best", label: "Tool Rankings", description: "Compare AI tools by use case, budget, and skill level." },
-  { href: "/ai-stack-builder", label: "Builder", description: "Generate a practical AI stack by goal, budget, and skill level." },
-  { href: "/updates", label: "Updates", description: "Track meaningful model and ecosystem changes." },
-  { href: "/comparisons", label: "Comparisons", description: "See side-by-side picks and tradeoffs." },
-  { href: "/collections", label: "Collections", description: "Explore grouped workflows and resources." },
-];
-
-const SECONDARY_NAV: UtilityItem[] = [
-  { href: "/labs", label: "Labs", icon: FlaskConical },
-  { href: "/guides", label: "Guides", icon: BookOpen },
-  { href: "/tags", label: "Tags", icon: Tag },
-  { href: "/trending", label: "Trending", icon: Flame },
-];
-
-function isActivePath(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+const more = [
+  ["/compare-tools", "Compare tools"],
+  ["/ai-stack-builder", "AI stack builder"],
+  ["/alternatives", "Alternatives"],
+  ["/best", "Tool rankings"],
+  ["/prompts", "Prompts"],
+  ["/collections", "Collections"],
+  ["/updates", "Updates"],
+  ["/trending", "Trending"],
+  ["/tags", "Tags"],
+] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const panel = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
 
-  // Handle scroll effect for enhanced header styling
+  function close() {
+    if (panel.current) panel.current.open = false;
+  }
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu on window resize to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !panel.current?.contains(event.target)) close();
     }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
 
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileMenuOpen]);
+  useEffect(close, [pathname]);
 
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  function current(href: string) {
+    if (pathname === href) return "page";
+    if (pathname.startsWith(href + "/")) return "location";
+    return undefined;
+  }
+
+  const navLink = "rounded-md px-3 py-2 font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 aria-[current]:text-[#1748dd]";
+  const utility = "flex min-h-10 min-w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 aria-[current]:text-[#1748dd]";
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-50 w-full border-b transition-all duration-200 ${
-          isScrolled
-            ? "bg-background/95 backdrop-blur-md shadow-sm"
-            : "bg-background/80 backdrop-blur-sm"
-        }`}
-      >
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex min-h-16 items-center justify-between gap-4 py-3">
-            {/* Logo & Brand */}
-            <a className="flex items-center gap-2.5 shrink-0 group" aria-label="XavKit Home" href="/">
-              <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 flex items-center justify-center shadow-sm transition-all group-hover:shadow-md group-hover:scale-105"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sparkles h-5 w-5 text-primary" aria-hidden="true"><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></div><div className="hidden sm:block"><div className="font-semibold text-base leading-tight">XavKit</div><div className="text-xs text-muted-foreground">AI tools &amp; updates</div></div></a>
-
-            <div className="hidden min-w-0 flex-1 flex-col gap-2 lg:flex">
-              <nav className="flex items-center gap-1">
-                {PRIMARY_NAV.map((item) => {
-                  const active = isActivePath(pathname, item.href);
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                        active
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-                      }`}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <nav className="flex items-center gap-1">
-                {SECONDARY_NAV.map((item) => {
-                  const active = isActivePath(pathname, item.href);
-                  const Icon = item.icon;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs transition-colors ${
-                        active
-                          ? "bg-muted text-foreground"
-                          : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
-                      }`}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-
-            {/* Desktop Actions */}
-            <div className="hidden md:flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-lg"
-                asChild
-              >
-                <Link href="/search" className="gap-2">
-                  <Search className="h-4 w-4" />
-                  <span className="hidden lg:inline">Search</span>
-                </Link>
-              </Button>
-
-              <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-lg"
-                asChild
-              >
-                <Link href="/saved" className="gap-2">
-                  <Bookmark className="h-4 w-4" />
-                  <SavedCountBadge />
-                </Link>
-              </Button>
-
-              <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-lg relative"
-                asChild
-              >
-                <Link href="/recent" className="gap-2">
-                  <Clock className="h-4 w-4" />
-                  <RecentCountBadge />
-                </Link>
-              </Button>
-            </div>
-
-            {/* Mobile Actions */}
-            <div className="flex md:hidden items-center gap-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-lg"
-                asChild
-              >
-                <Link href="/search" aria-label="Search">
-                  <Search className="h-5 w-5" />
-                </Link>
-              </Button>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-lg"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={isMobileMenuOpen}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Menu className="h-5 w-5" />
-                )}
-              </Button>
-            </div>
+      <header className="sticky top-0 z-50 border-b bg-white text-slate-950">
+        <nav aria-label="Main" className="relative mx-auto flex h-16 max-w-7xl items-center gap-1 px-3 text-sm sm:gap-2 sm:px-6">
+          <Link href="/" aria-label="Xavkit home" className="mr-auto flex items-center gap-1.5 text-xl font-bold tracking-tight lg:mr-5">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="#1748dd" aria-hidden="true">
+              <path d="M0 2h8.5L28 26h-8.5zM19.5 2H28l-9.6 11.8-4.25-5.2zM0 26l9.6-11.8 4.25 5.2L8.5 26z" />
+            </svg>
+            Xavkit
+          </Link>
+          <Link href="/calculators" aria-current={current("/calculators")}
+            className="inline-flex min-h-10 items-center rounded-md px-2 font-semibold text-[#1748dd] hover:bg-blue-50 aria-[current]:bg-blue-50 sm:px-3">
+            Calculators
+          </Link>
+          <div className="mr-auto hidden items-center lg:flex">
+            {primary.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={current(href)} className={navLink}>{label}</Link>
+            ))}
           </div>
-        </div>
-
-        <Breadcrumbs />
-      </header>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
-          onClick={closeMobileMenu}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Mobile Menu Panel */}
-      <div
-        className={`fixed top-16 right-0 z-40 h-[calc(100vh-4rem)] w-full max-w-sm bg-background border-l shadow-xl md:hidden transform transition-transform duration-300 ease-in-out ${
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <nav className="flex flex-col h-full overflow-y-auto">
-          <div className="p-4 space-y-1 flex-1">
-            <div className="pb-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                Browse
+          <Link href="/search" aria-label="Search" aria-current={current("/search")} className={utility + " gap-2 sm:border sm:px-3"}>
+            <Search className="size-[18px]" aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+          </Link>
+          <Link href="/saved" aria-current={current("/saved")} className={utility + " max-md:hidden"}>
+            <Bookmark className="size-[18px]" aria-hidden="true" /><span className="sr-only">Saved</span>
+            <SavedCountBadge />
+          </Link>
+          <Link href="/recent" aria-current={current("/recent")} className={utility + " max-md:hidden"}>
+            <Clock className="size-[18px]" aria-hidden="true" /><span className="sr-only">Recent</span>
+            <RecentCountBadge />
+          </Link>
+          <details
+            ref={panel}
+            className="group"
+            onBlur={event => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+            }}
+            onKeyDown={event => {
+              if (event.key === "Escape") {
+                close();
+                trigger.current?.focus();
+              }
+            }}
+          >
+            <summary ref={trigger} aria-label="More pages" className={utility + " cursor-pointer list-none gap-1 font-medium group-open:bg-slate-100 lg:px-3 [&::-webkit-details-marker]:hidden"}>
+              <span className="hidden lg:inline">More</span>
+              <ChevronDown aria-hidden="true" className="hidden size-4 group-open:rotate-180 lg:block" />
+              <Menu aria-hidden="true" className="size-5 group-open:hidden lg:hidden" />
+              <X aria-hidden="true" className="hidden size-5 max-lg:group-open:block" />
+            </summary>
+            <div className="absolute right-3 top-full mt-1 grid max-h-[calc(100dvh-5rem)] w-[min(22rem,calc(100vw-1.5rem))] grid-cols-2 gap-1 overflow-y-auto overscroll-contain rounded-xl border bg-white p-2 shadow-lg sm:right-6">
+              {primary.map(([href, label]) => (
+                <Link key={href} href={href} onClick={close} aria-current={current(href)} className={navLink + " lg:hidden"}>{label}</Link>
+              ))}
+              {more.map(([href, label]) => (
+                <Link key={href} href={href} onClick={close} aria-current={current(href)} className={navLink}>{label}</Link>
+              ))}
+              <div className="col-span-2 grid grid-cols-2 gap-1 border-t pt-2 md:hidden">
+                <Link href="/saved" onClick={close} className={navLink}>Saved<SavedCountBadge /></Link>
+                <Link href="/recent" onClick={close} className={navLink}>Recent<RecentCountBadge /></Link>
               </div>
             </div>
-
-            <div className="space-y-1">
-              {PRIMARY_NAV.map((item) => {
-                const active = isActivePath(pathname, item.href);
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMobileMenu}
-                    className={`block rounded-xl px-4 py-3 transition-colors ${
-                      active ? "bg-muted" : "hover:bg-muted"
-                    }`}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <div className="text-base font-medium">{item.label}</div>
-                    <div className="mt-1 text-sm text-muted-foreground">{item.description}</div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="py-4">
-              <div className="border-t" />
-            </div>
-
-            <div className="pb-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                Utilities
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              {SECONDARY_NAV.map((item) => {
-                const active = isActivePath(pathname, item.href);
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMobileMenu}
-                    className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
-                      active ? "bg-muted" : "hover:bg-muted"
-                    }`}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span className="text-base font-medium">{item.label}</span>
-                  </Link>
-                );
-              })}
-
-              <Link
-                href="/saved"
-                onClick={closeMobileMenu}
-                className="flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg hover:bg-muted transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <Bookmark className="h-5 w-5" />
-                  <span>Library</span>
-                </div>
-                <SavedCountBadge />
-              </Link>
-
-              <Link
-                href="/recent"
-                onClick={closeMobileMenu}
-                className="flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg hover:bg-muted transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5" />
-                  <span>Recent</span>
-                </div>
-                <RecentCountBadge />
-              </Link>
-            </div>
-          </div>
-
-          {/* Newsletter CTA - Bottom */}
-          <div className="p-4 border-t bg-muted/30">
-            <Link
-              href="/#newsletter"
-              onClick={closeMobileMenu}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>Get the weekly drop</span>
-            </Link>
-          </div>
+          </details>
         </nav>
+      </header>
+      <div className="[&>div]:pt-3">
+        <Breadcrumbs />
       </div>
     </>
   );

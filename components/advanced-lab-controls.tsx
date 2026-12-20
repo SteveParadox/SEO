@@ -44,7 +44,25 @@ function Coding(){const [model,setModel]=useState(""),[rows,setRows]=useState(()
 function Rag(){const [method,setMethod]=useState<Method>("hybrid"),[k,setK]=useState(3),[timing,setTiming]=useState<{method:Method;p50:number;p95:number;count:number}|null>(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState("");
  const generation=useRef(0),active=useRef(false);
- useEffect(()=>{const cancelOnHide=()=>{if(active.current&&document.visibilityState!=="visible"){active.current=false;generation.current++;setBusy(false);setTiming(null);setError("Trial interrupted: keep the tab visible and run it again.");}};document.addEventListener("visibilitychange",cancelOnHide);return ()=>{active.current=false;generation.current++;document.removeEventListener("visibilitychange",cancelOnHide);};},[]);
+ useEffect(() => {
+  const invalidateTrial = () => {
+   active.current = false;
+   generation.current++;
+  };
+  const cancelOnHide = () => {
+   if (active.current && document.visibilityState !== "visible") {
+    invalidateTrial();
+    setBusy(false);
+    setTiming(null);
+    setError("Trial interrupted: keep the tab visible and run it again.");
+   }
+  };
+  document.addEventListener("visibilitychange", cancelOnHide);
+  return () => {
+   invalidateTrial();
+   document.removeEventListener("visibilitychange", cancelOnHide);
+  };
+ }, []);
  const r=ragExperiment(method,k);
  function cancel(){active.current=false;generation.current++;setBusy(false);setTiming(null);setError("");}
  async function measure(){

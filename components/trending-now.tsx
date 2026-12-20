@@ -40,7 +40,7 @@ export function TrendingNow({ limit = 4 }: { limit?: number }) {
             <Flame className="h-5 w-5" /> For you on this device
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Recommendations based on this browser's activity, not site-wide popularity.
+            Recommendations based on this browser&apos;s activity, not site-wide popularity.
           </p>
         </div>
         <Link href="/trending" className="text-sm text-muted-foreground hover:text-foreground">
