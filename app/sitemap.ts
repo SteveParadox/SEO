@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { DATA, getAllTagsWithCounts, getLatestUpdatedForTag, resolveCollectionItems } from "@/lib/data";
+import { topicGuide } from "@/lib/topic-guides";
 import { absoluteUrl } from "@/lib/seo";
 import { getAlternativePageStaticSlugs } from "@/lib/alternatives";
 import { PROMPT_TOPICS } from "@/lib/prompt-topics";
@@ -7,13 +8,18 @@ import { SEARCH_DEMAND_GUIDES } from "@/lib/content/search-demand-guides";
 import { evaluationGuide, EVALUATION_GUIDES_REVISED } from "@/lib/evaluation-guides";
 import { calculatorLinks, calculatorPath, pricingReviewDate } from "@/lib/calculators/links";
 
+// The profile alternatives and curated topic sections first shipped together.
+const switchingReview = "2026-12-20";
+const reviewedDate = (date?: string | null) =>
+  new Date(date && date > switchingReview ? date : switchingReview);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: new Date(pricingReviewDate) },
     { url: absoluteUrl("/calculators"), lastModified: new Date(pricingReviewDate) },
     ...calculatorLinks.map(({slug}) => ({url: absoluteUrl(calculatorPath(slug)), lastModified: new Date(pricingReviewDate)})),
     { url: absoluteUrl("/tools") },
-    { url: absoluteUrl("/alternatives") },
+    { url: absoluteUrl("/alternatives"), lastModified: new Date("2026-12-20") },
     { url: absoluteUrl("/prompts") },
     { url: absoluteUrl("/prompts/topics") },
     { url: absoluteUrl("/guides") },
@@ -35,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/best") },
     { url: absoluteUrl("/tags") },
     { url: absoluteUrl("/about") },
-    { url: absoluteUrl("/editorial-policy") },
+    { url: absoluteUrl("/editorial-policy"), lastModified: new Date("2026-12-20") },
     { url: absoluteUrl("/contact"), lastModified: new Date("2026-12-20") },
     { url: absoluteUrl("/privacy") },
     { url: absoluteUrl("/terms") },
@@ -43,12 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const tools = DATA.tools.map((t) => ({
     url: absoluteUrl(`/tools/${t.slug}`),
-    lastModified: new Date(t.updatedAtISO),
+    lastModified: reviewedDate(t.updatedAtISO),
   }));
 
   const prompts = DATA.prompts.map((p) => ({
     url: absoluteUrl(`/prompts/${p.slug}`),
-    lastModified: new Date(p.updatedAtISO),
+    lastModified: p.slug === "customer-support-email-reply-writer" ? reviewedDate(p.updatedAtISO) : new Date(p.updatedAtISO),
   }));
 
   // Curated, crawlable topic hubs make important prompt families easy to discover.
@@ -90,14 +96,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const tags = getAllTagsWithCounts()
-    .filter(({ count }) => count >= 2)
+    .filter(({ tag, count }) => count >= 2 && topicGuide(tag))
     .map(({ tag }) => {
       const lastModified = getLatestUpdatedForTag(tag);
-    const slug = encodeURIComponent(tag.trim().toLowerCase());
-    return {
-      url: absoluteUrl(`/tags/${slug}`),
-      lastModified: lastModified ? new Date(lastModified) : undefined,
-    };
+      const slug = encodeURIComponent(tag.trim().toLowerCase());
+      return { url: absoluteUrl(`/tags/${slug}`), lastModified: reviewedDate(lastModified) };
     });
 
   return [

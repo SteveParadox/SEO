@@ -1,3 +1,4 @@
+import "./site-origin";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { DATA, getToolBySlug, getUpdateBySlug, getPromptBySlug } from "../lib/data";

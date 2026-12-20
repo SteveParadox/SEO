@@ -6,38 +6,20 @@ export const tools: Tool[] = [
     id: "t1",
     slug: "cursor",
     name: "Cursor",
-    oneLiner: "AI-first editor that makes refactors feel less like punishment.",
-    description:
-      "Cursor is a code editor built around AI workflows (multi-file edits, codebase-wide context, and agent-style changes). It shines when you want to ship faster, but still need reviewable diffs.",
-    useCases: [
-      "Refactor across multiple files",
-      "Generate scaffolds safely",
-      "Navigate large codebases",
-      "Draft tests and small utilities",
-    ],
-    pros: [
-      "Strong codebase-context UX",
-      "Fast iteration loop",
-      "Great diff/patch workflow",
-      "Multi-file editing and agent flows",
-    ],
-    cons: [
-      "Still makes confident mistakes",
-      "Can encourage sloppy review habits",
-      "Paid tiers can add up if you live in it",
-    ],
-    pricing: {
-      tier: "freemium",
-      note: "Free Hobby tier + paid tiers (Pro and above). Pro is commonly listed at $20/mo; higher tiers expand limits and context windows.",
-    },
+    oneLiner: "Cursor is now Grok Build. The desktop editor supports changes across files.",
+    description: "Cursor became Grok Build on 30 November 2026. If you use the desktop editor, try a small change that touches the data model and its tests before moving a whole project.",
+    useCases: ["Multi-file changes", "Walking through unfamiliar code", "Drafting unit tests"],
+    pros: ["Review changes across files", "Keep the code and test changes together"],
+    cons: ["Generated changes need review", "An editor migration may affect existing extensions"],
+    pricing: { tier: "freemium", note: "Check the current Grok Build account limits before renewing an older plan." },
     alternatives: [
       { name: "VS Code + Copilot", slug: "vscode-copilot" },
       { name: "JetBrains AI", slug: "jetbrains-ai" },
       { name: "Windsurf", slug: "windsurf" },
     ],
     tags: ["dev", "coding", "editor", "ai-native"],
-    updatedAtISO: "2026-01-24",
-    officialUrl: "https://cursor.com",
+    updatedAtISO: "2026-12-20",
+    officialUrl: "https://grok.com/news/cursor-is-now-grok-build",
   },
 
   {
@@ -94,7 +76,7 @@ export const tools: Tool[] = [
     cons: ["Costs scale with usage", "Ethics/legal risk if abused", "Quality varies by language/accent"],
     pricing: { tier: "freemium", note: "Free tier + paid plans", details: "Plans differ by usage/limits; check official tiers." },
     alternatives: [
-      { name: "PlayHT", slug: "playht" },
+      { name: "Google Cloud Text-to-Speech", slug: "google-cloud-tts" },
       { name: "Azure TTS", slug: "azure-tts" },
       { name: "Resemble AI", slug: "resemble-ai" },
     ],
@@ -197,7 +179,7 @@ export const tools: Tool[] = [
     alternatives: [
       { name: "Notion", slug: "notion" },
       { name: "Logseq", slug: "logseq" },
-      { name: "Roam Research", slug: "roam" },
+      { name: "Roam Research", slug: "roam-research" },
     ],
     tags: ["notes", "productivity", "knowledge", "pkm"],
     updatedAtISO: "2026-01-24",
@@ -235,9 +217,9 @@ export const tools: Tool[] = [
     cons: ["Workflow can be awkward (Discord)", "No real free tier", "Not ideal for precise edits"],
     pricing: { tier: "paid", note: "Subscription-based" },
     alternatives: [
-      { name: "DALL·E", slug: "dalle" },
+      { name: "GPT Image", slug: "gpt-image" },
       { name: "Stable Diffusion", slug: "stable-diffusion" },
-      { name: "Leonardo", slug: "leonardo" },
+      { name: "Leonardo", slug: "leonardo-ai" },
     ],
     tags: ["image", "ai", "design", "creator"],
     updatedAtISO: "2026-01-24",
@@ -396,24 +378,19 @@ export const tools: Tool[] = [
     id: "t21",
     slug: "playht",
     name: "PlayHT",
-    oneLiner: "Text-to-speech with solid voice options for creators and devs.",
-    description:
-      "PlayHT is a text-to-speech platform for voiceovers and product TTS, with a range of voices and dev-friendly integrations. It's a practical alternative when you want good quality without over-optimizing for 'perfect acting'.",
-    useCases: ["Voiceovers", "Narration", "App TTS", "Content dubbing", "Explainer videos"],
-    pros: ["Good voice variety", "Useful APIs", "Decent creator workflow", "Practical for product TTS"],
-    cons: ["Quality varies per voice", "Costs scale with usage", "Some voices can sound inconsistent across long reads"],
-    pricing: {
-      tier: "paid",
-      note: "Paid plans (usage-based tiers)",
-      details: "Pricing varies by plan and usage limits. Best to estimate from expected monthly characters/minutes.",
-    },
+    oneLiner: "A migration reference for projects that used the former PlayHT voice service.",
+    description: "PlayHT has closed. For an existing series, keep the final recordings together with the approved scripts. Identify which lines still need revisions before choosing a replacement voice.",
+    useCases: ["Revising old voiceovers", "Replacing a narration service"],
+    pros: ["Saved audio provides a timing reference for replacement takes"],
+    cons: ["A saved script alone cannot reproduce a voice", "Check the rights attached to every recording you plan to reuse"],
+    pricing: { tier: "paid", note: "Historical listing. No current subscription is offered here." },
     alternatives: [
       { name: "ElevenLabs", slug: "elevenlabs" },
       { name: "Azure TTS", slug: "azure-tts" },
       { name: "Resemble AI", slug: "resemble-ai" },
     ],
     tags: ["audio", "voice", "creator", "dev"],
-    updatedAtISO: "2026-01-24",
+    updatedAtISO: "2026-12-20",
   },
 
   {
@@ -451,8 +428,7 @@ export const tools: Tool[] = [
     },
     alternatives: [
       { name: "ElevenLabs", slug: "elevenlabs" },
-      { name: "PlayHT", slug: "playht" },
-      { name: "Google Cloud TTS", slug: "google-cloud-tts" },
+      { name: "Google Cloud Text-to-Speech", slug: "google-cloud-tts" },
     ],
     tags: ["audio", "voice", "tts", "dev", "enterprise"],
     updatedAtISO: "2026-01-24",
@@ -462,20 +438,20 @@ export const tools: Tool[] = [
     id: "t23",
     slug: "dalle",
     name: "DALL·E",
-    oneLiner: "OpenAI's image generator for straightforward generation and editing.",
-    description:
-      "DALL·E creates images from text descriptions with a clean interface and clear licensing. Good for product images, illustrations, and quick visual concepts when you need reliability over cutting-edge aesthetics.",
-    useCases: ["Product images", "Quick illustrations", "Concept visualization", "Image editing", "Marketing graphics"],
-    pros: ["Straightforward interface", "Good editing features", "Clear licensing", "Reliable results"],
-    cons: ["Less aesthetic consistency than Midjourney", "Credit costs add up", "Style options more limited"],
-    pricing: { tier: "paid", note: "Credit-based pricing through OpenAI" },
+    oneLiner: "A reference for moving saved DALL·E work to a current image model.",
+    officialUrl: "https://developers.openai.com/api/docs/models/dall-e-3",
+    description: "OpenAI removed DALL·E 3 from its API. Keep the source image, dimensions and brief for each asset you still use. A different model can interpret the same prompt very differently.",
+    useCases: ["Adapting old illustrations", "Replacing a retired image API"],
+    pros: ["Existing art can serve as a visual reference for replacement work"],
+    cons: ["Old API calls require migration", "Text and layout may change when regenerating images"],
+    pricing: { tier: "paid", note: "The retired DALL·E 3 API has no current price. Estimate the cost of the model you choose to replace it." },
     alternatives: [
       { name: "Midjourney", slug: "midjourney" },
       { name: "Stable Diffusion", slug: "stable-diffusion" },
-      { name: "Leonardo", slug: "leonardo" },
+      { name: "Leonardo", slug: "leonardo-ai" },
     ],
     tags: ["image", "ai", "design"],
-    updatedAtISO: "2026-01-24",
+    updatedAtISO: "2026-12-20",
   },
 
   {
@@ -491,8 +467,8 @@ export const tools: Tool[] = [
     pricing: { tier: "free", note: "Free open-source software (hosting/compute costs vary)" },
     alternatives: [
       { name: "Midjourney", slug: "midjourney" },
-      { name: "DALL·E", slug: "dalle" },
-      { name: "Leonardo", slug: "leonardo" },
+      { name: "GPT Image", slug: "gpt-image" },
+      { name: "Leonardo", slug: "leonardo-ai" },
     ],
     tags: ["image", "ai", "open-source"],
     updatedAtISO: "2026-01-24",
@@ -571,7 +547,7 @@ export const tools: Tool[] = [
     alternatives: [
       { name: "Make", slug: "make" },
       { name: "n8n", slug: "n8n" },
-      { name: "Integromat", slug: "integromat" },
+      { name: "Pipedream", slug: "pipedream" },
     ],
     tags: ["automation", "no-code", "productivity"],
     updatedAtISO: "2026-01-24",
@@ -630,7 +606,6 @@ export const tools: Tool[] = [
     pricing: { tier: "freemium", note: "Free for individuals + paid team plans starting around $15/user/mo" },
     alternatives: [
       { name: "Sketch", slug: "sketch" },
-      { name: "Adobe XD", slug: "adobe-xd" },
       { name: "Penpot", slug: "penpot" },
     ],
     tags: ["design", "ui", "collaboration"],
@@ -650,7 +625,7 @@ export const tools: Tool[] = [
     pricing: { tier: "paid", note: "Subscription or one-time license, typically around $10/mo or $99 one-time" },
     alternatives: [
       { name: "Figma", slug: "figma" },
-      { name: "Adobe XD", slug: "adobe-xd" },
+      { name: "Penpot", slug: "penpot" },
       { name: "Affinity Designer", slug: "affinity-designer" },
     ],
     tags: ["design", "mac", "ui"],
@@ -661,61 +636,40 @@ export const tools: Tool[] = [
     id: "t33",
     slug: "adobe-xd",
     name: "Adobe XD",
-    oneLiner: "Adobe's design tool that's fine if you're already paying for Creative Cloud.",
-    description:
-      "Adobe XD still makes the most sense for teams that are already deeply committed to Adobe workflows and want a lightweight way to move from mockups to clickable prototypes. The problem is that most modern product teams now evaluate design tools around collaboration, component systems, developer handoff, and hiring familiarity, and XD is weaker on all of those than the category leaders. That makes it hard to recommend as a fresh standard unless Creative Cloud bundling matters more to you than momentum and ecosystem depth.",
-    useCases: [
-      "Simple UI mockups",
-      "Clickable prototypes",
-      "Adobe-heavy creative workflows",
-      "Internal concept validation",
-      "Small design projects without complex collaboration"
-    ],
-    pros: [
-      "Included for many Creative Cloud subscribers",
-      "Comfortable for teams already using Adobe tooling",
-      "Clean learning curve for basic prototyping",
-      "Reasonable option for lighter-weight design tasks"
-    ],
-    cons: [
-      "Collaboration story is weaker than Figma",
-      "Community momentum and hiring familiarity are lower",
-      "Feature development feels behind category leaders",
-      "Long-term strategic direction remains less convincing"
-    ],
-    pricing: {
-      tier: "freemium",
-      note: "Free basic + included in Creative Cloud (~$55/mo)",
-      details: "The price argument for XD is mostly a bundle argument. If you are buying Creative Cloud anyway, XD feels cheap. If you are choosing a design platform from scratch, the opportunity cost versus Figma or Sketch matters more."
-    },
+    oneLiner: "Adobe XD is in maintenance mode. Preserve your prototypes before moving files.",
+    officialUrl: "https://helpx.adobe.com/xd/desktop.html",
+    description: "For an existing XD project, export the artboards and record a walkthrough of each interaction. A folder of images alone cannot tell a new designer how a checkout or sign-in flow behaved.",
+    useCases: ["Maintaining existing prototypes", "Handing off an archive"],
+    pros: ["Original files preserve an editable reference for existing users"],
+    cons: ["Adobe has stopped developing new XD features", "Interactions may need rebuilding in another tool"],
+    pricing: { tier: "paid", note: "Check XD access on your existing Adobe account before committing to further work in this format." },
     alternatives: [
       { name: "Figma", slug: "figma" },
       { name: "Sketch", slug: "sketch" },
       { name: "Framer", slug: "framer" },
     ],
     tags: ["design", "adobe", "ui"],
-    updatedAtISO: "2026-01-24",
+    updatedAtISO: "2026-12-20",
   },
 
   {
     id: "t34",
     slug: "linear",
     name: "Linear",
+    oneLiner: "Issue tracking for software teams that plan work in cycles.",
     officialUrl: "https://linear.app/",
-    oneLiner: "Project management built for engineering velocity, not process bureaucracy.",
-    description:
-      "Linear is an issue tracker and project management tool designed for speed with keyboard shortcuts, clean design, and Git integration. Loved by engineering teams who hate Jira.",
-    useCases: ["Issue tracking", "Sprint planning", "Roadmaps", "Bug tracking", "Engineering workflows"],
-    pros: ["Very fast", "Keyboard-driven", "Clean interface", "Great Git integration", "Modern UX"],
-    cons: ["Limited customization", "Best for pure engineering", "Expensive for large teams", "Less flexible than Jira"],
-    pricing: { tier: "freemium", note: "Free for small teams + paid plans around $8/user/mo" },
+    description: "Linear groups issues into projects and cycles. For a release with work across several teams, compare how each team handles a reopened issue and what happens to the release date.",
+    useCases: ["Bug triage", "Cycle planning", "Tracking work linked to pull requests"],
+    pros: ["Keyboard shortcuts for triage", "Links between issues and code changes"],
+    cons: ["An unusual approval process may need extra steps", "Check access for people outside the engineering team"],
+    pricing: { tier: "freemium", note: "Check issue limits and the seats you need for the next project on the current plan." },
     alternatives: [
       { name: "Jira", slug: "jira" },
-      { name: "Height", slug: "height" },
+      { name: "Asana", slug: "asana" },
       { name: "Plane", slug: "plane" },
     ],
     tags: ["project-management", "dev", "productivity"],
-    updatedAtISO: "2026-01-24",
+    updatedAtISO: "2026-12-20",
   },
 
   {
@@ -844,20 +798,20 @@ export const tools: Tool[] = [
     id: "t41",
     slug: "square",
     name: "Square",
-    oneLiner: "Payment processing that actually works for retail and online together.",
-    description:
-      "Square provides unified payment processing for in-person and online sales with POS hardware and software. Best for retail businesses wanting consistent experience across channels.",
-    useCases: ["Retail payments", "Restaurant POS", "Online store", "Invoicing", "Appointments"],
-    pros: ["Unified in-person and online", "Easy hardware", "Good for retail", "Simple pricing", "Quick setup"],
-    cons: ["Less flexible for complex online needs", "Account stability issues reported", "Limited customization"],
-    pricing: { tier: "paid", note: "2.9% + $0.30 online, 2.6% + $0.10 in-person" },
+    oneLiner: "Take card payments at a counter or online.",
+    officialUrl: "https://squareup.com/us/en/pricing",
+    description: "Square combines payments with point-of-sale tools. Separate card-present sales from online orders when estimating costs. The same monthly revenue can produce different fees depending on how people pay.",
+    useCases: ["Retail checkouts", "Invoicing", "In-person pickup of online orders"],
+    pros: ["Hardware and checkout software from one provider", "Records for card sales and returns"],
+    cons: ["Hardware availability varies by country", "A fixed charge matters more for small purchases"],
+    pricing: { tier: "paid", note: "Rates depend on the country, plan and payment method. The provider link shows US pricing." },
     alternatives: [
       { name: "Stripe", slug: "stripe" },
       { name: "Clover", slug: "clover" },
       { name: "PayPal", slug: "paypal" },
     ],
     tags: ["payments", "pos", "retail"],
-    updatedAtISO: "2026-01-24",
+    updatedAtISO: "2026-12-20",
   },
 
   {
@@ -1014,7 +968,7 @@ export const tools: Tool[] = [
     alternatives: [
       { name: "Calendly", slug: "calendly" },
       { name: "SavvyCal", slug: "savvycal" },
-      { name: "YouCanBookMe", slug: "youbookme" },
+      { name: "YouCanBookMe", slug: "youcanbookme" },
     ],
     tags: ["scheduling", "productivity", "open-source"],
     updatedAtISO: "2026-01-24",
@@ -1032,8 +986,8 @@ export const tools: Tool[] = [
     cons: ["Export quality has limits", "Learning curve for traditional editors", "Subscription required for best features"],
     pricing: { tier: "freemium", note: "Free basic + paid plans starting $12/user/mo" },
     alternatives: [
-      { name: "Adobe Premiere", slug: "premiere" },
-      { name: "Final Cut Pro", slug: "final-cut" },
+      { name: "Adobe Premiere", slug: "adobe-premiere" },
+      { name: "Final Cut Pro", slug: "final-cut-pro" },
       { name: "Riverside", slug: "riverside" },
     ],
     tags: ["video", "audio", "editing", "creator"],
@@ -1072,7 +1026,7 @@ export const tools: Tool[] = [
   },
   alternatives: [
     { name: "ElevenLabs", slug: "elevenlabs" },
-    { name: "PlayHT", slug: "playht" },
+    { name: "Google Cloud Text-to-Speech", slug: "google-cloud-tts" },
     { name: "Murf", slug: "murf" }
   ],
   tags: ["audio", "voice", "tts", "ai", "developer"],
@@ -1149,7 +1103,7 @@ export const tools: Tool[] = [
   },
   alternatives: [
     { name: "Midjourney", slug: "midjourney" },
-    { name: "DALL·E", slug: "dalle" },
+    { name: "GPT Image", slug: "gpt-image" },
     { name: "Stable Diffusion", slug: "stable-diffusion" }
   ],
   tags: ["image", "design", "art", "ai", "creative"],
@@ -1186,7 +1140,7 @@ export const tools: Tool[] = [
     note: "One-time purchase around $299"
   },
   alternatives: [
-    { name: "Adobe Premiere", slug: "premiere" },
+    { name: "Adobe Premiere", slug: "adobe-premiere" },
     { name: "DaVinci Resolve", slug: "davinci-resolve" },
     { name: "Descript", slug: "descript" }
   ],
@@ -1539,31 +1493,26 @@ export const tools: Tool[] = [
   id: "t64",
   slug: "logseq",
   name: "Logseq",
-  oneLiner: "Local-first, open-source note-taking for people who think in graphs.",
+  oneLiner: "Keep a daily journal and link notes by topic, even offline.",
   description:
-    "Logseq is a knowledge management and note-taking tool built around outlines, backlinks, and daily notes. It stores data locally in plain text files, making it popular with privacy-conscious users who want Roam-style workflows without cloud lock-in.",
+    "Logseq is free for personal notes stored on your device. If you want Logseq to sync notes between a phone and a laptop, its beta starts at a $5 monthly contribution. Check which kind of graph you use before paying.",
   useCases: [
-    "Personal knowledge management",
-    "Daily notes",
-    "Research organization",
-    "Second brain systems",
-    "Learning and note-taking"
+    "Link a meeting note to the project it belongs to",
+    "Find journal entries that mention a research topic",
+    "Collect tasks from several days in one view"
   ],
   pros: [
-    "Local-first and privacy-friendly",
-    "Open source",
-    "Strong backlinking and graph view",
-    "Markdown and Org-mode support",
-    "Offline-first workflow"
+    "Read and edit local notes offline",
+    "Reference an individual block in another note",
+    "Use Markdown or Org files with classic file graphs"
   ],
   cons: [
-    "Mobile experience is still rough",
-    "Sync requires setup or paid service",
-    "UI can feel unfinished"
+    "Logseq’s hosted sync requires an active contribution during the beta",
+    "Database graphs need a different backup process from file graphs"
   ],
   pricing: {
     tier: "freemium",
-    note: "Free local use + optional paid sync service"
+    note: "Free local notes. Logseq Sync beta starts at $5 per month."
   },
   alternatives: [
     { name: "Roam Research", slug: "roam-research" },
@@ -1571,7 +1520,8 @@ export const tools: Tool[] = [
     { name: "Notion", slug: "notion" }
   ],
   tags: ["notes", "knowledge", "open-source", "productivity"],
-  updatedAtISO: "2026-01-28",
+  updatedAtISO: "2026-12-20",
+  officialUrl: "https://logseq.com/",
 },
 {
   id: "t65",
@@ -1729,39 +1679,20 @@ export const tools: Tool[] = [
   id: "t69",
   slug: "affinity-designer",
   name: "Affinity Designer",
-  oneLiner: "Professional vector design without subscriptions or nonsense.",
-  description:
-    "Affinity Designer is a professional graphic design tool for vector illustration, UI design, and branding. It’s known for its performance, precision tools, and one-time purchase model, making it a popular alternative to Adobe Illustrator.",
-  useCases: [
-    "Vector illustration",
-    "Graphic design",
-    "UI and UX design",
-    "Branding",
-    "Icon design"
-  ],
-  pros: [
-    "One-time purchase pricing",
-    "Excellent performance",
-    "Professional-grade vector tools",
-    "Clean and modern interface",
-    "Available on macOS, Windows, and iPad"
-  ],
-  cons: [
-    "Smaller plugin ecosystem",
-    "No built-in collaboration tools",
-    "Industry adoption lower than Adobe"
-  ],
-  pricing: {
-    tier: "paid",
-    note: "One-time purchase, often under $70"
-  },
-  alternatives: [
+  oneLiner: "Vector illustration tools from Designer are now part of the combined Affinity app.",
+  officialUrl: "https://www.affinity.studio/get-affinity",
+  description: "The current Affinity app puts vector design, photo editing and page layout in one workspace. If a colleague still uses Designer V2, keep a copy of the original file before editing it in the newer app.",
+  useCases: ["Vector artwork", "Print layouts", "Editing an existing Designer file"],
+  pros: ["Vector and photo editing in one document", "The core app is free"],
+  cons: ["Newer files may fail to open in older versions", "A client may require another application’s native file format"],
+  pricing: { tier: "freemium", note: "The combined app is free with a Canva account. Some additional Canva features require a paid plan." },
+    alternatives: [
     { name: "Adobe Illustrator", slug: "illustrator" },
     { name: "Figma", slug: "figma" },
     { name: "Sketch", slug: "sketch" }
   ],
   tags: ["design", "vector", "graphics", "creative"],
-  updatedAtISO: "2026-01-28",
+  updatedAtISO: "2026-12-20",
 },
 {
   id: "t70",
@@ -2864,7 +2795,7 @@ export const tools: Tool[] = [
     note: "Open source and free to use"
   },
   alternatives: [
-    { name: "Tailwind CSS", slug: "tailwind-css" },
+    { name: "Tailwind CSS", slug: "tailwind" },
     { name: "Bulma", slug: "bulma" },
     { name: "Foundation", slug: "foundation" }
   ],
@@ -2903,7 +2834,7 @@ export const tools: Tool[] = [
   },
   alternatives: [
     { name: "Styled Components", slug: "styled-components" },
-    { name: "Tailwind CSS", slug: "tailwind-css" },
+    { name: "Tailwind CSS", slug: "tailwind" },
     { name: "Vanilla Extract", slug: "vanilla-extract" }
   ],
   tags: ["css", "frontend", "styling", "components"],
@@ -3093,7 +3024,7 @@ export const tools: Tool[] = [
     note: "Low-cost domains and affordable hosting plans"
   },
   alternatives: [
-    { name: "Google Domains", slug: "google-domains" },
+    { name: "Cloudflare Registrar", slug: "cloudflare-registrar" },
     { name: "Hostinger", slug: "hostinger" },
     { name: "Bluehost", slug: "bluehost" }
   ],
@@ -3218,39 +3149,20 @@ export const tools: Tool[] = [
   id: "t108",
   slug: "google-domains",
   name: "Google Domains",
-  oneLiner: "Simple domain registration with Google-level reliability.",
-  description:
-    "Google Domains is a domain registrar focused on simplicity, security, and transparent pricing. It integrates cleanly with Google services and is popular with users who want no surprises, no upsells, and straightforward domain management.",
-  useCases: [
-    "Domain registration",
-    "Domain management",
-    "Small business sites",
-    "Personal projects",
-    "Google ecosystem setups"
-  ],
-  pros: [
-    "Clean and simple UI",
-    "Free WHOIS privacy",
-    "Transparent pricing",
-    "Easy DNS management",
-    "Strong reliability"
-  ],
-  cons: [
-    "Limited advanced features",
-    "No hosting beyond domains",
-    "Smaller feature set than some registrars"
-  ],
-  pricing: {
-    tier: "paid",
-    note: "Flat-rate domain pricing with free privacy"
-  },
-  alternatives: [
+  oneLiner: "Find a former Google Domains registration and check its renewal settings.",
+  officialUrl: "https://support.squarespace.com/hc/en-us/articles/17131164996365-About-the-Google-Domains-migration-to-Squarespace",
+  description: "Google Domains registrations moved to Squarespace. Start with your previous sign-in email and look up the domain in your account before changing nameservers. Google Cloud Domains is a separate service.",
+  useCases: ["Finding the current registrar", "Checking renewal details", "Restoring forwarding"],
+  pros: ["You can keep the same domain while changing web hosts"],
+  cons: ["Google Domains no longer takes registrations", "Email forwarding and website hosting may be managed separately"],
+  pricing: { tier: "paid", note: "Look up the next renewal charge at the current registrar. A historical Google Domains receipt shows only the earlier price." },
+    alternatives: [
     { name: "Namecheap", slug: "namecheap" },
     { name: "Cloudflare Registrar", slug: "cloudflare-registrar" },
     { name: "GoDaddy", slug: "godaddy" }
   ],
   tags: ["domains", "dns", "infrastructure", "website"],
-  updatedAtISO: "2026-01-28",
+  updatedAtISO: "2026-12-20",
 },
 {
   id: "t109",
@@ -3447,39 +3359,19 @@ export const tools: Tool[] = [
   id: "t114",
   slug: "height",
   name: "Height",
-  oneLiner: "Autonomous project management powered by AI.",
-  description:
-    "Height is a project management tool that uses AI to automatically handle task updates, priorities, and workflows. It’s designed to reduce manual project maintenance and keep teams focused on actual work.",
-  useCases: [
-    "Project management",
-    "Task tracking",
-    "Team collaboration",
-    "Automated workflows",
-    "Product teams"
-  ],
-  pros: [
-    "AI-assisted task management",
-    "Clean and modern UI",
-    "Reduces manual updates",
-    "Good for fast-moving teams",
-    "Strong automation focus"
-  ],
-  cons: [
-    "Newer and less proven",
-    "AI behavior may feel opaque",
-    "Smaller ecosystem"
-  ],
-  pricing: {
-    tier: "paid",
-    note: "Subscription-based pricing"
-  },
-  alternatives: [
+  oneLiner: "A migration reference for teams that kept a Height export.",
+  description: "Height closed in 2025. If your team saved a project export, keep one untouched copy. Start with one board and match a few tasks to the issue numbers in your old release notes.",
+  useCases: ["Reading archived tasks", "Moving a saved backlog"],
+  pros: ["Old task IDs can help reconcile references after import"],
+  cons: ["The original workspace is no longer available", "Attachments may be missing from a spreadsheet export"],
+  pricing: { tier: "paid", note: "Historical listing. There is no current Height plan to buy." },
+    alternatives: [
     { name: "ClickUp", slug: "clickup" },
     { name: "Linear", slug: "linear" },
     { name: "Monday.com", slug: "monday" }
   ],
   tags: ["project-management", "ai", "productivity", "teams"],
-  updatedAtISO: "2026-01-28",
+  updatedAtISO: "2026-12-20",
 },
 {
   id: "t115",
@@ -3637,39 +3529,20 @@ export const tools: Tool[] = [
   id: "t119",
   slug: "podcastle",
   name: "Podcastle",
-  oneLiner: "AI-assisted podcast recording and editing with fast cleanup and creator-friendly publishing workflows.",
-  description:
-    "Podcastle is a creator tool for recording, editing, transcribing, and polishing podcast and spoken-word content. It is useful for teams who want a simpler path from raw conversation to publishable audio without depending on a heavier production stack for every episode.",
-  useCases: [
-    "Podcast recording",
-    "Podcast production",
-    "Audio editing",
-    "Transcription",
-    "Voice cleanup"
-  ],
-  pros: [
-    "Good all-in-one workflow for spoken content",
-    "Helpful AI cleanup and transcript features",
-    "Lower friction than piecing together multiple tools",
-    "Useful for solo creators and lean teams",
-    "Good fit for podcast-first publishing"
-  ],
-  cons: [
-    "Less powerful than pro audio suites for deep edits",
-    "Advanced teams may outgrow the workflow",
-    "AI cleanup still needs review before final publish"
-  ],
-  pricing: {
-    tier: "freemium",
-    note: "Free plan available with paid creator and team tiers"
-  },
-  alternatives: [
+  oneLiner: "Podcastle is now Async. Record and edit spoken audio and video.",
+  officialUrl: "https://async.com/announcements/podcastle-is-now-async/",
+  description: "Podcastle became Async in January 2026. If you are looking for an earlier episode, start with your existing account. Export an unedited recording before applying voice cleanup or cutting a transcript.",
+  useCases: ["Recording interviews", "Transcript edits", "Cleaning up speech"],
+  pros: ["Speech editing and recording in the same studio"],
+  cons: ["A transcript edit can clip a pause or a word", "Heavy cleanup may change the sound of a voice"],
+  pricing: { tier: "freemium", note: "Check the current Async recording and export limits against your episode length." },
+    alternatives: [
     { name: "SquadCast", slug: "squadcast" },
     { name: "Descript", slug: "descript" },
     { name: "Riverside", slug: "riverside" }
   ],
   tags: ["audio", "creator", "podcast", "editing", "recording"],
-  updatedAtISO: "2026-04-10",
+  updatedAtISO: "2026-12-20",
 },
 
 ];

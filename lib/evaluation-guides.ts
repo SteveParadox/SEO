@@ -1,6 +1,13 @@
+import { audio } from "./guides/audio";
+import { commerce } from "./guides/commerce";
+import { design } from "./guides/design";
+import { desktop } from "./guides/desktop";
+import { ops } from "./guides/ops";
+
 // Documentation-based decision aids, not completed product benchmarks.
 export const EVALUATION_GUIDES_REVISED = "2026-12-08";
 export type EvaluationGuide = {
+ title?: string; description?: string;
  heading:string; summary:string;
  revisedAt?: string;
  choices:{name:string;fit:string;tradeoff:string}[];
@@ -9,10 +16,17 @@ export type EvaluationGuide = {
  next:{label:string;href:string}[];
 };
 export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
+  ...audio,
+  ...commerce,
+  ...design,
+  ...desktop,
+  ...ops,
   "alternatives/posthog": {
-    revisedAt: "2026-12-11",
+    revisedAt: "2026-12-20",
+    title: "PostHog alternatives for product analytics",
+    description: "Compare Amplitude, Mixpanel and Heap with four sample users. Check funnel counts, repeated invites and anonymous signups before replacing PostHog.",
     heading: "Test a PostHog alternative with a real signup funnel",
-    summary: "Start with the part of PostHog you want to replace. If it’s product analytics, move one funnel first and check that the numbers still mean the same thing. Feature flags, session replay and experiments have their own migration checks.",
+    summary: "Try Amplitude for cohort analysis, Mixpanel for an event-based funnel or Heap for questions about previously captured interactions. If you also use PostHog for flags and session replay, work out what will run those features before you move your analytics.",
     choices: [
       { name: "Amplitude", fit: "Evaluate it when your team needs to compare activation across cohorts.", tradeoff: "Set the same conversion window and counting method before comparing results." },
       { name: "Mixpanel", fit: "Evaluate it when your team works from an explicit event schema and wants event-based funnels.", tradeoff: "Test how anonymous activity joins up with signed-in activity before you move historical data." },
@@ -20,7 +34,7 @@ export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
       { name: "Stay with PostHog", fit: "Keep it as your baseline if analytics, flags and experiments already work together.", tradeoff: "Price and test each replacement separately before comparing the combined result with your current setup." },
     ],
     checks: [
-      { task: "Create four synthetic users. All four sign up, three create a project and two of those three invite a teammate. Use the same ordered steps and a 24-hour window in both tools.", pass: "Count unique users: 4 → 3 → 2. Overall conversion is 50%, not 2 divided by 3. This is the expected result for the sample, not a measured vendor result." },
+      { task: "Create four synthetic users. All four sign up, three create a project and two of those three invite a teammate. Use the same ordered steps and a 24-hour window in both tools.", pass: "With unique users the expected counts are 4 → 3 → 2. Two of the original four converted, so the signup-to-invite rate is 50%." },
       { task: "Repeat one invite and move the other invite more than 24 hours after signup.", pass: "The duplicate does not add a converter, and the late invite no longer counts. Overall conversion drops to 25%." },
       { task: "Run a separate test in which a visitor goes from anonymous to signed-in midway through the funnel.", pass: "The visitor is counted once and appears in the right funnel step. Check that the event payloads contain no email addresses, tokens or private form text." },
       { task: "Write down projected monthly usage, then check the provider’s billing units, retention and export limits.", pass: "You can estimate the total at normal and peak usage and export the fields your team needs. Price flags and replay separately if you still need them." },
@@ -34,139 +48,52 @@ export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
     next: [{ label: "Compare tools side by side", href: "/compare-tools" }],
   },
   "alternatives/linear": {
-    "heading": "Choose a Linear alternative with a real migration trial",
-    "summary": "Separate the actual constraint (workflow, cross-team coordination, data ownership or cost) from familiarity. Test a disposable workspace before moving an entire backlog.",
-    "choices": [
-      {
-        "name": "Jira",
-        "fit": "Configurable issue workflows and permissions.",
-        "tradeoff": "Include administration and training costs."
-      },
-      {
-        "name": "Asana",
-        "fit": "Cross-functional project coordination.",
-        "tradeoff": "Check engineering integrations and issue history."
-      },
-      {
-        "name": "Plane",
-        "fit": "Evaluate self-hosted issue tracking.",
-        "tradeoff": "Include backups, upgrades and operator time."
-      },
-      {
-        "name": "Stay with Linear",
-        "fit": "Existing issue-driven workflow already meets needs.",
-        "tradeoff": "Measure the actual bottleneck before switching."
-      }
+    title: "Linear alternatives for issue tracking and planning",
+    description: "Compare Jira, Asana and self-hosted Plane. Try a five-issue import that exposes broken parent links, lost assignees and duplicate tickets.",
+    revisedAt: "2026-12-20",
+    heading: "Can five issues survive the move?",
+    summary: "Try Jira if different teams need different paths from open to closed. Asana makes sense when a launch depends as much on copy approvals as it does on code. Choose Plane if you need to run the tracker yourself and have someone to look after it. If weekly triage is the slow part, time it before moving any data.",
+    choices: [
+      { name: "Jira", fit: "Use a CSV import with explicit parent references to bring across bugs and subtasks.", tradeoff: "An import can create every row and still lose the hierarchy. Open the parent and count its children." },
+      { name: "Asana", fit: "Map a release to a project with owners for engineering, documentation and launch.", tradeoff: "A name like “Review” can occur under several parents. Give the tasks distinct names before mapping dependencies." },
+      { name: "Plane", fit: "Consider self-hosting when your team needs to control where project data lives.", tradeoff: "Include the time to restore a backup on a clean instance. Verify that uploaded files survive along with the issues." },
     ],
-    "checks": [
-      {
-        "task": "Export 20 representative issues and import into a disposable workspace.",
-        "pass": "All required titles, owners, status values and identifiers survive; document unmapped fields."
-      },
-      {
-        "task": "Test a Git-linked update and a cross-team dependency.",
-        "pass": "No duplicate tickets or manual reconciliation."
-      },
-      {
-        "task": "Invite a test guest and restrict a project.",
-        "pass": "Guest cannot view restricted data."
-      },
-      {
-        "task": "Time triage and planning with representative users.",
-        "pass": "Meet your agreed time budget without help."
-      },
-      {
-        "task": "Export the pilot and calculate seats, migration and operating costs.",
-        "pass": "Required data is recoverable and total cost fits the budget."
-      }
+    checks: [
+      { task: "In a trial project, make two parents called Checkout and Receipts. Give each a child called Review. Add one unassigned bug with no parent.", pass: "The export has five distinct IDs. Keep an untouched copy so you can check the import." },
+      { task: "Import a copy into a blank workspace. Keep the source ID in a field or in the title if the new tracker generates fresh IDs.", pass: "There are five records. Each Review belongs to the right parent and the bug remains unassigned." },
+      { task: "Close just the Checkout review and filter for open reviews.", pass: "Only the Receipts review appears. Its parent and assignee are still correct." },
+      { task: "Export the new workspace. Match the rows back to the five original IDs.", pass: "Each original ID appears once. You can reconstruct both parent links without relying on row order." },
     ],
-    "sources": [
-      {
-        "label": "Linear issue import",
-        "url": "https://linear.app/docs/import-issues"
-      },
-      {
-        "label": "Linear data export",
-        "url": "https://linear.app/docs/exporting-data"
-      },
-      {
-        "label": "Jira migration guide",
-        "url": "https://linear.app/docs/jira-to-linear"
-      }
+    sources: [
+      { label: "Exporting issues from Linear", url: "https://linear.app/docs/exporting-data" },
+      { label: "Jira CSV fields and parent references", url: "https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/" },
+      { label: "Asana subtasks and dependencies", url: "https://help.asana.com/s/article/advanced-csv-import-options?language=en_US" },
+      { label: "Plane backup and restore", url: "https://developers.plane.so/self-hosting/manage/backup-restore" },
     ],
-    "next": [
-      {
-        "label": "Linear vs Jira vs Asana",
-        "href": "/comparisons/linear-vs-jira-vs-asana"
-      },
-      {
-        "label": "Compare tools",
-        "href": "/compare-tools"
-      }
-    ]
+    next: [{ label: "Linear vs Jira vs Asana", href: "/comparisons/linear-vs-jira-vs-asana" }],
   },
   "alternatives/streamlabs": {
-    "heading": "Evaluate a streaming setup before switching",
-    "summary": "Use the same machine, capture source, resolution, frame rate, bitrate and encoder. Change one variable at a time. Separate network dropped frames from rendering and encoding lag.",
-    "choices": [
-      {
-        "name": "OBS Studio",
-        "fit": "Local capture and fine-grained scene and encoder control.",
-        "tradeoff": "Allow time to recreate scenes, alerts and audio."
-      },
-      {
-        "name": "Stay with Streamlabs",
-        "fit": "Existing integrated creator workflows already meet requirements.",
-        "tradeoff": "Check whether paid extras are necessary."
-      },
-      {
-        "name": "Browser-based streaming",
-        "fit": "Remote guests and lightweight workflows.",
-        "tradeoff": "Test upload bandwidth, recording exports and guest audio."
-      }
+    title: "Streamlabs alternatives for game streams and interviews",
+    description: "Compare OBS Studio and Restream Studio for live shows. A short rehearsal separates audio routing problems from internet and encoder trouble.",
+    revisedAt: "2026-12-20",
+    heading: "What goes wrong when the guest joins?",
+    summary: "For a game stream with separate microphone and game audio, start with OBS Studio. For a talk show where guests join through a browser link, try Restream Studio. If your recording sounds fine but viewers hear gaps, check the stream connection before rebuilding your scenes.",
+    choices: [
+      { name: "OBS Studio", fit: "Record the full mix on track one, the microphone on two and the game on three. An editor can then turn down the game without losing your commentary.", tradeoff: "A typical player may play only one track. Check the separate tracks in an editor before assuming a microphone was silent." },
+      { name: "Restream Studio", fit: "Send a guest a studio link and bring them on screen when you are ready. This suits interviews where the speaker has no broadcast software.", tradeoff: "Rehearse with the actual guest device. Ask them to wear headphones and check for echo when you play a clip." },
     ],
-    "checks": [
-      {
-        "task": "Recreate one scene with camera, microphone, screen and alert.",
-        "pass": "All sources are visible and audible."
-      },
-      {
-        "task": "Record for 15 minutes at identical encoder settings.",
-        "pass": "Playback is intact and lag meets your declared threshold."
-      },
-      {
-        "task": "Run a private stream and inspect connection statistics.",
-        "pass": "Distinguish network loss from encoding lag."
-      },
-      {
-        "task": "Replay the result and check sync, transitions and text.",
-        "pass": "No material sync or visibility problems."
-      },
-      {
-        "task": "Back up scenes and restore them in a clean profile.",
-        "pass": "Recover a usable configuration without rebuilding it."
-      }
+    checks: [
+      { task: "Record a minute with a visible clock, a microphone and a clip. Clap once at the start and again at the end.", pass: "Both claps line up with your hands. A gap that grows over time points to drift." },
+      { task: "Play a short alert while speaking. Then mute your microphone and play the alert again.", pass: "The alert is audible once each time. The mic mute does not silence the rest of the show." },
+      { task: "Use a private test broadcast. Switch from the camera to a moving screen and back while watching a muted viewer feed on a second device.", pass: "The audience still sees motion and the correct scene. Compare any stutter with the local recording at the same instant." },
+      { task: "Repeat at a lower stream bitrate with the same scene and resolution.", pass: "If only the viewer feed improves, investigate available upload bandwidth. If the local recording also stutters, inspect the capture and encoder load." },
     ],
-    "sources": [
-      {
-        "label": "OBS encoding troubleshooting",
-        "url": "https://obsproject.com/kb/encoding-performance-troubleshooting/"
-      },
-      {
-        "label": "OBS help",
-        "url": "https://obsproject.com/help"
-      }
+    sources: [
+      { label: "OBS guide to multiple audio tracks", url: "https://obsproject.com/kb/multiple-audio-track-recording-guide" },
+      { label: "OBS connection troubleshooting", url: "https://obsproject.com/kb/stream-connection-troubleshooting" },
+      { label: "Restream guest invitations", url: "https://support.restream.io/en/articles/8540529-how-to-invite-guests-in-studio" },
     ],
-    "next": [
-      {
-        "label": "Browse alternatives",
-        "href": "/alternatives"
-      },
-      {
-        "label": "Compare tools",
-        "href": "/compare-tools"
-      }
-    ]
+    next: [{ label: "Compare recording options for remote interviews", href: "/alternatives/riverside" }],
   },
   "comparisons/react-vs-vue-vs-svelte": {
     "heading": "Reproduce the same frontend workload",
@@ -247,7 +174,7 @@ export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
       { task: "Review the diff and run the full suite.", pass: "The original tests still pass without weakening any assertions. The change leaves unrelated files alone." },
     ],
     sources: [
-      { label: "Cursor coding agent", url: "https://cursor.com/" },
+      { label: "Grok Build (formerly Cursor)", url: "https://grok.com/news/cursor-is-now-grok-build" },
       { label: "VS Code agents", url: "https://code.visualstudio.com/docs/agents/overview" },
       { label: "IntelliJ IDEA Rename refactoring", url: "https://www.jetbrains.com/help/idea/rename-refactorings.html" },
       { label: "JetBrains AI Assistant", url: "https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html" },
@@ -292,15 +219,10 @@ export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
         "pass": "Recover required data and meet the budget."
       }
     ],
-    "sources": [
-      {
-        "label": "Linear import documentation",
-        "url": "https://linear.app/docs/import-issues"
-      },
-      {
-        "label": "Linear Jira migration guide",
-        "url": "https://linear.app/docs/jira-to-linear"
-      }
+    sources: [
+      { label: "Linking GitHub activity to Linear", url: "https://linear.app/integrations/github" },
+      { label: "Jira issue closure requirements", url: "https://support.atlassian.com/jira/kb/mandatory-field-validation-for-issue-closure-in-jira-cloud/" },
+      { label: "Asana task types", url: "https://help.asana.com/s/article/different-types-of-tasks" },
     ],
     "next": [
       {

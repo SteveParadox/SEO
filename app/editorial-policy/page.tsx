@@ -22,7 +22,8 @@ export default function EditorialPolicy() {
       </section>
       <section>
         <h2>Comparisons and recommendations</h2>
-        <p>Directory suggestions use shared tags, use cases and editorial links between products. The comparison builder explains how it weights these details. Older entries can include editorial scores and popularity labels without verified user reviews. Treat those as editorial judgments. Some older entries are still under review.</p>
+        <p>Each <Link href="/alternatives" className="underline">switching guide</Link> starts with a task such as transferring issues or checking a recording. We name the options, explain any limitations and link to the documentation. The checks are for readers to try. Their results stay in the browser.</p>
+        <p className="mt-3">A tool profile can include shorter suggestions for the same job. Related links may also reflect shared tags. The comparison builder explains how it weights catalog details. Its scores are not customer ratings.</p>
       </section>
       <section>
         <h2>Commissions and sponsorships</h2>

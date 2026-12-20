@@ -17,10 +17,22 @@ import { SaveButton } from "@/components/save-button";
 import { TrackRecent } from "@/components/track-recent";
 import { JsonLd } from "@/components/json-ld";
 import { TrackedExternalLink } from "@/components/tracked-external-link";
-import { hasAlternativePageForTool } from "@/lib/alternatives";
+import { getAlternativePageDataBySlug } from "@/lib/alternatives";
+import { switchingNotes } from "@/lib/switching-notes";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+};
+
+const legacyTitles: Record<string, string> = {
+  "google-domains": "Where Google Domains moved and how to find a domain",
+  height: "Height exports and project migration options",
+  playht: "PlayHT closure and voiceover alternatives",
+  dalle: "DALL·E 3 API retirement and image alternatives",
+  "adobe-xd": "Adobe XD maintenance and prototype migration",
+  "affinity-designer": "Affinity Designer V2 and the new Affinity app",
+  cursor: "Cursor is now Grok Build | Editor options",
+  podcastle: "Podcastle is now Async | Audio editing options",
 };
 
 const planLinks: Record<string, string> = {
@@ -88,9 +100,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const baseName = tool.name?.trim() || "Unnamed Tool";
   const baseDescription = (tool.description || tool.oneLiner)?.trim() || "AI tool information";
-  const title = `${baseName} pricing, features and alternatives`;
+  const title = tool.slug === "logseq"
+    ? "Logseq pricing and Sync costs for file and DB graphs"
+    : legacyTitles[tool.slug] ?? `${baseName} pricing, features and alternatives`;
   const socialTitle = `${title} | Xavkit`;
-  const description = baseDescription.slice(0, 160);
+  const description = tool.slug === "logseq"
+    ? "Logseq is free for local notes. Compare the $5 and $15 monthly contributions and check which Sync beta supports your graph before paying."
+    : baseDescription.slice(0, 160);
   const url = absoluteUrl(`/tools/${tool.slug}`);
 
   return {
@@ -111,6 +127,61 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
     },
   };
+}
+
+function LogseqPricing() {
+  return (
+    <section aria-labelledby="logseq-cost" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <h2 id="logseq-cost" className="text-xl font-semibold">What does Logseq cost?</h2>
+      <table className="mt-4 w-full text-left text-sm tabular-nums">
+        <caption className="sr-only">Local use and optional contribution tiers in US dollars</caption>
+        <thead className="text-slate-600">
+          <tr>
+            <th scope="col" className="pb-2">Option</th>
+            <th scope="col" className="pb-2 text-right">Monthly</th>
+            <th scope="col" className="pb-2 text-right">12 months</th>
+          </tr>
+        </thead>
+        <tbody>
+          {([["Local notes", 0], ["Backer", 5], ["Sponsor", 15]] as const).map(([name, usd]) => (
+            <tr className="border-t" key={name}>
+              <th scope="row" className="py-2 font-medium">{name}</th>
+              <td className="text-right">${usd}</td>
+              <td className="text-right">${12 * usd}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-sm leading-6 text-slate-700">
+        Each total assumes 12 monthly payments in USD. See{" "}
+        <a href="https://opencollective.com/logseq/contribute" className="underline underline-offset-4">Logseq’s contribution tiers</a>.
+      </p>
+      <p className="mt-2 text-xs text-slate-600">Checked on <time dateTime="2026-12-20">20 December 2026</time></p>
+    </section>
+  );
+}
+
+function LogseqSync() {
+  return (
+    <section className="mt-8 max-w-prose space-y-3 leading-relaxed text-slate-700">
+      <h2 className="text-xl font-semibold text-slate-950">Do you need the $15 tier for Sync?</h2>
+      <p>
+        <strong>Classic file graphs.</strong> If you keep your notes in Markdown or Org files, the $5 Backer tier qualifies for the{" "}
+        <a className="underline underline-offset-4" href="https://blog.logseq.com/how-to-setup-and-use-logseq-sync/">file sync beta</a>.
+        Paying $15 instead adds $120 a year. There’s no need to spend that extra money just to sync those files.
+      </p>
+      <p>
+        <strong>Database graphs.</strong> Logseq’s{" "}
+        <a className="underline underline-offset-4" href="https://github.com/logseq/docs/blob/master/db-version.md#sync">DB Sync instructions</a> list both tiers.
+        The <a className="underline underline-offset-4" href="https://opencollective.com/logseq/contribute/backers-21161">Backer sign-up page</a> still describes a Sponsor-only test.
+        If DB Sync is your reason for paying, confirm your access with Logseq first.
+      </p>
+      <p>
+        Before moving a journal, back it up. Try a small graph with one linked note and an attachment.
+        Edit it on your phone, then check that both the change and the attachment open on your laptop.
+      </p>
+    </section>
+  );
 }
 
 export default async function ToolPage({ params }: PageProps) {
@@ -138,7 +209,7 @@ export default async function ToolPage({ params }: PageProps) {
       priority: "balanced",
     });
   const toolUrl = absoluteUrl(`/tools/${tool.slug}`);
-  const hasAlternativesPage = hasAlternativePageForTool(tool.slug);
+  const fullGuide = getAlternativePageDataBySlug(tool.slug);
 
   const toolSchema = {
     "@context": "https://schema.org",
@@ -171,7 +242,9 @@ export default async function ToolPage({ params }: PageProps) {
               </Link>
             ))}
           </nav>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{tool.name}</h1>
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            {tool.slug === "logseq" ? "Logseq pricing and Sync costs" : tool.name}
+          </h1>
           <p className="mt-4 max-w-prose leading-relaxed text-slate-700">{tool.description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {provider && (
@@ -186,7 +259,7 @@ export default async function ToolPage({ params }: PageProps) {
                 rel={provider.sponsored ? "sponsored nofollow noopener" : "noopener"}
                 className="inline-flex min-h-11 items-center rounded-lg bg-[#1748dd] px-5 py-2 text-sm font-semibold text-white hover:bg-blue-800"
               >
-                {tool.officialUrl ? `Visit ${tool.name}` : `View ${tool.name} pricing`}
+                {legacyTitles[tool.slug] ? "Read the provider update" : tool.officialUrl ? `Visit ${tool.name}` : `View ${tool.name} pricing`}
               </TrackedExternalLink>
             )}
             <Link
@@ -195,6 +268,7 @@ export default async function ToolPage({ params }: PageProps) {
             >
               Compare {tool.name}
             </Link>
+            <a href="#alternatives" className="flex min-h-11 items-center text-sm font-medium text-[#1748dd] hover:underline">Alternatives</a>
             <SaveButton kind="tool" id={tool.id} className="min-h-11 rounded-lg" />
           </div>
           {provider?.sponsored && (
@@ -206,27 +280,31 @@ export default async function ToolPage({ params }: PageProps) {
             Directory profile · <Link className="underline underline-offset-4" href="/editorial-policy">How we evaluate tools</Link>
           </p>
         </header>
-        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-          <h2 className="text-xl font-semibold">Pricing</h2>
-          <p className="mt-3 font-medium text-slate-900">
-            {tool.pricing.note || <span className="capitalize">{tool.pricing.tier}</span>}
-          </p>
-          {tool.pricing.details && <p className="mt-2 text-sm leading-6 text-slate-700">{tool.pricing.details}</p>}
-          <p className="mt-3 text-sm text-slate-600">
-            Directory entry dated <time dateTime={tool.updatedAtISO}>{tool.updatedAtISO}</time>. Check current terms before paying.
-          </p>
-          {budget && (
-            <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm leading-6">
-              <p className="text-slate-700">{budget.note}</p>
-              {budget.links.map((link) => (
-                <Link key={link.slug} href={`/calculators/${link.slug}`} className="block font-semibold text-[#1748dd] hover:underline">
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
+        {tool.slug === "logseq" ? <LogseqPricing /> : (
+          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">Pricing</h2>
+            <p className="mt-3 font-medium text-slate-900">
+              {tool.pricing.note || <span className="capitalize">{tool.pricing.tier}</span>}
+            </p>
+            {tool.pricing.details && <p className="mt-2 text-sm leading-6 text-slate-700">{tool.pricing.details}</p>}
+            <p className="mt-3 text-sm text-slate-600">
+              Directory entry dated <time dateTime={tool.updatedAtISO}>{tool.updatedAtISO}</time>. Check current terms before paying.
+            </p>
+            {budget && (
+              <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm leading-6">
+                <p className="text-slate-700">{budget.note}</p>
+                {budget.links.map((link) => (
+                  <Link key={link.slug} href={`/calculators/${link.slug}`} className="block font-semibold text-[#1748dd] hover:underline">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </div>
+
+      {tool.slug === "logseq" && <LogseqSync />}
 
       <div className="mt-9 grid gap-7 border-y py-8 md:grid-cols-3">
         {sections.map(({ title, items }) => (
@@ -239,13 +317,18 @@ export default async function ToolPage({ params }: PageProps) {
         ))}
       </div>
 
-      <section className="mt-10">
+      <section id="alternatives" className="mt-10 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">Alternatives to {tool.name}</h2>
-          <Link href={hasAlternativesPage ? `/alternatives/${tool.slug}` : "/tools"} className="text-sm font-medium text-[#1748dd] hover:underline">
-            {hasAlternativesPage ? "See the full comparison" : "Browse all tools"}
+          <Link href={fullGuide ? `/alternatives/${tool.slug}` : "/tools"} className="text-sm font-medium text-[#1748dd] hover:underline">
+            {fullGuide ? "See the full comparison" : "Browse all tools"}
           </Link>
         </div>
+        {fullGuide ? (
+          <Link className="mt-3 block max-w-3xl leading-7 text-slate-700 hover:underline" href={`/alternatives/${tool.slug}`}>{fullGuide.description}</Link>
+        ) : switchingNotes[tool.slug] && (
+          <p className="mt-3 max-w-3xl leading-7 text-slate-700">{switchingNotes[tool.slug]}</p>
+        )}
         <ul className="mt-3 divide-y">
           {tool.alternatives.map(({ name, slug }) => {
             const alternative = getToolBySlug(slug);
