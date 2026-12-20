@@ -1,14 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, INDEXABLE_ROBOTS } from "@/lib/seo";
-export const metadata: Metadata={title:"Editorial policy and evaluation methodology",description:"Xavkit's evidence standards, evaluation methods, corrections and advertising disclosures.",alternates:{canonical:absoluteUrl("/editorial-policy")},robots:INDEXABLE_ROBOTS};
-export default function EditorialPolicy(){return <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
- <h1 className="text-3xl font-semibold">Editorial policy and evaluation methodology</h1>
- <p>Our goal is to make software decisions more transparent. These standards apply to new and revised pages. Older catalog entries are being reviewed and may not yet meet every standard.</p>
- <section className="space-y-2"><h2 className="text-xl font-semibold">Evidence and testing</h2><p>Documentation-based analysis identifies features, constraints and trade-offs from available references. A proposed trial is not a completed experiment. Hands-on test reports should include the date, versions, environment, inputs, procedure, measurements and limitations. Do not claim first-hand use or performance gains without evidence.</p></section>
- <section className="space-y-2"><h2 className="text-xl font-semibold">Recommendations and rankings</h2><p>Catalog suggestions can use relationships, tags and editorial data. These indicate possible relevance, not validated universal rankings. Legacy numeric scores and popularity labels are not verified user reviews. Confirm pricing and availability with the vendor.</p></section>
- <section className="space-y-2"><h2 className="text-xl font-semibold">AI assistance and updates</h2><p>AI assistance may be used in drafts and organization. It does not substitute for verification. New or revised articles should identify sources, distinguish examples from measured results and avoid invented quotations, ratings or dates.</p></section>
- <section className="space-y-2"><h2 className="text-xl font-semibold">Advertising and affiliate links</h2><p>Xavkit may earn money through advertising or affiliate links. Compensation is not evidence of product quality. Mark commercial links and separate paid placements from editorial recommendations. Advertising must not interfere with navigation or mislead users into clicking.</p></section>
- <section className="space-y-2"><h2 className="text-xl font-semibold">Corrections</h2><p>Report factual errors, outdated prices, missing disclosures or broken links to <a className="underline" href="mailto:contact@xavkit.com">contact@xavkit.com</a>. Include the affected page and supporting evidence. We aim to review material errors and document significant changes.</p></section>
- <Link className="underline" href="/about">About Xavkit</Link>
- </div>;}
+
+export const metadata: Metadata = {
+  title: "Editorial policy and pricing methodology",
+  description: "How Xavkit handles pricing sources, changes to rates, example calculations, software comparisons, commissions and sponsorships.",
+  alternates: { canonical: absoluteUrl("/editorial-policy") }, robots: INDEXABLE_ROBOTS,
+};
+
+export default function EditorialPolicy() {
+  return (
+    <div className="mx-auto max-w-3xl space-y-8 px-4 py-12 leading-7 text-slate-700 [&_h2]:mb-2 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-slate-950">
+      <h1 className="text-4xl font-semibold tracking-tight text-slate-950">Editorial policy</h1>
+      <section>
+        <h2>Prices and estimates</h2>
+        <p>Each <Link className="underline" href="/calculators">cost calculator</Link> links to its pricing sources and shows when the rates were checked. These are snapshots. We use regular prices for plan comparisons, since an introductory offer can make the second month more expensive than the first. If your quote differs, use the price you see at checkout.</p>
+      </section>
+      <section>
+        <h2>What we’ve tested</h2>
+        <p>A directory entry summarizes the software. A worked example shows how to use a formula. Only a published test with inputs and results describes a measured outcome. Our <Link className="underline" href="/labs">Labs experiments</Link> let you rerun calculations on sample data and inspect the assumptions.</p>
+      </section>
+      <section>
+        <h2>Comparisons and recommendations</h2>
+        <p>Directory suggestions use shared tags, use cases and editorial links between products. The comparison builder explains how it weights these details. Older entries can include editorial scores and popularity labels without verified user reviews. Treat those as editorial judgments. Some older entries are still under review.</p>
+      </section>
+      <section>
+        <h2>Commissions and sponsorships</h2>
+        <p>A marked link may earn Xavkit a commission. We keep pricing sources separate from referral links. Sponsors can pay for clearly labelled placements. We decide which tools to include and what to write about them. Compensation never changes a ranking or a calculator result.</p>
+      </section>
+      <section>
+        <h2>AI assistance and corrections</h2>
+        <p>We use AI to help research, write and maintain the site. For an incorrect rate, broken link or missing disclosure, <Link href="/contact#corrections" className="underline">send the page and supporting source</Link>. We check reports against the original publication and update the affected calculation or text.</p>
+      </section>
+    </div>
+  );
+}

@@ -1,49 +1,57 @@
 import Link from "next/link";
+import { calculatorLinks, calculatorPath } from "@/lib/calculators/links";
+
+const groups = [
+  {
+    label: "Cost calculators",
+    hub: "/calculators",
+    links: calculatorLinks.map(({ slug, title }) => [calculatorPath(slug), title]),
+  },
+  {
+    label: "Research",
+    links: [
+      ["/tools", "Tool directory"],
+      ["/compare-tools", "Compare tools"],
+      ["/ai-stack-builder", "AI stack builder"],
+      ["/guides", "Guides"],
+      ["/labs", "Labs"],
+      ["/updates", "Updates"],
+    ],
+  },
+  {
+    label: "Xavkit",
+    links: [
+      ["/about", "About"],
+      ["/editorial-policy", "Editorial policy"],
+      ["/contact#partnerships", "Partnerships"],
+      ["/contact", "Contact"],
+      ["/privacy", "Privacy"],
+      ["/terms", "Terms of service"],
+    ],
+  },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 md:flex-row md:items-center">
-        <div className="text-sm text-muted-foreground">
-          Copyright {new Date().getFullYear()} XavKit. All rights reserved.
-        </div>
-
-        <nav className="flex flex-wrap items-center gap-4 text-sm">
-          <Link href="/about" className="text-muted-foreground transition hover:text-foreground">About</Link>
-          <Link href="/editorial-policy" className="text-muted-foreground transition hover:text-foreground">Editorial policy</Link>
-          <Link href="/guides" className="text-muted-foreground transition hover:text-foreground">Guides</Link>
-          <Link href="/labs" className="text-muted-foreground transition hover:text-foreground">Labs</Link>
-          <Link
-            href="/ai-stack-builder"
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            AI Stack Builder
-          </Link>
-          <Link
-            href="/compare-tools"
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            Compare Tools
-          </Link>
-          <Link
-            href="/privacy"
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/terms"
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            Terms of Service
-          </Link>
-          <Link
-            href="/contact"
-            className="text-muted-foreground transition hover:text-foreground"
-          >
-            Contact
-          </Link>
+    <footer className="border-t bg-slate-50 text-sm">
+      <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-7 sm:grid-cols-[2fr_1fr_1fr]">
+          {groups.map(({ label, links, hub }) => (
+            <div key={label} className={hub ? "col-span-2 sm:col-span-1" : undefined}>
+              <h2 className="mb-3 font-semibold text-slate-950">
+                {hub ? <Link href={hub} className="hover:underline">{label}</Link> : label}
+              </h2>
+              <ul className="space-y-2 text-slate-600">
+                {links.map(([href, name]) => (
+                  <li key={href}>
+                    <Link href={href} prefetch={false} className="hover:text-[#1748dd] hover:underline">{name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
+        <p className="mt-7 border-t pt-5 text-slate-600">© {new Date().getFullYear()} Xavkit</p>
       </div>
     </footer>
   );

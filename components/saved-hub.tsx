@@ -171,7 +171,7 @@ export function SavedHub() {
             <select
               className="rounded-2xl border bg-background px-3 py-2 text-sm"
               value={kind}
-              onChange={(e) => setKind(e.target.value as any)}
+              onChange={(e) => setKind(e.target.value as Kind | "all")}
             >
               <option value="all">All</option>
               <option value="tool">Tools</option>

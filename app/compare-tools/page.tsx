@@ -2,256 +2,68 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolComparisonBuilder } from "@/components/tool-comparison-builder";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
-const PAGE_TITLE = "Compare AI Tools Side by Side";
-const PAGE_DESCRIPTION =
-  "Compare 2 or 3 AI tools side by side using real site data. Check pricing, ratings, use cases, pros, cons, and get a grounded 'best for me' recommendation.";
-const PAGE_URL = absoluteUrl("/compare-tools");
-
-const FAQS = [
-  {
-    q: "How does the comparison builder choose a winner?",
-    a: "The recommendation is a deterministic score built from the fields already used on each tool page: pricing tier, rating, use-case breadth, tags, listed pros, and listed cons. The selected priority changes which of those signals matter most.",
-  },
-  {
-    q: "Can I compare 3 tools at once?",
-    a: "Yes. The builder supports two-way comparisons and three-tool matchups, with the same shareable URL behavior for both.",
-  },
-  {
-    q: "Are these recommendations based on real page data?",
-    a: "Yes. The builder reuses the repo's existing structured content instead of calling an external API or inventing new ratings behind the scenes.",
-  },
-  {
-    q: "What if I want a deeper comparison than the table?",
-    a: "Use the related editorial comparison links shown in the results. Those pages add longer written context, tradeoffs, and decision framing.",
-  },
-  {
-    q: "Why do some tools win for one priority and lose for another?",
-    a: "Because the builder changes the weighting. A cheaper or easier tool can win for beginners, while a broader or higher-rated tool might win when you care more about serious long-term work.",
-  },
-];
+const title = "Compare AI tools side by side";
+const description =
+  "Compare two or three tools by pricing tier, common uses and limitations. Share your shortlist or calculate the cost of an individual subscription.";
+const url = absoluteUrl("/compare-tools");
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  alternates: {
-    canonical: PAGE_URL,
-  },
+  title,
+  description,
+  alternates: { canonical: url },
   robots: INDEXABLE_ROBOTS,
-  openGraph: {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    url: PAGE_URL,
-    type: "website",
-    siteName: "XavKit",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-  },
+  openGraph: { title, description, url, type: "website", siteName: "Xavkit" },
+  twitter: { card: "summary", title, description },
 };
 
+const examples = [
+  { href: "/comparisons/chatgpt-vs-claude-vs-gemini", label: "ChatGPT, Claude and Gemini" },
+  { href: "/comparisons/cursor-vs-vscode-ai-vs-jetbrains-ai", label: "Cursor, VS Code and JetBrains AI" },
+  { href: "/comparisons/perplexity-vs-kagi-vs-google", label: "Perplexity, Kagi and Google" },
+];
+
 export default function CompareToolsPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((entry) => ({
-      "@type": "Question",
-      name: entry.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: entry.a,
-      },
-    })),
-  };
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+    <div className="mx-auto max-w-6xl px-4 py-9 text-slate-950 sm:px-6 sm:py-12">
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+      <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
+        Choose two or three tools to compare their features and limitations. To see what you’d pay,
+        use the <Link href="/calculators/ai-subscription-comparison" className="text-[#1748dd] underline underline-offset-4">subscription calculator</Link> or
+        {" "}<Link href="/calculators/ai-api-cost-calculator" className="text-[#1748dd] underline underline-offset-4">compare API costs</Link>.
+      </p>
 
-      <div className="max-w-4xl">
-        <Badge variant="secondary" className="rounded-full">
-          Interactive decision tool
-        </Badge>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Compare AI tools side by side before you commit
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          This comparison builder helps you put two or three AI tools next to each other,
-          check the tradeoffs quickly, and see which option looks strongest for your
-          priority. It is built for real decision-making, not just a thin price table.
-        </p>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          Use it when you are weighing a writing assistant, coding tool, research app,
-          note-taking platform, or another workflow product and want a cleaner answer than
-          opening ten tabs at once.
-        </p>
-      </div>
-
-      <div className="mt-10">
-        <Suspense fallback={<div className="text-muted-foreground">Loading comparison builder...</div>}>
+      <div className="mt-8">
+        <Suspense fallback={<p className="text-slate-600">Loading the comparison table…</p>}>
           <ToolComparisonBuilder />
         </Suspense>
       </div>
 
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold">How the builder works</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <Card className="rounded-3xl">
-            <CardHeader>
-              <CardTitle className="text-lg">1. Pick the tools</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-muted-foreground">
-              Start with any two tools for a direct head-to-head comparison, then add a
-              third when you want a wider shortlist.
-            </CardContent>
-          </Card>
-
-          <Card className="rounded-3xl">
-            <CardHeader>
-              <CardTitle className="text-lg">2. Change the priority</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-muted-foreground">
-              Switch between cost, beginner-friendliness, versatility, serious-work fit,
-              or overall balance to reflect what matters most to you.
-            </CardContent>
-          </Card>
-
-          <Card className="rounded-3xl">
-            <CardHeader>
-              <CardTitle className="text-lg">3. Go deeper from the result</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-muted-foreground">
-              The result links out to tool reviews, editorial comparison pages, and best
-              lists so you can keep researching without restarting your search.
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      <section className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <h2 className="text-2xl font-semibold">What each priority actually means</h2>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            The winner is not fixed. A free tool can be the best value for someone just
-            starting out, while a more specialized option can make more sense when you care
-            about depth, workflow coverage, or long-term team fit.
-          </p>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border p-4">
-              <div className="font-medium">Lowest cost</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Heavily favors free and freemium options, but still checks quality so the
-                cheapest pick does not win by default.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border p-4">
-              <div className="font-medium">Easiest for beginners</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Looks for lower-friction tools, clearer use cases, and fewer obvious setup
-                or learning-curve warnings.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border p-4">
-              <div className="font-medium">Most versatile</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Rewards broader use-case coverage and tools that appear useful across more
-                than one narrow task.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border p-4">
-              <div className="font-medium">Strongest for serious work</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Leans toward stronger ratings, deeper workflow fit, and tools that look more
-                comfortable in demanding or team-oriented use.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <Card className="rounded-3xl">
-          <CardHeader>
-            <CardTitle className="text-xl">Helpful comparison paths</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <Link
-              href="/comparisons"
-              className="block rounded-2xl border p-4 transition hover:bg-muted/30"
-            >
-              Browse the editorial comparison library
-            </Link>
-            <Link
-              href="/best/best-ai-tools-for-writing"
-              className="block rounded-2xl border p-4 transition hover:bg-muted/30"
-            >
-              Best AI tools for writing
-            </Link>
-            <Link
-              href="/best/best-ai-coding-tools"
-              className="block rounded-2xl border p-4 transition hover:bg-muted/30"
-            >
-              Best AI coding tools
-            </Link>
-            <Link
-              href="/best/best-ai-tools-for-research"
-              className="block rounded-2xl border p-4 transition hover:bg-muted/30"
-            >
-              Best AI tools for research
-            </Link>
-            <Link
-              href="/search"
-              className="block rounded-2xl border p-4 transition hover:bg-muted/30"
-            >
-              Search the full site by tool, tag, or workflow
-            </Link>
-          </CardContent>
-        </Card>
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold">Why this page exists</h2>
-        <div className="mt-4 max-w-4xl space-y-4 text-base leading-relaxed text-muted-foreground">
+      <div className="mt-12 grid gap-8 border-t pt-8 md:grid-cols-[1.4fr_1fr]">
+        <section className="space-y-3 leading-relaxed text-slate-700">
+          <h2 className="text-xl font-semibold text-slate-950">How to read the scores</h2>
           <p>
-            Comparing AI tools is usually messy because the useful details are scattered:
-            pricing on one page, use cases on another, honest tradeoffs buried in long
-            reviews, and editorial comparisons hidden a few clicks away. This page pulls
-            those structured signals together into one cleaner decision flow.
+            Each score uses the product’s directory entry. For example, if you choose “Entry cost”,
+            the pricing tier accounts for 70% of the score. Two apps with a free tier can earn
+            the same pricing points even when their paid plans cost very different amounts.
           </p>
           <p>
-            The goal is not to pretend a scoring model can replace judgment. The goal is to
-            give you a faster starting point, make the tradeoffs visible, and point you
-            toward the deeper tool pages and comparison content that already exist across the
-            site.
+            Descriptions with more use cases can score higher for versatility. Try the same task
+            in each app to check whether those extra features help. For a writing assistant, that
+            might mean shortening a client brief while keeping every deadline intact.
           </p>
-        </div>
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold">FAQ</h2>
-        <div className="mt-6 space-y-4">
-          {FAQS.map((entry) => (
-            <Card key={entry.q} className="rounded-3xl">
-              <CardHeader>
-                <CardTitle className="text-lg">{entry.q}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                {entry.a}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+        </section>
+        <nav aria-label="More comparisons">
+          <h2 className="text-xl font-semibold">Comparison guides</h2>
+          <ul className="mt-3 space-y-3 text-[#1748dd]">
+            {examples.map(({ href, label }) => (
+              <li key={href}><Link href={href} className="hover:underline">{label}</Link></li>
+            ))}
+            <li><Link href="/comparisons" className="font-semibold hover:underline">All comparisons</Link></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   );
 }

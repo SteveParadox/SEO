@@ -25,26 +25,31 @@ export default function ComparisonsIndexClient() {
       <h1 className="text-3xl font-semibold">Comparisons</h1>
 
       <p className="mt-2 text-muted-foreground">
-        Side-by-side comparisons highlighting strengths, limitations, and ideal use cases.
+        Compare tools and prompts for a specific job, from editing code to preparing a research report.
       </p>
 
       <div className="mt-6 rounded-3xl border bg-muted/20 p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-3xl">
-            <div className="text-lg font-semibold">Need a custom matchup?</div>
+          <div>
+            <h2 className="text-lg font-semibold">Build your shortlist</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Use the comparison builder to put any two or three tools side by side, switch
-              the priority, and get a grounded recommendation without waiting for a custom
-              editorial page.
+              Compare two or three tools, or estimate the bill for subscriptions, video, APIs and GPUs.
             </p>
           </div>
-
-          <Link
-            href="/compare-tools"
-            className="inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition hover:bg-background"
-          >
-            Open comparison builder
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/compare-tools"
+              className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
+            >
+              Compare tools
+            </Link>
+            <Link
+              href="/calculators"
+              className="rounded-full border px-4 py-2 text-sm font-medium transition hover:bg-background"
+            >
+              Estimate costs
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -88,7 +93,7 @@ export default function ComparisonsIndexClient() {
                 </div>
 
                 <Badge variant="outline" className="rounded-full">
-                  {c.contenders.length} contender{c.contenders.length === 1 ? "" : "s"}
+                  {c.criteria.length} criteria
                 </Badge>
               </div>
 

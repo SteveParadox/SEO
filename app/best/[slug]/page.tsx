@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { commercialLink } from "@/lib/commerce";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -73,7 +74,10 @@ export default async function BestPage({ params }: PageProps) {
   const page = getBestPageBySlug(slug);
   if (!page) return notFound();
 
-  const picks = resolveBestPicks(page);
+  const picks = resolveBestPicks(page).map(pick => ({
+    ...pick,
+    provider: pick.tool.officialUrl ? commercialLink(pick.tool.officialUrl, pick.tool.isAffiliate ? pick.tool.affiliateUrl : undefined) : null,
+  }));
   const related = getRelatedBestPages(page.id, 6);
   const howToGuides = getGuidesRelatedToUrl(`/best/${page.slug}`);
   const pageUrl = absoluteUrl(`/best/${page.slug}`);
@@ -156,7 +160,7 @@ export default async function BestPage({ params }: PageProps) {
         <h2 className="text-2xl font-semibold">Ranked picks</h2>
 
         <div className="grid gap-4">
-          {picks.map(({ pick, tool }, index) => (
+          {picks.map(({ pick, tool, provider }, index) => (
             <Card key={`${tool.id}-${index}`} className="rounded-2xl">
               <CardHeader className="pb-2">
                 <CardTitle className="flex flex-wrap items-center gap-2 text-base">
@@ -206,20 +210,23 @@ export default async function BestPage({ params }: PageProps) {
                     View {tool.name}
                   </Link>
 
-                  {tool.officialUrl ? (
+                  {provider ? (
+                    <>
                     <TrackedExternalLink
-                      href={tool.isAffiliate && tool.affiliateUrl ? tool.affiliateUrl : tool.officialUrl}
+                      href={provider.href}
                       kind="tool"
                       id={tool.id}
                       slug={tool.slug}
                       title={tool.name}
                       subtitle={tool.oneLiner}
                       target="_blank"
-                      rel="nofollow sponsored noopener"
+                      rel={provider.sponsored ? "nofollow sponsored noopener" : "noopener"}
                       className="underline underline-offset-4"
                     >
-                      Visit site
+                      Visit {tool.name}
                     </TrackedExternalLink>
+                    {provider.sponsored && <span>Xavkit may earn a commission if you buy through this link.</span>}
+                    </>
                   ) : null}
 
                   {tool.tags?.slice(0, 2).map((tag) => {

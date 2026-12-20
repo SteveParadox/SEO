@@ -48,28 +48,28 @@ export type ToolComparisonResult = {
 export const COMPARISON_PRIORITY_OPTIONS: ComparisonPriorityOption[] = [
   {
     value: "balanced",
-    label: "Best overall balance",
-    description: "Blends value, breadth, approachability, and stronger long-term fit.",
+    label: "Balanced",
+    description: "Weigh each priority equally.",
   },
   {
     value: "cost",
-    label: "Lowest cost",
-    description: "Weights pricing most heavily while still checking quality and usability.",
+    label: "Entry cost",
+    description: "Prefer free plans, then free tiers.",
   },
   {
     value: "beginners",
-    label: "Easiest for beginners",
-    description: "Prefers lower-friction tools with simpler workflows and fewer warnings.",
+    label: "Ease of setup",
+    description: "Look for signs of a short learning curve.",
   },
   {
     value: "versatile",
-    label: "Most versatile",
-    description: "Rewards broader use cases, wider tag coverage, and more flexible fit.",
+    label: "Versatility",
+    description: "Favor a wider range of listed uses.",
   },
   {
     value: "serious",
-    label: "Strongest for serious work",
-    description: "Leans toward higher-rated tools that look better suited to demanding workflows.",
+    label: "Team use",
+    description: "Look for team features and integrations.",
   },
 ];
 
@@ -244,79 +244,26 @@ function scoreToolForPriority(metrics: ToolScoreMetrics, priority: ComparisonPri
   );
 }
 
-function formatMetricLabel(priority: ComparisonPriority) {
-  if (priority === "cost") return "price";
-  if (priority === "beginners") return "ease of use";
-  if (priority === "versatile") return "coverage";
-  if (priority === "serious") return "serious-work fit";
-  return "overall balance";
-}
-
-function getStrengthPhrases(tool: Tool, metrics: ToolScoreMetrics, priority: ComparisonPriority) {
-  const phrases: string[] = [];
-
-  if (tool.pricing.tier === "free") {
-    phrases.push("it keeps cost pressure low with a fully free tier");
-  } else if (tool.pricing.tier === "freemium") {
-    phrases.push("it offers a lower-friction freemium starting point");
-  }
-
-  if (tool.useCases.length >= 5) {
-    phrases.push(`it covers ${tool.useCases.length} clear use cases`);
-  } else if (tool.useCases.length >= 4) {
-    phrases.push("it covers several common workflows instead of just one narrow job");
-  }
-
-  if (metrics.beginner >= 70) {
-    phrases.push("its copy and tradeoffs suggest a lower-friction learning curve");
-  }
-
-  if (metrics.serious >= 72) {
-    phrases.push("the surrounding data points to a stronger fit for heavier workflows");
-  }
-
-  if (priority === "cost" && tool.pricing.tier !== "paid") {
-    phrases.push("it stays friendlier to tighter budgets");
-  }
-
-  if (priority === "serious" && tool.pros.length >= tool.cons.length) {
-    phrases.push("its strengths outweigh the listed tradeoffs more cleanly than most picks");
-  }
-
-  return phrases.slice(0, 2);
-}
-
-function lowerCaseFirst(value: string) {
-  return value.length ? value[0].toLowerCase() + value.slice(1) : value;
-}
-
-function buildScenario(tool: Tool) {
-  const useCases = tool.useCases.slice(0, 2).map(lowerCaseFirst);
-  const useCaseText =
-    useCases.length === 2 ? `${useCases[0]} or ${useCases[1]}` : useCases[0] ?? "solve a specific workflow";
-  const budgetText =
-    tool.pricing.tier === "free"
-      ? "want to stay on a free plan"
-      : tool.pricing.tier === "freemium"
-        ? "want a free entry point before paying"
-        : "are comfortable paying for a more specialized setup";
-  const watchOut = tool.cons[0] ? ` Watch out for ${lowerCaseFirst(tool.cons[0])}.` : "";
-
-  return `Pick ${tool.name} if you mainly need to ${useCaseText} and ${budgetText}.${watchOut}`;
-}
-
 function buildRationale(tool: Tool, metrics: ToolScoreMetrics, priority: ComparisonPriority) {
-  const phrases = getStrengthPhrases(tool, metrics, priority);
-
-  if (phrases.length === 0) {
-    return `${tool.name} edges ahead on ${formatMetricLabel(priority)} based on the current tool data.`;
+  const entries = `${tool.useCases.length} uses and ${tool.tags.length} tags`;
+  const tier = { free: "Free", freemium: "Free and paid plans", paid: "Paid" }[tool.pricing.tier];
+  switch (priority) {
+    case "cost":
+      return `${tier}. The pricing tier contributes ${Math.round(metrics.price * 0.7)} of 70 possible points.`;
+    case "versatile":
+      return `The directory lists ${entries} for ${tool.name}.`;
+    case "beginners":
+    case "serious": {
+      const cues = priority === "beginners" ? BEGINNER_POSITIVE_CUES : SERIOUS_POSITIVE_CUES;
+      const text = normalizeList(getScoringText(tool));
+      const matches = cues.filter(cue => text.some(line => line.includes(cue)));
+      return matches.length
+        ? `Matching terms in the description and lists include “${matches.slice(0, 2).join("” and “")}”.`
+        : "No matching terms for this priority. Check the feature list before deciding.";
+    }
+    default:
+      return `${tier} · ${entries}`;
   }
-
-  if (phrases.length === 1) {
-    return `${tool.name} stands out because ${phrases[0]}.`;
-  }
-
-  return `${tool.name} stands out because ${phrases[0]}, and ${phrases[1]}.`;
 }
 
 function getToolBySlugMap() {
@@ -411,7 +358,7 @@ export function getToolComparisonResult(
         score,
         metrics,
         rationale: buildRationale(tool, metrics, priority),
-        scenario: buildScenario(tool),
+        scenario: tool.useCases.slice(0, 2).join(" · "),
         watchOut: tool.cons[0] ?? null,
       } satisfies ToolComparisonRecommendation;
     })
@@ -422,8 +369,8 @@ export function getToolComparisonResult(
   const scoreGap = winner.score - runnerUp.score;
   const closeCall = scoreGap < 6;
   const confidenceNote = closeCall
-    ? "The catalog signals are close; test both candidates. This is not measured performance or user satisfaction."
-    : "This is a heuristic based on catalog descriptions and pricing tiers, not measured performance or user satisfaction.";
+    ? "The first two scores are less than six points apart. Test the same task in both tools."
+    : "Scores estimate fit from the directory. Check the limitations against your own task.";
 
   return {
     winner,

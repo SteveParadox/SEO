@@ -15,7 +15,9 @@ interface ValidationError {
 
 const errors: ValidationError[] = [];
 
-function validateItem(item: any, kind: string, requiredFields: string[]) {
+function validateItem<T extends { id: string; slug: string }>(
+  item: T, kind: string, requiredFields: (keyof T & string)[],
+) {
   const id = item.id || item.slug || "unknown";
   for (const field of requiredFields) {
     if (!item[field]) {
@@ -75,7 +77,7 @@ DATA.collections.forEach((c) => {
   }
   // Verify items exist
   c.items.forEach((item) => {
-    const found = DATA[`${item.kind}s` as "tools" | "prompts" | "updates"]?.find((x: any) => x.id === item.id);
+    const found = DATA[`${item.kind}s` as "tools" | "prompts" | "updates"]?.find(x => x.id === item.id);
     if (!found) {
       errors.push({
         type: "collection",
@@ -86,25 +88,38 @@ DATA.collections.forEach((c) => {
   });
 });
 
-// Validate comparisons
+// A comparison may cover products without a directory page. Check the linked
+// subjects by slug as well as ID so an unrelated but valid record cannot pass.
 console.log("Validating comparisons...");
-DATA.comparisons.forEach((c) => {
+const outsideDirectory = new Set([
+  "evernote", "aws", "gcp", "azure", "postgres", "mysql", "mongodb",
+  "react", "vue", "svelte", "mailchimp", "docker", "kubernetes", "serverless",
+  "github", "gitlab", "bitbucket", "contentful", "sanity", "strapi", "google-analytics",
+]);
+const directory = new Map([
+  ...DATA.tools.map(t => [t.slug, "tool:" + t.id] as const),
+  ...DATA.prompts.map(p => [p.slug, "prompt:" + p.id] as const),
+]);
+
+for (const c of DATA.comparisons) {
   validateItem(c, "comparison", ["id", "slug", "title", "description", "contenders", "criteria", "verdict"]);
-  if (!Array.isArray(c.contenders) || c.contenders.length < 2) {
-    errors.push({ type: "comparison", item: `comparison:${c.id}`, message: "Comparison must have at least 2 contenders" });
+  const fail = (message: string) => errors.push({ type: "comparison", item: "comparison:" + c.id, message });
+  const subjects = c.slug.split("-vs-").map(s => s === "vscode-ai" ? "vscode-copilot" : s);
+  if (subjects.length < 2 || new Set(subjects).size !== subjects.length ||
+      subjects.length !== c.title.split(/\s+vs\s+/i).length) {
+    fail("Title and slug must identify at least two distinct subjects");
   }
-  // Verify contenders exist
-  c.contenders.forEach((item) => {
-    const found = DATA[`${item.kind}s` as "tools" | "prompts"]?.find((x: any) => x.id === item.id);
-    if (!found) {
-      errors.push({
-        type: "comparison",
-        item: `comparison:${c.id}`,
-        message: `Referenced ${item.kind}:${item.id} not found in DATA`,
-      });
-    }
-  });
-});
+  const expected: string[] = [];
+  for (const subject of subjects) {
+    const ref = directory.get(subject);
+    if (ref) expected.push(ref);
+    else if (!outsideDirectory.has(subject)) fail("Unknown comparison subject: " + subject);
+  }
+  if (!Array.isArray(c.contenders) || expected.length !== c.contenders.length ||
+      c.contenders.some((ref, i) => ref.kind + ":" + ref.id !== expected[i])) {
+    fail("Expected directory references in comparison order: " + (expected.join(", ") || "none"));
+  }
+}
 
 // Validate ranked guides, which are rendered as indexable pages.
 console.log("Validating ranked guides...");

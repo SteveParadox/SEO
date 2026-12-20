@@ -143,9 +143,11 @@ function SearchResultRow({
               {formatFreshnessLabel(document)}
             </Badge>
 
-            <span className="inline-flex items-center gap-1">
-              <Timer className="h-3.5 w-3.5" /> {document.minutes} min
-            </span>
+            {document.minutes > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <Timer className="h-3.5 w-3.5" /> {document.minutes} min
+              </span>
+            )}
           </div>
 
           <div className="mt-2 line-clamp-2 font-medium leading-snug">
@@ -323,7 +325,8 @@ export function SearchClient() {
         <div>
           <h1 className="text-3xl font-semibold">Search</h1>
           <p className="mt-1 text-muted-foreground">
-            Search tools, prompts, updates, collections, comparisons, and best lists.
+            Search by product or task, or browse all the{" "}
+            <Link href="/calculators" className="underline underline-offset-2">cost calculators</Link>.
           </p>
         </div>
       </div>
@@ -335,13 +338,15 @@ export function SearchClient() {
         <CardContent className="space-y-5 p-5">
           <div className="flex flex-col gap-3 lg:flex-row">
             <Input
-              placeholder="Search by title, tag, problem, workflow, or criteria"
+              aria-label="Search Xavkit"
+              placeholder="Try Kling credits or GPU pricing"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="flex-1 rounded-2xl"
             />
 
             <select
+              aria-label="Content type"
               value={contentType}
               onChange={(event) => setContentType(event.target.value as SearchContentType)}
               className="rounded-2xl border bg-background px-4 py-2 text-sm"
@@ -354,6 +359,7 @@ export function SearchClient() {
             </select>
 
             <select
+              aria-label="Last updated"
               value={freshness}
               onChange={(event) => setFreshness(event.target.value as SearchFreshness)}
               className="rounded-2xl border bg-background px-4 py-2 text-sm"
@@ -366,6 +372,7 @@ export function SearchClient() {
             </select>
 
             <select
+              aria-label="Sort results"
               value={sort}
               onChange={(event) => setSort(event.target.value as SearchSort)}
               className="rounded-2xl border bg-background px-4 py-2 text-sm"

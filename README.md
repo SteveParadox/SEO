@@ -57,3 +57,15 @@ The GitHub repository is publicly visible, but this does not by itself grant per
 ## Content discovery
 
 Run `npm run discover-content` to read stable releases from selected official GitHub repositories into `content-review/github-releases.json`. Only candidate metadata and publisher URLs are recorded. The scheduled review workflow can open a draft content-candidate pull request once merged into the default branch; it **never publishes articles automatically**. The repository's Actions settings must allow pull-request creation for this workflow to work.
+
+## Cost calculators and partnerships
+
+The directory at `/calculators` links to five pre-rendered calculators. Model rates, units, worked examples and official URLs live together in `lib/calculators/video.ts`, `compute.ts` and `subscriptions.ts`. Check the linked sources against the actual plan, duration, billing period and region before updating a rate. Keep the unit tests, examples and `pricingReviewDate` in `links.ts` consistent. A new review date invalidates older estimate links so they cannot silently mix old inputs with new prices. Estimates run locally. A shared URL includes numeric inputs after the fragment marker. Exported files include assumptions and the relevant sources.
+
+### Revenue and attribution
+
+The calculator results and editorial source links are independent of referrals. To use an approved attribution parameter on a provider button, set `NEXT_PUBLIC_XAVKIT_REFERRALS` to a JSON object mapping the exact provider hostname (without www) to its public tracking parameter, then rebuild. Use only the parameter issued to Xavkit and check that the program permits the destination. For example, `{"example.com":"ref=example"}` is illustrative only. Never include a credential. Without a configured parameter, calculator buttons link directly. Existing directory links for Cursor, Perplexity, Notion and ElevenLabs retain their previous attribution. Confirm ownership and attribution in each provider dashboard. To turn off an individual legacy entry use a boolean value such as `{"cursor.com":false}`. Source citations always go directly to the provider. Commission links carry a nearby disclosure and sponsored link attributes.
+
+The partnerships section on `/contact` opens a prefilled email to the existing contact mailbox. Confirm that mail is received before quoting any placement. Keep sponsor labels separate from calculated totals. The site does not collect payments or automatically publish submissions.
+
+Vercel events include `calculator_edit` (first change), `calculator_copy`, `calculator_export`, `calculator_pricing`, `calculator_provider` and `inquiry_email_click`. They exclude input values. Treat these as intent signals. Check completed subscriptions in the relevant referral dashboard and confirm enquiries in the inbox. In Search Console, filter pages containing `/calculators/` to review impressions, search terms and click-through rates. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` and `npm run validate-seo:built` with the production canonical origin before release.

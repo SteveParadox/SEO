@@ -1,5 +1,5 @@
 // lib/data.ts
-import type { DataBundle, Comparison, Collection, ModelUpdate } from "@/lib/data-types";
+import type { DataBundle, Comparison, Collection, ModelUpdate, Tool, Prompt } from "@/lib/data-types";
 export type {
   PricingTier,
   Tool,
@@ -99,13 +99,20 @@ export function resolveCollectionItems(col: { items: { kind: "tool" | "prompt" |
     .filter((x) => x.item);
 }
 
-export function resolveComparisonContenders(cmp: Comparison) {
-  return cmp.contenders
-    .map((ref) => {
-      if (ref.kind === "tool") return { kind: "tool" as const, item: DATA.tools.find((t) => t.id === ref.id) };
-      return { kind: "prompt" as const, item: DATA.prompts.find((p) => p.id === ref.id) };
-    })
-    .filter((x) => x.item);
+type Contender = { kind: "tool"; item: Tool } | { kind: "prompt"; item: Prompt };
+
+export function resolveComparisonContenders(cmp: Comparison): Contender[] {
+  const matches: Contender[] = [];
+  for (const ref of cmp.contenders) {
+    if (ref.kind === "tool") {
+      const item = DATA.tools.find(t => t.id === ref.id);
+      if (item) matches.push({ kind: "tool", item });
+    } else {
+      const item = DATA.prompts.find(p => p.id === ref.id);
+      if (item) matches.push({ kind: "prompt", item });
+    }
+  }
+  return matches;
 }
 
 // ---- Related helpers (tag overlap) ----
@@ -192,7 +199,8 @@ export function findCollectionsContaining(
     kind = arg.kind;
     targetId = arg.id;
   } else if (id) {
-    kind = arg as any;
+    if (arg !== "tool" && arg !== "prompt" && arg !== "update") return [];
+    kind = arg;
     targetId = id;
   } else {
     const slug = arg;

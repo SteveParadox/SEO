@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { INDEXABLE_ROBOTS, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Xavkit",
+  title: "Privacy policy",
   description: "How Xavkit collects, uses, and protects your information.",
   alternates: { canonical: absoluteUrl("/privacy") },
   robots: INDEXABLE_ROBOTS,
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             This may include:
           </p>
           <ul className="mt-2 list-disc pl-5 text-muted-foreground">
-            <li>Basic analytics data (pages visited, device type, prompt-copy and tool-link activity)</li>
+            <li>Basic analytics data (pages visited, device type, prompt copies, calculator actions, email-link clicks and visits to providers)</li>
             <li>Saved items or preferences (stored locally or anonymously)</li>
             <li>Contact information if you explicitly choose to provide it</li>
           </ul>
@@ -47,14 +47,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-medium">Cookies and tracking</h2>
           <p className="mt-2 text-muted-foreground">
-            We use Vercel Analytics and local browser storage for saved and recently viewed items. When advertising is enabled, providers may use cookies, identifiers, IP addresses or similar technologies to deliver and measure ads, subject to applicable consent requirements.
+            Calculations run in your browser. The calculator events we send to Vercel Analytics exclude the amounts you enter. If you copy an estimate link, anyone with that link can read the inputs it contains. Exported CSV files also include those values. We use local browser storage for saved and recently viewed items. When advertising is enabled, providers may use cookies, identifiers, IP addresses or similar technologies to deliver and measure ads, subject to applicable consent requirements.
           </p>
         </section>
 
         <section>
           <h2 className="font-medium">Third-party services</h2>
           <p className="mt-2 text-muted-foreground">
-            Xavkit may link to external services. Google AdSense may serve advertising when enabled. See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a> and <a className="underline" href="https://myadcenter.google.com/">Google ad controls</a>. Monetag was previously integrated; its advertising script and push worker are paused during review. Existing notification permissions can be revoked in browser settings.
+            Following a referral link can let the provider attribute a purchase to Xavkit. Google AdSense may serve advertising when enabled. See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a> and <a className="underline" href="https://myadcenter.google.com/">Google ad controls</a>. Monetag was previously integrated; its advertising script and push worker are paused during review. Existing notification permissions can be revoked in browser settings.
           </p>
         </section>
 
