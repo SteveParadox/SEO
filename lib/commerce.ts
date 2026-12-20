@@ -5,6 +5,8 @@ export function commercialLink(officialURL: string, existing?: string, config = 
   const target = new URL(officialURL);
   if (target.protocol !== "https:") return fallback;
   const host = target.hostname.replace(/^www\./, "");
+  // These programs issue full links with separate enrollment and disclosure rules.
+  if (host === "higgsfield.ai" || host === "elevenlabs.io") return fallback;
   if (config) {
     try {
       const params = JSON.parse(config)?.[host];
@@ -34,4 +36,11 @@ export function commercialLink(officialURL: string, existing?: string, config = 
     }
   }
   return fallback;
+}
+
+// Keep the program-issued URL intact. The public price table remains a separate direct link.
+export function higgsfieldHomepage(link = process.env.NEXT_PUBLIC_HIGGSFIELD_HOMEPAGE) {
+  if (!link || !/^https:\/\/(?:www\.)?higgsfield\.ai\/?\?[\w-]+=[\w.~-]{1,200}$/.test(link)) return;
+  const [key] = new URL(link).searchParams.keys();
+  if (["via", "ref", "fpr", "aff", "affiliate", "partner", "referral"].includes(key)) return link;
 }

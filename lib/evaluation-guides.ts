@@ -232,71 +232,27 @@ export const EVALUATION_GUIDES: Readonly<Record<string,EvaluationGuide>> = {
     ]
   },
   "comparisons/cursor-vs-vscode-ai-vs-jetbrains-ai": {
-    "heading": "Test AI coding editors on a controlled repository",
-    "summary": "Choose a disposable repository with a known test suite. Pin the baseline commit, editor and model versions. Start each trial from a clean checkout using the same task specification.",
-    "choices": [
-      {
-        "name": "Cursor",
-        "fit": "AI-oriented editor and multi-file workflow.",
-        "tradeoff": "Review usage limits, data settings and switching costs."
-      },
-      {
-        "name": "VS Code with AI",
-        "fit": "Retain the VS Code extension ecosystem.",
-        "tradeoff": "Compare the exact extension, model, permissions and plan."
-      },
-      {
-        "name": "JetBrains AI",
-        "fit": "Retain IDE navigation, refactoring and language tooling.",
-        "tradeoff": "Include the IDE license and AI costs."
-      }
+    revisedAt: "2026-12-20",
+    heading: "Can the editor rename a field without breaking the API?",
+    summary: "Start with a sample project that returns an order total in cents. From the same commit, ask each editor to “rename the internal order field total to totalCents, keep the JSON response unchanged and add a test for a free order.” Use the same model where available and record which model ran.",
+    choices: [
+      { name: "Cursor", fit: "Try it when you want to hand an agent the model change and the tests together.", tradeoff: "Check whether you can spot and reject an unwanted change to the API response while keeping the rest." },
+      { name: "VS Code with GitHub Copilot", fit: "Start here if your workspace already has the debugger and extensions your team uses.", tradeoff: "Check that the agent runs the project’s test command with the same settings you use locally." },
+      { name: "IntelliJ IDEA with JetBrains AI", fit: "For a Java project, use IntelliJ’s Rename preview to inspect references before applying changes.", tradeoff: "Try the IDE refactor alone first. Then check whether AI assistance adds a useful test." },
     ],
-    "checks": [
-      {
-        "task": "Fix a known bug with a hidden regression test.",
-        "pass": "The hidden test and unrelated tests pass."
-      },
-      {
-        "task": "Perform a multi-file refactor with fixed acceptance criteria.",
-        "pass": "References update correctly; no unrelated dependency changes."
-      },
-      {
-        "task": "Explain an existing component.",
-        "pass": "Cited code paths exist and the explanation matches the repository."
-      },
-      {
-        "task": "Review permissions with a harmless synthetic secret.",
-        "pass": "Unapproved actions are prevented; never use actual credentials."
-      },
-      {
-        "task": "Record end-to-end time, rejected changes and cost.",
-        "pass": "Include human review and corrections, not just generation time."
-      }
+    checks: [
+      { task: "Inspect the internal model and each caller.", pass: "The renamed field holds the same amount in cents. The change never multiplies or divides the value." },
+      { task: "Run the API test with a 1,250-cent order.", pass: "The response still includes “total” with value 1250. It does not expose “totalCents”." },
+      { task: "Try an order for zero cents.", pass: "The test checks for “total” with value 0. A missing field or a null value would fail the test." },
+      { task: "Review the diff and run the full suite.", pass: "The original tests still pass without weakening any assertions. The change leaves unrelated files alone." },
     ],
-    "sources": [
-      {
-        "label": "VS Code AI agents",
-        "url": "https://code.visualstudio.com/docs/agents/overview"
-      },
-      {
-        "label": "JetBrains AI Assistant",
-        "url": "https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html"
-      },
-      {
-        "label": "Cursor data use",
-        "url": "https://cursor.com/data-use"
-      },
-      {
-        "label": "Cursor security",
-        "url": "https://cursor.com/security"
-      }
+    sources: [
+      { label: "Cursor coding agent", url: "https://cursor.com/" },
+      { label: "VS Code agents", url: "https://code.visualstudio.com/docs/agents/overview" },
+      { label: "IntelliJ IDEA Rename refactoring", url: "https://www.jetbrains.com/help/idea/rename-refactorings.html" },
+      { label: "JetBrains AI Assistant", url: "https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html" },
     ],
-    "next": [
-      {
-        "label": "React vs Vue vs Svelte",
-        "href": "/comparisons/react-vs-vue-vs-svelte"
-      }
-    ]
+    next: [{ label: "Compare tools side by side", href: "/compare-tools" }],
   },
   "comparisons/linear-vs-jira-vs-asana": {
     "heading": "Run a comparable project-management pilot",

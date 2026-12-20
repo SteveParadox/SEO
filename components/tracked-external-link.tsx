@@ -30,7 +30,7 @@ export function TrackedExternalLink({
         onClick?.(event);
         if (event.defaultPrevented) return;
         trackEngagement({ kind, id, slug, title, subtitle }, "outbound");
-        if (kind === "tool") track("tool_outbound_click");
+        if (kind === "tool") track("tool_outbound_click", { tool: slug ?? id, sponsored: props.rel?.split(" ").includes("sponsored") ?? false });
       }}
     >
       {children}

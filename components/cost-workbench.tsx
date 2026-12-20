@@ -8,7 +8,7 @@ import { defaults, type Field, type Values } from "@/lib/calculators/types";
 import { asDraft, evaluate, update } from "@/lib/calculators/inputs";
 import { readScenario, scenarioHash } from "@/lib/calculators/share";
 import { pricingReviewDate } from "@/lib/calculators/links";
-import { commercialLink } from "@/lib/commerce";
+import { commercialLink, higgsfieldHomepage } from "@/lib/commerce";
 
 function fieldText(f: Field, values: Values) {
   return f.options?.find(o => o.value === values[f.key])?.label ??
@@ -30,6 +30,8 @@ const advancedLabels: Record<string,string> = {
   "ai-api-cost-calculator": "Change models and token prices",
   "gpu-cloud-cost-calculator": "Hourly rates and monthly extras",
   "ai-subscription-comparison": "Edit subscription prices",
+  "ai-video-production-cost-calculator": "Editing, sound and extra takes",
+  "video-bitrate-calculator": "Takes, storage and backups",
 };
 
 export function CostWorkbench({ slug }: { slug: string }) {
@@ -60,6 +62,7 @@ export function CostWorkbench({ slug }: { slug: string }) {
   const advanced = fields.filter(f => f.advanced);
   const action = result?.action;
   const outbound = action && commercialLink(action.url);
+  const invitation = action && new URL(action.url).hostname === "higgsfield.ai" && higgsfieldHomepage();
 
   function clearNotice() {
     setNotice("");
@@ -99,7 +102,7 @@ export function CostWorkbench({ slug }: { slug: string }) {
   function exportEstimate() {
     if (!result) return;
     download(slug, [
-      [calc.title, "Rates checked", pricingReviewDate],
+      [calc.title, slug === "video-bitrate-calculator" ? "Units checked" : "Rates checked", pricingReviewDate],
       ["Input", "Value"],
       ...fields.map(f => [f.label, fieldText(f, values)]),
       ["Estimate", "Value", "Notes"],
@@ -196,6 +199,13 @@ export function CostWorkbench({ slug }: { slug: string }) {
             </a>
             {outbound.sponsored && <p className="mt-2 text-sm text-slate-600">Xavkit may earn a commission if you buy through this link.</p>}
           </>}
+          {invitation && <div className="mt-4 border-t border-slate-200 pt-4 text-sm leading-6">
+            <p>Xavkit may earn a commission on a new subscription through this link.</p>
+            <a href={invitation} target="_blank" rel="sponsored nofollow noopener noreferrer"
+              className="font-semibold text-blue-700 underline" onClick={() => track("affiliate_visit", { slug, provider: "higgsfield.ai" })}>
+              Visit Higgsfield
+            </a>
+          </div>}
           <div className="mt-3 flex flex-wrap justify-center gap-x-6 text-sm font-semibold text-slate-700">
             <button onClick={share} className="flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-blue-700"><Link2 size={17}/>Copy estimate link</button>
             <button onClick={exportEstimate} className="flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-blue-700"><Download size={16}/>Save CSV</button>

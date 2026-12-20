@@ -60,12 +60,37 @@ Run `npm run discover-content` to read stable releases from selected official Gi
 
 ## Cost calculators and partnerships
 
-The directory at `/calculators` links to five pre-rendered calculators. Model rates, units, worked examples and official URLs live together in `lib/calculators/video.ts`, `compute.ts` and `subscriptions.ts`. Check the linked sources against the actual plan, duration, billing period and region before updating a rate. Keep the unit tests, examples and `pricingReviewDate` in `links.ts` consistent. A new review date invalidates older estimate links so they cannot silently mix old inputs with new prices. Estimates run locally. A shared URL includes numeric inputs after the fragment marker. Exported files include assumptions and the relevant sources.
+The directory at `/calculators` links to seven pre-rendered calculators and the local token counter at `/labs/llm-cost-calculator`. The counter loads its o200k_base tokenizer on demand. Only the count goes into a comparison link. The other calculators can share numeric inputs in the URL fragment and download the estimate as CSV.
 
-### Revenue and attribution
+### Reviewing prices
 
-The calculator results and editorial source links are independent of referrals. To use an approved attribution parameter on a provider button, set `NEXT_PUBLIC_XAVKIT_REFERRALS` to a JSON object mapping the exact provider hostname (without www) to its public tracking parameter, then rebuild. Use only the parameter issued to Xavkit and check that the program permits the destination. For example, `{"example.com":"ref=example"}` is illustrative only. Never include a credential. Without a configured parameter, calculator buttons link directly. Existing directory links for Cursor, Perplexity, Notion and ElevenLabs retain their previous attribution. Confirm ownership and attribution in each provider dashboard. To turn off an individual legacy entry use a boolean value such as `{"cursor.com":false}`. Source citations always go directly to the provider. Commission links carry a nearby disclosure and sponsored link attributes.
+Run `npm run check:pricing` or `npm run check:pricing -- --json` from the repository root. The checker compares the published sources with the five sets of provider presets. The production budget calculator reuses the video presets. Storage fees and custom plan prices come from visitors. The checker exits with 0 for a match, 1 for changed prices or a review due after 30 days, or 2 for an incomplete check. A fetch error, ambiguous quote or localized offer calls for a manual review. Check geography, units, model variant, introductory offers and payment interval before accepting a change.
 
-Set `NEXT_PUBLIC_XAVKIT_CONTACT_EMAIL` to an approved public mailbox after verifying mail delivery. Rebuild to show prefilled email links on `/contact`. Without a configured address the page offers public GitHub requests, prompts sponsors for a company contact page and explicitly excludes private details and budgets. Keep sponsor labels separate from calculated totals. The site does not collect payments or automatically publish submissions.
+Keep `lib/calculators/video.ts`, `compute.ts`, `subscriptions.ts`, examples and tests consistent. Update `pricingReviewDate` in `links.ts` after a complete price review. A new review date invalidates older estimate links to keep them from mixing inputs and prices. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` and `npm run validate-seo:built` with the production canonical origin before release.
 
-Vercel events include `calculator_edit` (first change), `calculator_copy`, `calculator_export`, `calculator_pricing`, `calculator_provider` and `inquiry_email_click` or `inquiry_github_click`. They exclude input values. Treat these as intent signals. Check completed subscriptions in the relevant referral dashboard and confirm enquiries in the inbox or issue tracker. In Search Console, filter pages containing `/calculators/` to review impressions, search terms and click-through rates. Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run build` and `npm run validate-seo:built` with the production canonical origin before release.
+### Referrals
+
+Only use a parameter issued to Xavkit for the precise destination and channel. Set `NEXT_PUBLIC_XAVKIT_REFERRALS` to a JSON object mapping a provider hostname without www to its public parameter, then rebuild. An illustrative value is `{"example.com":"ref=example"}`. A value of false disables attribution for that host. Avoid secrets. Prices, rankings and source citations remain independent of these links.
+
+For Higgsfield, set `NEXT_PUBLIC_HIGGSFIELD_HOMEPAGE` to the exact primary link assigned through the [partner dashboard](https://higgsfield.ai/affiliate). The calculator retains the direct pricing button and displays a separate disclosed referral. Unrecognized formats stay hidden. The generic parameter map excludes Higgsfield and ElevenLabs. ElevenLabs requires personal enrollment, its issued URL and program-specific disclosures before activation. Unverified legacy tags have been removed.
+
+### Sponsorships and payments
+
+Set `NEXT_PUBLIC_XAVKIT_CONTACT_EMAIL` to a verified public business inbox and rebuild. Otherwise `/contact` prepares a public GitHub request and asks for a company contact page. Discuss dates and budgets privately. Agree on the placement, exact dates, price and currency before requesting payment.
+
+For a confirmed booking set the server variable `XAVKIT_BOOKINGS_JSON` to an array. Each entry has a unique, unpredictable `reference` (32 to 64 letters, numbers, hyphens or underscores), an `expires` date (YYYY-MM-DD, inclusive UTC), and a `paystackUrl` for an owner-created fixed-amount page under https://paystack.com/pay/. Never commit real values. Supply the reference to the customer privately. The form at `/contact#booking` appears only with an active booking at build time. Its server action verifies the reference and expiry before redirecting. Confirm the payment in the merchant dashboard, deactivate the payment link and remove its booking. A redirect cannot confirm payment.
+
+For a paid, approved placement set `XAVKIT_SPONSORS_JSON` to an array with these fields per entry. Only include material approved for public display, including future campaigns. Rebuild after changing settings.
+
+| Field | Meaning |
+| --- | --- |
+| slug | Calculator slug from `lib/calculators/links.ts` |
+| name, copy | Sponsor name up to 60 characters and message up to 140 characters |
+| host, url | Exact hostname and public HTTPS destination on that host |
+| start, end | Inclusive UTC dates in YYYY-MM-DD format |
+
+The page shows one labelled sponsor below the result during the agreed dates. If dates overlap, conflicting placements stay hidden. Submissions never change editorial rankings or calculation results.
+
+### Reporting
+
+Check the Vercel Web Analytics configuration and [custom event availability](https://vercel.com/docs/analytics/custom-events). Events include `api_preview_open`, `token_count`, `token_cost_comparison`, `calculator_edit`, `calculator_export`, `calculator_copy`, `calculator_provider`, `tool_outbound_click`, `affiliate_visit`, `sponsor_click` and the two enquiry link events. No pasted text or custom rates are included. Count sales from provider reports and payments from actual receipts. Treat an unconnected source as unknown. Use Search Console URL Inspection for indexing and compare finalized search data across equal periods.
