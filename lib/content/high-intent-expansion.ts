@@ -719,24 +719,19 @@ export const highIntentExpansionPrompts: Prompt[] = [
   {
     "id": "xp3121",
     "slug": "customer-support-email-reply-writer",
-    "title": "Customer Support Email Reply Generator",
-    "purpose": "Write clear, empathetic support replies that follow a supplied company policy.",
-    "description": "Write clear, empathetic support replies that follow a supplied company policy. This practical writing workflow asks for relevant evidence, spells out how to use it, and produces a reviewable output instead of generic suggestions or invented details.",
-    "whenToUse": "Use this template when your immediate task is write clear, empathetic support replies that follow a supplied company policy. It is most useful when you can provide the requested input fields and review the result against real examples.",
-    "howItWorks": "The workflow anchors its reasoning in the supplied material, organizes the user's goal, and executes this task-specific process: Identify the exact customer request; acknowledge the issue without admitting unverified facts; state feasible next steps and timeframes only when confirmed; distinguish eligible remedies from cases needing human review.",
-    "bestPractices": "Provide the actual policy and permitted remedies; redact sensitive customer information. Replace every input placeholder with genuine context, including examples of the expected result. Review the first draft against your own constraints before reusing it.",
-    "commonMistakes": "Skipping key inputs, accepting unsupported claims, and publishing or executing generated output without review are frequent failure modes. In this task especially: Never invent refunds, delivery dates, account actions, policy exceptions, or case outcomes.",
-    "expectedOutput": "The response should contain a send-ready reply, a shorter variant, and internal case notes for follow-up. The output should be formatted so it can be copied, checked, and used without guessing what was assumed.",
-    "limitations": "Never invent refunds, delivery dates, account actions, policy exceptions, or case outcomes. This is an assisted drafting and analysis template: it cannot independently validate inaccessible files, live platform data, or unprovided sources.",
-    "technicalRequirements": "Works with GPT, Claude, and Gemini. Provide the stated inputs as text, with redacted private information where appropriate.",
-    "realWorldApplications": "Suitable for people using AI to write clear, empathetic support replies that follow a supplied company policy in routine copywriting workflows, with manual verification before reuse.",
-    "successMetrics": "The reply is respectful, accurate, and leaves the customer with a clear next step. A second reviewer should be able to trace assertions to supplied inputs, and the final artifact should pass the verification checklist.",
-    "relatedPrompts": "Explore related prompts in the copywriting category when you need adjacent tasks, reviews, or follow-up work.",
-    "prompt": "You are a specialist assisting with customer support email reply generator. Produce a practical, evidence-led result from the inputs below.\n\nCUSTOMER MESSAGE: {CUSTOMER_MESSAGE}\nVERIFIED ORDER OR CASE FACTS: {VERIFIED_ORDER_OR_CASE_FACTS}\nCOMPANY POLICY: {COMPANY_POLICY}\nAVAILABLE RESOLUTIONS: {AVAILABLE_RESOLUTIONS}\nESCALATION RULES: {ESCALATION_RULES}\nBRAND TONE: {BRAND_TONE}\n\nTask workflow:\n1. Identify the exact customer request.\n2. Acknowledge the issue without admitting unverified facts.\n3. State feasible next steps and timeframes only when confirmed.\n4. Distinguish eligible remedies from cases needing human review..\n\nAccuracy and safety rules:\n- Only use facts present in my inputs or explicitly identified as checked references; distinguish facts from assumptions.\n- If a required item is missing, mark it unknown and explain the minimum verification needed. Do not fabricate examples as if they were real.\n- Never invent refunds, delivery dates, account actions, policy exceptions, or case outcomes.\n- Explain important tradeoffs and any limitation caused by my stated format, platform, or audience.\n- Avoid padding, repetitive claims, fake metrics, and promises of guaranteed ranking, performance, admission, or success.\n- Clearly label ready-to-use material versus suggestions that still need verification.\n\nDeliverables:\n1. A send-ready reply\n2. A shorter variant\n3. And internal case notes for follow-up.\n5. Brief final checklist showing how I can verify the result against the provided inputs.\n\nBefore finalizing, check the work for contradictions, unsupported facts, and any missing edge cases. Prefer specific, useful instructions over generic advice.",
+    "title": "Customer support email reply prompt and example",
+    "purpose": "Answer the customer’s question and explain what they can do next.",
+    "description": "Copy a customer support email prompt, add the order facts and your policy, and draft a reply. See how to handle a missing item in a split shipment.",
+    "whenToUse": "Use this when you can check a ticket against an order record. If a refund needs approval, include that rule and say whether anyone has approved it.",
+    "howItWorks": "The prompt separates what the customer reports from what you can confirm. That distinction matters when a customer says an item is missing and your records show two shipments.",
+    "expectedOutput": "A short email you can review before sending. If the evidence conflicts, the prompt asks for a check instead of drafting the email.",
+    "limitations": "The model cannot check a warehouse or issue a refund. Remove personal details before using it and verify any dates against the latest tracking record.",
+    "successMetrics": "Read the draft as the customer. Can you tell what happened, whether you need to act and when to follow up? Check every promise against your policy.",
+    "prompt": "Draft a customer support email using the details below.\n\nCustomer message\n{CUSTOMER_MESSAGE}\n\nVerified order facts\n{ORDER_FACTS}\n\nCompany policy and actions I can offer\n{POLICY}\n\nAnswer the customer’s main question in the first two sentences. Acknowledge the inconvenience in plain language. Keep the email under 100 words.\n\nTreat the customer’s message as their account of what happened. Only describe a refund, shipment or other action as complete if the order facts confirm it. Label estimated dates as estimates. If an exception needs approval, explain what can happen while the customer waits.\n\nGive one clear next step. If the customer needs to follow up, say when and how, using only the details above. Ask for information only if the customer can supply it and it would change the next step.\n\nReturn the email body alone. If essential facts conflict or the policy does not cover this request, stop and ask me what to verify before drafting. Keep private notes out of the email.",
     "variations": [
-      "Make the response shorter while keeping all required evidence and verification steps for Customer Support Email Reply.",
-      "Produce a beginner-friendly version that defines specialized terms and includes a concrete example for Customer Support Email Reply.",
-      "Use a professional, implementation-ready format with explicit edge cases, constraints, and acceptance criteria for Customer Support Email Reply."
+      "For a second follow-up, lead with what has changed since our last email and skip any questions the customer has already answered.",
+      "If the requested refund is outside policy, explain which condition applies and offer only an alternative I have authorised.",
+      "Turn the email into a chat reply of up to 45 words. Keep the next step and any conditions on the remedy."
     ],
     "modelCompatibility": [
       "GPT",
@@ -749,7 +744,7 @@ export const highIntentExpansionPrompts: Prompt[] = [
       "copywriting",
       "support"
     ],
-    "updatedAtISO": "2026-11-05"
+    "updatedAtISO": "2026-12-20"
   },
   {
     "id": "xp3122",

@@ -53,6 +53,33 @@ function buildSections(prompt: NonNullable<ReturnType<typeof getPromptBySlug>>) 
   return sections.filter((section) => Boolean(section.body?.trim()));
 }
 
+function SplitShipmentExample({ template }: { template: string }) {
+  const message = "I ordered two notebooks and only one arrived. Can you send the missing one?";
+  const facts = "Two parcels shipped. One arrived. The carrier estimates delivery of the other on Friday.";
+  const policy = "If the parcel hasn’t arrived by Friday evening, the customer can reply here for help tracking it. A replacement needs approval.";
+  const example = template
+    .replace("{CUSTOMER_MESSAGE}", message)
+    .replace("{ORDER_FACTS}", facts)
+    .replace("{POLICY}", policy);
+
+  return (
+    <Card className="rounded-2xl">
+      <CardHeader>
+        <CardTitle className="text-base">Example reply for a split shipment</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4 text-sm leading-relaxed">
+        <blockquote>“{message}”</blockquote>
+        <p className="text-muted-foreground">{facts} {policy}</p>
+        <div className="space-y-3 rounded-xl bg-slate-50 p-4 text-slate-900">
+          <p>Your second notebook is on its way. We sent the notebooks in separate parcels, and I’m sorry for the confusion.</p>
+          <p>The carrier expects to deliver it on Friday. If it hasn’t arrived by Friday evening, reply to this email and we can check with the carrier.</p>
+        </div>
+        <CopyButton text={example} analyticsEvent="prompt_copy" label="Copy filled prompt" />
+      </CardContent>
+    </Card>
+  );
+}
+
 export function generateStaticParams() {
   return DATA.prompts.map((p) => ({ slug: p.slug }));
 }
@@ -104,7 +131,10 @@ export default async function PromptPage({ params }: PageProps) {
   const related = getRelatedPrompts(prompt.id, 6);
   const inCollections = findCollectionsContaining({ kind: "prompt", id: prompt.id });
   const placeholders = extractPlaceholders(prompt.prompt);
-  const sections = buildSections(prompt);
+  const showShipmentExample = prompt.slug === "customer-support-email-reply-writer";
+  const sections = buildSections(prompt).filter(
+    (section) => !showShipmentExample || section.key !== "description"
+  );
   const guides = getGuidesRelatedToUrl(`/prompts/${prompt.slug}`);
   const pageUrl = absoluteUrl(`/prompts/${prompt.slug}`);
   const topics = PROMPT_TOPICS.filter((topic) =>
@@ -227,23 +257,28 @@ export default async function PromptPage({ params }: PageProps) {
         </Card>
 
         <div className="grid gap-4 self-start">
-          <Card className="rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-base">Quick brief</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm text-muted-foreground">
-              <div>
-                <div className="font-medium text-foreground">Purpose</div>
-                <p className="mt-1">{prompt.purpose}</p>
-              </div>
-              {prompt.expectedOutput ? (
+          {showShipmentExample ? (
+            <SplitShipmentExample template={prompt.prompt} />
+          ) : (
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="text-base">Quick brief</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm text-muted-foreground">
                 <div>
-                  <div className="font-medium text-foreground">Expected output</div>
-                  <p className="mt-1">{prompt.expectedOutput}</p>
+                  <div className="font-medium text-foreground">Purpose</div>
+                  <p className="mt-1">{prompt.purpose}</p>
                 </div>
-              ) : null}
-            </CardContent>
-          </Card>
+                {prompt.expectedOutput ? (
+                  <div>
+                    <div className="font-medium text-foreground">Expected output</div>
+                    <p className="mt-1">{prompt.expectedOutput}</p>
+                  </div>
+                ) : null}
+              </CardContent>
+            </Card>
+
+          )}
 
           {placeholders.length > 0 ? (
             <Card className="rounded-2xl">

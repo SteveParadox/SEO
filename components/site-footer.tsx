@@ -5,7 +5,7 @@ const groups = [
   {
     label: "Cost calculators",
     hub: "/calculators",
-    links: calculatorLinks.map(({ slug, title }) => [calculatorPath(slug), title]),
+    links: [...calculatorLinks.map(({ slug, title }) => [calculatorPath(slug), title]), ["/labs/llm-cost-calculator#token-counter", "Token calculator"]],
   },
   {
     label: "Research",

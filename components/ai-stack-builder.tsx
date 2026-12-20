@@ -100,11 +100,6 @@ function ToolResultCard({
           <Badge variant="outline" className="rounded-full capitalize">
             {tool.pricing.tier}
           </Badge>
-          {tool.rating ? (
-            <Badge variant="outline" className="rounded-full">
-              Rated {tool.rating}/5
-            </Badge>
-          ) : null}
         </div>
       </CardHeader>
 

@@ -221,7 +221,7 @@ if (process.argv.includes("--built")) {
   }
 
   for (const route of ["/", "/calculators", "/calculators/kling-credit-calculator", "/calculators/higgsfield-video-cost-calculator",
-    "/calculators/ai-api-cost-calculator", "/calculators/ai-subscription-comparison", "/calculators/gpu-cloud-cost-calculator", "/tools", "/alternatives", "/prompts", "/prompts/topics",
+    "/calculators/ai-api-cost-calculator", "/calculators/ai-subscription-comparison", "/calculators/gpu-cloud-cost-calculator", "/calculators/video-bitrate-calculator", "/calculators/ai-video-production-cost-calculator", "/tools", "/alternatives", "/prompts", "/prompts/topics",
     "/guides", "/labs", "/labs/retrieval-benchmark", "/labs/chunk-overlap", "/labs/llm-cost-calculator", "/labs/hybrid-retrieval", "/labs/embedding-evaluation", "/labs/prompt-compression", "/labs/model-memory-calculator", "/labs/coding-assistant-benchmark", "/labs/rag-retrieval-latency", "/updates", "/collections", "/comparisons", "/best", "/tags",
     "/ai-stack-builder", "/compare-tools", "/about", "/editorial-policy", "/contact", "/privacy", "/terms"]) {
     if (!routes.has(route)) errors.push(`Built sitemap omits ${route}.`);

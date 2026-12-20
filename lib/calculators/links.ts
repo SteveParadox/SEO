@@ -32,6 +32,18 @@ export const calculatorLinks = [
     description: "Compare the bill for running an H100 or B200 on different clouds.",
     keywords: "NVIDIA cloud GPU rental H100 B200 RunPod Lambda Nebius hourly compute storage",
   },
+  {
+    slug: "ai-video-production-cost-calculator",
+    title: "AI video production cost calculator",
+    description: "Turn your film’s running time into a budget for shots, retakes and editing.",
+    keywords: "AI movie production cost calculator 10 minute film video generation editing budget Kling Higgsfield retakes animation",
+  },
+  {
+    slug: "video-bitrate-calculator",
+    title: "Video bitrate and storage calculator",
+    description: "Find a bitrate for your upload limit or estimate file sizes with audio and backups.",
+    keywords: "video file size calculator bitrate storage Mbps MB GB duration upload export compression backups",
+  },
 ];
 
 export const calculatorPath = (slug: string) => "/calculators/" + slug;

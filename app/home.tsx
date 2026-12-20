@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { useState, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { api, apiTotals } from "@/lib/calculators/compute";
@@ -42,7 +43,7 @@ export function ApiPreview() {
         <h2 className="text-lg font-semibold tracking-tight">Monthly API calls</h2>
         <div role="group" aria-label="Number of API calls" className="flex rounded-lg bg-[#081a38] p-1">
           {quantities.map(([quantity, label]) =>
-            <button type="button" key={quantity} aria-pressed={quantity === calls} onClick={() => setCalls(quantity)}
+            <button type="button" key={quantity} aria-pressed={quantity === calls} onClick={() => { setCalls(quantity); track("api_preview_edit"); }}
               className="min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium text-blue-100 tabular-nums hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-slate-950">{label}</button>)}
         </div>
       </div>
@@ -60,7 +61,7 @@ export function ApiPreview() {
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-white/20 pt-4 text-sm">
         <span className="text-blue-100">Standard text rates · USD</span>
-        <Link href={calculatorPath(api.slug) + scenarioHash(api, v)} prefetch={false} className="font-semibold text-white underline decoration-blue-200/70 underline-offset-4 hover:text-emerald-200">Adjust models and rates</Link>
+        <Link href={calculatorPath(api.slug) + scenarioHash(api, v)} prefetch={false} onClick={() => track("api_preview_open")} className="font-semibold text-white underline decoration-blue-200/70 underline-offset-4 hover:text-emerald-200">Adjust models and rates</Link>
       </div>
     </section>
   );

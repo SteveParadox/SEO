@@ -9,9 +9,9 @@ import { evaluate, asDraft, update } from "../lib/calculators/inputs";
 import { readScenario, scenarioHash } from "../lib/calculators/share";
 import { commercialLink } from "../lib/commerce";
 
-test("all five tools have discoverable, unique pages with reproducible examples", () => {
-  assert.equal(new Set(calculatorLinks.map(c => c.slug)).size, 5);
-  assert.equal(calculators.length, 5);
+test("all calculators have discoverable, unique pages with reproducible examples", () => {
+  assert.equal(new Set(calculatorLinks.map(c => c.slug)).size, 7);
+  assert.equal(calculators.length, calculatorLinks.length);
   assert.equal(findCalculator("unknown"), undefined);
   for (const {slug} of calculatorLinks) {
     const calc = findCalculator(slug)!;
@@ -71,4 +71,16 @@ test("a referral uses the provider's own destination, falls back to official lin
   }
   assert.equal(commercialLink(url, url+"&via=test", '{}').sponsored, true);
   assert.equal(commercialLink(url, url+"&via=test", '{"example.com":false}').sponsored, false);
+});
+
+test("Higgsfield accepts an exact issued homepage link only and retains independent pricing", async () => {
+  const { higgsfieldHomepage } = await import("../lib/commerce");
+  const home = "https://higgsfield.ai/?ref=sample";
+  assert.equal(higgsfieldHomepage(home), home);
+  for (const unsafe of ["", home.replace("/?", "/pricing?"), home.replace(".ai", ".ai.invalid"), home + "&other=1", "https://higgsfield.ai/?url=example.org"]) {
+    assert.equal(higgsfieldHomepage(unsafe), undefined);
+  }
+  const href = "https://higgsfield.ai/pricing";
+  assert.deepEqual(commercialLink(href, undefined, '{"higgsfield.ai":"ref=sample"}'), { href, sponsored: false });
+  assert.equal(commercialLink("https://elevenlabs.io", undefined, '{"elevenlabs.io":"ref=sample"}').sponsored, false);
 });

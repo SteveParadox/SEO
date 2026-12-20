@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/labs") },
     { url: absoluteUrl("/labs/retrieval-benchmark"), lastModified: new Date("2026-12-08") },
     { url: absoluteUrl("/labs/chunk-overlap"), lastModified: new Date("2026-12-08") },
-    { url: absoluteUrl("/labs/llm-cost-calculator") },
+    { url: absoluteUrl("/labs/llm-cost-calculator"), lastModified: new Date("2026-12-20") },
     { url: absoluteUrl("/labs/hybrid-retrieval") },
     { url: absoluteUrl("/labs/embedding-evaluation") },
     { url: absoluteUrl("/labs/prompt-compression") },
@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/tags") },
     { url: absoluteUrl("/about") },
     { url: absoluteUrl("/editorial-policy") },
-    { url: absoluteUrl("/contact") },
+    { url: absoluteUrl("/contact"), lastModified: new Date("2026-12-20") },
     { url: absoluteUrl("/privacy") },
     { url: absoluteUrl("/terms") },
   ];

@@ -268,7 +268,7 @@ test("second high-intent expansion contains 30 unique, complete and useful searc
     assert.ok(item.limitations && item.limitations.length >= 90, `${item.slug}: missing limitations`);
     assert.ok(item.successMetrics && item.successMetrics.length >= 90, `${item.slug}: missing success criteria`);
     assert.deepEqual(item.modelCompatibility, ["GPT", "Claude", "Gemini"]);
-    assert.equal(item.updatedAtISO, "2026-11-05");
+    assert.equal(item.updatedAtISO, item.id === "xp3121" ? "2026-12-20" : "2026-11-05");
   }
 });
 

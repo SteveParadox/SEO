@@ -17,6 +17,9 @@ function segmentLabel(seg: string) {
   // You can customize these labels whenever you want
   const map: Record<string, string> = {
     tools: "Tools",
+    "ai-video-production-cost-calculator": "AI video production cost",
+    "video-bitrate-calculator": "Video bitrate and storage",
+    "llm-cost-calculator": "Token calculator",
     "ai-api-cost-calculator": "AI API cost calculator",
     "ai-subscription-comparison": "AI subscription comparison",
     "gpu-cloud-cost-calculator": "GPU cloud cost calculator",

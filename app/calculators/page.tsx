@@ -21,13 +21,13 @@ export default function Calculators() {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "CollectionPage", name: title, url, description,
         dateModified: pricingReviewDate,
-        mainEntity: { "@type": "ItemList", itemListElement: calculatorLinks.map((link, i) => ({
+        mainEntity: { "@type": "ItemList", itemListElement: [...calculatorLinks.map((link, i) => ({
           "@type": "ListItem", position: i + 1, name: link.title, url: absoluteUrl(calculatorPath(link.slug)),
-        })) },
+        })), { "@type": "ListItem", position: calculatorLinks.length + 1, name: "Token calculator", url: absoluteUrl("/labs/llm-cost-calculator") }] },
       }}/>
       <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">AI cost calculators</h1>
       <p className="mt-4 mb-9 max-w-2xl text-lg leading-relaxed text-slate-600">
-        Start with the price a provider publishes or enter the quote on your screen. You can share the inputs with a teammate or save the breakdown as a spreadsheet.
+        Estimate a project with published prices or enter a quote from your account. For a finished film, start with the running time. For a single clip, choose the service that charges you.
       </p>
       <CalculatorDirectory/>
       <div className="mt-12 grid gap-8 md:grid-cols-2">

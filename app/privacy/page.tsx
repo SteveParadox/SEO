@@ -48,14 +48,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-medium">Cookies and tracking</h2>
           <p className="mt-2 text-muted-foreground">
-            Calculations run in your browser. The calculator events we send to Vercel Analytics exclude the amounts you enter. If you copy an estimate link, anyone with that link can read the inputs it contains. Exported CSV files also include those values. We use local browser storage for saved and recently viewed items. When advertising is enabled, providers may use cookies, identifiers, IP addresses or similar technologies to deliver and measure ads, subject to applicable consent requirements.
+            Calculations run in your browser. The token counter processes pasted text on your device. We do not send that text to a model or include it in analytics. The calculator events we send to Vercel Analytics exclude the amounts you enter. If you copy an estimate link, anyone with that link can read the inputs it contains. Exported CSV files also include those values. We use local browser storage for saved and recently viewed items. When advertising is enabled, providers may use cookies, identifiers, IP addresses or similar technologies to deliver and measure ads, subject to applicable consent requirements.
           </p>
         </section>
 
         <section>
           <h2 className="font-medium">Third-party services</h2>
           <p className="mt-2 text-muted-foreground">
-            Following a referral link can let the provider attribute a purchase to Xavkit. Google AdSense may serve advertising when enabled. See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a> and <a className="underline" href="https://myadcenter.google.com/">Google ad controls</a>. Monetag was previously integrated; its advertising script and push worker are paused during review. Existing notification permissions can be revoked in browser settings.
+            Following a referral link can let the provider attribute a purchase to Xavkit. For an agreed sponsorship, a booking reference is checked by Xavkit before the buyer continues to Paystack. Payment details go to Paystack. Google AdSense may serve advertising when enabled. See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a> and <a className="underline" href="https://myadcenter.google.com/">Google ad controls</a>. Monetag was previously integrated; its advertising script and push worker are paused during review. Existing notification permissions can be revoked in browser settings.
           </p>
         </section>
 

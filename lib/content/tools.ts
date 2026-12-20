@@ -36,12 +36,8 @@ export const tools: Tool[] = [
       { name: "Windsurf", slug: "windsurf" },
     ],
     tags: ["dev", "coding", "editor", "ai-native"],
-    rating: 4.6,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
     officialUrl: "https://cursor.com",
-    affiliateUrl: "https://cursor.com?ref=tooldrop",
-    isAffiliate: true,
   },
 
   {
@@ -61,12 +57,8 @@ export const tools: Tool[] = [
       { name: "Bing", slug: "bing" },
     ],
     tags: ["search", "research", "productivity"],
-    rating: 4.3,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
     officialUrl: "https://perplexity.ai",
-    affiliateUrl: "https://perplexity.ai?ref=tooldrop",
-    isAffiliate: true,
   },
 
   {
@@ -86,12 +78,8 @@ export const tools: Tool[] = [
       { name: "Coda", slug: "coda" },
     ],
     tags: ["writing", "notes", "team", "productivity"],
-    rating: 4.0,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
     officialUrl: "https://notion.so",
-    affiliateUrl: "https://notion.so?ref=tooldrop",
-    isAffiliate: true,
   },
 
   {
@@ -111,12 +99,8 @@ export const tools: Tool[] = [
       { name: "Resemble AI", slug: "resemble-ai" },
     ],
     tags: ["audio", "voice", "creator", "content"],
-    rating: 4.6,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
     officialUrl: "https://elevenlabs.io",
-    affiliateUrl: "https://elevenlabs.io?ref=tooldrop",
-    isAffiliate: true,
   },
 
   {
@@ -136,8 +120,6 @@ export const tools: Tool[] = [
       { name: "Paperspace", slug: "paperspace" },
     ],
     tags: ["gpu", "ml", "infra", "cloud"],
-    rating: 4.4,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -158,8 +140,6 @@ export const tools: Tool[] = [
       { name: "W&B Weave", slug: "wandb-weave" },
     ],
     tags: ["llm", "observability", "agents", "dev"],
-    rating: 4.5,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -180,8 +160,6 @@ export const tools: Tool[] = [
       { name: "EndNote", slug: "endnote" },
     ],
     tags: ["research", "citations", "writing", "academic"],
-    rating: 4.3,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -202,8 +180,6 @@ export const tools: Tool[] = [
       { name: "tldraw", slug: "tldraw" },
     ],
     tags: ["diagrams", "design", "productivity", "collaboration"],
-    rating: 4.7,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -224,8 +200,6 @@ export const tools: Tool[] = [
       { name: "Roam Research", slug: "roam" },
     ],
     tags: ["notes", "productivity", "knowledge", "pkm"],
-    rating: 4.8,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -246,8 +220,6 @@ export const tools: Tool[] = [
       { name: "Typedream", slug: "typedream" },
     ],
     tags: ["design", "marketing", "website", "no-code"],
-    rating: 4.6,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -268,8 +240,6 @@ export const tools: Tool[] = [
       { name: "Leonardo", slug: "leonardo" },
     ],
     tags: ["image", "ai", "design", "creator"],
-    rating: 4.5,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -289,8 +259,6 @@ export const tools: Tool[] = [
       { name: "Spotlight", slug: "spotlight" },
     ],
     tags: ["productivity", "mac", "launcher", "tools"],
-    rating: 4.9,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -307,8 +275,6 @@ export const tools: Tool[] = [
     pricing: { tier: "paid", note: "Subscription-based" },
     alternatives: [{ name: "Google", slug: "google" }, { name: "Perplexity", slug: "perplexity" }],
     tags: ["search", "research", "productivity"],
-    rating: 4.4,
-    users: "Niche",
     updatedAtISO: "2026-01-24",
   },
 
@@ -325,8 +291,6 @@ export const tools: Tool[] = [
     pricing: { tier: "free", note: "Free" },
     alternatives: [{ name: "Kagi", slug: "kagi" }, { name: "Bing", slug: "bing" }],
     tags: ["search", "research"],
-    rating: 4.1,
-    users: "Everyone",
     updatedAtISO: "2026-01-24",
   },
 
@@ -344,8 +308,6 @@ export const tools: Tool[] = [
     pricing: { tier: "paid", note: "Copilot is paid; VS Code is free" },
     alternatives: [{ name: "Cursor", slug: "cursor" }, { name: "JetBrains AI", slug: "jetbrains-ai" }],
     tags: ["dev", "coding", "editor"],
-    rating: 4.4,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -363,8 +325,6 @@ export const tools: Tool[] = [
     pricing: { tier: "paid", note: "Paid add-on / plan-based (varies by IDE/license)" },
     alternatives: [{ name: "Cursor", slug: "cursor" }, { name: "VS Code + Copilot", slug: "vscode-copilot" }],
     tags: ["dev", "coding", "editor"],
-    rating: 4.2,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -381,8 +341,6 @@ export const tools: Tool[] = [
     pricing: { tier: "freemium", note: "Plans vary" },
     alternatives: [{ name: "Cursor", slug: "cursor" }, { name: "VS Code + Copilot", slug: "vscode-copilot" }],
     tags: ["dev", "coding", "ai-native"],
-    rating: 4.1,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -399,8 +357,6 @@ export const tools: Tool[] = [
     pricing: { tier: "freemium", note: "Free tier + paid plans" },
     alternatives: [{ name: "Claude", slug: "claude" }, { name: "Gemini", slug: "gemini" }],
     tags: ["ai", "assistant", "productivity"],
-    rating: 4.5,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -417,8 +373,6 @@ export const tools: Tool[] = [
     pricing: { tier: "freemium", note: "Free tier + paid plans" },
     alternatives: [{ name: "ChatGPT", slug: "chatgpt" }, { name: "Gemini", slug: "gemini" }],
     tags: ["ai", "assistant", "writing"],
-    rating: 4.4,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -435,8 +389,6 @@ export const tools: Tool[] = [
     pricing: { tier: "freemium", note: "Free tier + paid plans" },
     alternatives: [{ name: "ChatGPT", slug: "chatgpt" }, { name: "Claude", slug: "claude" }],
     tags: ["ai", "assistant", "productivity"],
-    rating: 4.3,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -461,8 +413,6 @@ export const tools: Tool[] = [
       { name: "Resemble AI", slug: "resemble-ai" },
     ],
     tags: ["audio", "voice", "creator", "dev"],
-    rating: 4.2,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -505,8 +455,6 @@ export const tools: Tool[] = [
       { name: "Google Cloud TTS", slug: "google-cloud-tts" },
     ],
     tags: ["audio", "voice", "tts", "dev", "enterprise"],
-    rating: 4.1,
-    users: "Enterprise",
     updatedAtISO: "2026-01-24",
   },
 
@@ -527,8 +475,6 @@ export const tools: Tool[] = [
       { name: "Leonardo", slug: "leonardo" },
     ],
     tags: ["image", "ai", "design"],
-    rating: 4.3,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -549,8 +495,6 @@ export const tools: Tool[] = [
       { name: "Leonardo", slug: "leonardo" },
     ],
     tags: ["image", "ai", "open-source"],
-    rating: 4.4,
-    users: "Technical",
     updatedAtISO: "2026-01-24",
   },
 
@@ -571,8 +515,6 @@ export const tools: Tool[] = [
       { name: "ProWritingAid", slug: "prowritingaid" },
     ],
     tags: ["writing", "grammar", "productivity"],
-    rating: 4.5,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -593,8 +535,6 @@ export const tools: Tool[] = [
       { name: "Hemingway", slug: "hemingway" },
     ],
     tags: ["writing", "paraphrasing", "students"],
-    rating: 4.1,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -614,8 +554,6 @@ export const tools: Tool[] = [
       { name: "ProWritingAid", slug: "prowritingaid" },
     ],
     tags: ["writing", "clarity", "editing"],
-    rating: 4.3,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -636,8 +574,6 @@ export const tools: Tool[] = [
       { name: "Integromat", slug: "integromat" },
     ],
     tags: ["automation", "no-code", "productivity"],
-    rating: 4.4,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -658,8 +594,6 @@ export const tools: Tool[] = [
       { name: "Pipedream", slug: "pipedream" },
     ],
     tags: ["automation", "no-code", "workflow"],
-    rating: 4.5,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -680,8 +614,6 @@ export const tools: Tool[] = [
       { name: "Pipedream", slug: "pipedream" },
     ],
     tags: ["automation", "open-source", "dev"],
-    rating: 4.6,
-    users: "Technical",
     updatedAtISO: "2026-01-24",
   },
 
@@ -702,8 +634,6 @@ export const tools: Tool[] = [
       { name: "Penpot", slug: "penpot" },
     ],
     tags: ["design", "ui", "collaboration"],
-    rating: 4.7,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -724,8 +654,6 @@ export const tools: Tool[] = [
       { name: "Affinity Designer", slug: "affinity-designer" },
     ],
     tags: ["design", "mac", "ui"],
-    rating: 4.4,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -766,8 +694,6 @@ export const tools: Tool[] = [
       { name: "Framer", slug: "framer" },
     ],
     tags: ["design", "adobe", "ui"],
-    rating: 3.9,
-    users: "Declining",
     updatedAtISO: "2026-01-24",
   },
 
@@ -789,8 +715,6 @@ export const tools: Tool[] = [
       { name: "Plane", slug: "plane" },
     ],
     tags: ["project-management", "dev", "productivity"],
-    rating: 4.8,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -812,8 +736,6 @@ export const tools: Tool[] = [
       { name: "Monday", slug: "monday" },
     ],
     tags: ["project-management", "enterprise"],
-    rating: 4.0,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -835,8 +757,6 @@ export const tools: Tool[] = [
       { name: "Jira", slug: "jira" },
     ],
     tags: ["project-management", "collaboration"],
-    rating: 4.3,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -857,8 +777,6 @@ export const tools: Tool[] = [
       { name: "Squarespace", slug: "squarespace" },
     ],
     tags: ["website", "no-code", "design"],
-    rating: 4.5,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -879,8 +797,6 @@ export const tools: Tool[] = [
       { name: "Shopify", slug: "shopify" },
     ],
     tags: ["cms", "website", "blogging"],
-    rating: 4.2,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -901,8 +817,6 @@ export const tools: Tool[] = [
       { name: "Paddle", slug: "paddle" },
     ],
     tags: ["payments", "e-commerce", "dev"],
-    rating: 4.6,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -923,8 +837,6 @@ export const tools: Tool[] = [
       { name: "Braintree", slug: "braintree" },
     ],
     tags: ["payments", "e-commerce"],
-    rating: 4.0,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -945,8 +857,6 @@ export const tools: Tool[] = [
       { name: "PayPal", slug: "paypal" },
     ],
     tags: ["payments", "pos", "retail"],
-    rating: 4.4,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -967,8 +877,6 @@ export const tools: Tool[] = [
       { name: "Confluence", slug: "confluence" },
     ],
     tags: ["notes", "productivity", "collaboration"],
-    rating: 4.5,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -989,8 +897,6 @@ export const tools: Tool[] = [
       { name: "OBS", slug: "obs" },
     ],
     tags: ["video", "communication", "productivity"],
-    rating: 4.6,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1011,8 +917,6 @@ export const tools: Tool[] = [
       { name: "AWS Amplify", slug: "aws-amplify" },
     ],
     tags: ["deployment", "frontend", "dev"],
-    rating: 4.7,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1033,8 +937,6 @@ export const tools: Tool[] = [
       { name: "Railway", slug: "railway" },
     ],
     tags: ["backend", "database", "dev"],
-    rating: 4.6,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1055,8 +957,6 @@ export const tools: Tool[] = [
       { name: "Styled Components", slug: "styled-components" },
     ],
     tags: ["css", "frontend", "dev"],
-    rating: 4.7,
-    users: "Massive",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1077,8 +977,6 @@ export const tools: Tool[] = [
       { name: "Heap", slug: "heap" },
     ],
     tags: ["analytics", "product", "dev"],
-    rating: 4.5,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1099,8 +997,6 @@ export const tools: Tool[] = [
       { name: "AWS SES", slug: "aws-ses" },
     ],
     tags: ["email", "dev", "transactional"],
-    rating: 4.6,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1121,8 +1017,6 @@ export const tools: Tool[] = [
       { name: "YouCanBookMe", slug: "youbookme" },
     ],
     tags: ["scheduling", "productivity", "open-source"],
-    rating: 4.4,
-    users: "Growing",
     updatedAtISO: "2026-01-24",
   },
 
@@ -1143,8 +1037,6 @@ export const tools: Tool[] = [
       { name: "Riverside", slug: "riverside" },
     ],
     tags: ["video", "audio", "editing", "creator"],
-    rating: 4.6,
-    users: "Popular",
     updatedAtISO: "2026-01-24",
   },
 {
@@ -1184,8 +1076,6 @@ export const tools: Tool[] = [
     { name: "Murf", slug: "murf" }
   ],
   tags: ["audio", "voice", "tts", "ai", "developer"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1224,8 +1114,6 @@ export const tools: Tool[] = [
     { name: "SquadCast", slug: "squadcast" }
   ],
   tags: ["audio", "video", "podcast", "recording", "creator"],
-  rating: 4.6,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1265,8 +1153,6 @@ export const tools: Tool[] = [
     { name: "Stable Diffusion", slug: "stable-diffusion" }
   ],
   tags: ["image", "design", "art", "ai", "creative"],
-  rating: 4.7,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1305,8 +1191,6 @@ export const tools: Tool[] = [
     { name: "Descript", slug: "descript" }
   ],
   tags: ["video", "editing", "production", "creator"],
-  rating: 4.6,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1345,8 +1229,6 @@ export const tools: Tool[] = [
     { name: "SiteGround", slug: "siteground" }
   ],
   tags: ["hosting", "domains", "website", "infrastructure"],
-  rating: 4.3,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1385,8 +1267,6 @@ export const tools: Tool[] = [
     { name: "Descript", slug: "descript" }
   ],
   tags: ["video", "editing", "production", "creator"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1425,8 +1305,6 @@ export const tools: Tool[] = [
     { name: "Resemble AI", slug: "resemble-ai" }
   ],
   tags: ["audio", "voice", "tts", "cloud", "developer"],
-  rating: 4.4,
-  users: "Enterprise",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1465,8 +1343,6 @@ export const tools: Tool[] = [
     { name: "Paperpile", slug: "paperpile" }
   ],
   tags: ["research", "citations", "academia", "productivity"],
-  rating: 4.3,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1505,8 +1381,6 @@ export const tools: Tool[] = [
     { name: "EndNote", slug: "endnote" }
   ],
   tags: ["research", "citations", "writing", "academia"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1545,8 +1419,6 @@ export const tools: Tool[] = [
     { name: "Paperpile", slug: "paperpile" }
   ],
   tags: ["research", "citations", "academia", "enterprise"],
-  rating: 4.4,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1585,8 +1457,6 @@ export const tools: Tool[] = [
     { name: "Whimsical", slug: "whimsical" }
   ],
   tags: ["whiteboard", "collaboration", "design", "productivity"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
   {
@@ -1625,8 +1495,6 @@ export const tools: Tool[] = [
     { name: "Lucid", slug: "lucid" }
   ],
   tags: ["whiteboard", "collaboration", "planning", "productivity", "diagrams"],
-  rating: 4.7,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1665,8 +1533,6 @@ export const tools: Tool[] = [
     { name: "Miro", slug: "miro" }
   ],
   tags: ["whiteboard", "open-source", "diagramming", "thinking", "diagrams"],
-  rating: 4.6,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1705,8 +1571,6 @@ export const tools: Tool[] = [
     { name: "Notion", slug: "notion" }
   ],
   tags: ["notes", "knowledge", "open-source", "productivity"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1745,8 +1609,6 @@ export const tools: Tool[] = [
     { name: "Notion", slug: "notion" }
   ],
   tags: ["notes", "knowledge", "research", "productivity"],
-  rating: 4.4,
-  users: "Niche but Influential",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1785,8 +1647,6 @@ export const tools: Tool[] = [
     { name: "LaunchBar", slug: "launchbar" }
   ],
   tags: ["productivity", "launcher", "automation", "macos"],
-  rating: 4.7,
-  users: "Power Users",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1825,8 +1685,6 @@ export const tools: Tool[] = [
     { name: "LaunchBar", slug: "launchbar" }
   ],
   tags: ["productivity", "launcher", "search", "macos"],
-  rating: 4.4,
-  users: "All macOS Users",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1865,8 +1723,6 @@ export const tools: Tool[] = [
     { name: "QuillBot", slug: "quillbot" }
   ],
   tags: ["writing", "grammar", "editing", "productivity"],
-  rating: 4.5,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1905,8 +1761,6 @@ export const tools: Tool[] = [
     { name: "Sketch", slug: "sketch" }
   ],
   tags: ["design", "vector", "graphics", "creative"],
-  rating: 4.7,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1945,8 +1799,6 @@ export const tools: Tool[] = [
     { name: "Webflow", slug: "webflow" }
   ],
   tags: ["website", "landing-page", "no-code", "marketing"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -1985,8 +1837,6 @@ export const tools: Tool[] = [
     { name: "Webflow", slug: "webflow" }
   ],
   tags: ["website", "no-code", "startup", "content"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2025,8 +1875,6 @@ export const tools: Tool[] = [
     { name: "Trello", slug: "trello" }
   ],
   tags: ["project-management", "collaboration", "productivity", "business"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2065,8 +1913,6 @@ export const tools: Tool[] = [
     { name: "Notion", slug: "notion" }
   ],
   tags: ["project-management", "productivity", "collaboration", "teams"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2105,8 +1951,6 @@ export const tools: Tool[] = [
     { name: "Medium", slug: "medium" }
   ],
   tags: ["publishing", "blogging", "newsletter", "open-source"],
-  rating: 4.6,
-  users: "Creators",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2145,8 +1989,6 @@ export const tools: Tool[] = [
     { name: "Squarespace", slug: "squarespace" }
   ],
   tags: ["ecommerce", "online-store", "business", "commerce"],
-  rating: 4.7,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2185,8 +2027,6 @@ export const tools: Tool[] = [
     { name: "Chargebee", slug: "chargebee" }
   ],
   tags: ["payments", "saas", "subscriptions", "billing"],
-  rating: 4.5,
-  users: "SaaS Companies",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2225,8 +2065,6 @@ export const tools: Tool[] = [
     { name: "Confluence", slug: "confluence" }
   ],
   tags: ["documentation", "training", "productivity", "teams"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2265,8 +2103,6 @@ export const tools: Tool[] = [
     { name: "OBS", slug: "obs" }
   ],
   tags: ["screen-recording", "video", "marketing", "creator"],
-  rating: 4.7,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2306,8 +2142,6 @@ export const tools: Tool[] = [
     { name: "Screen Studio", slug: "screen-studio" }
   ],
   tags: ["screen-recording", "streaming", "open-source", "broadcast"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2346,8 +2180,6 @@ export const tools: Tool[] = [
     { name: "AWS Amplify", slug: "aws-amplify" }
   ],
   tags: ["hosting", "frontend", "jamstack", "deployment"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2386,8 +2218,6 @@ export const tools: Tool[] = [
     { name: "AWS Amplify", slug: "aws-amplify" }
   ],
   tags: ["hosting", "edge", "frontend", "performance"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2426,8 +2256,6 @@ export const tools: Tool[] = [
     { name: "Cloudflare Pages", slug: "cloudflare-pages" }
   ],
   tags: ["hosting", "aws", "frontend", "cloud"],
-  rating: 4.4,
-  users: "Enterprise",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2466,8 +2294,6 @@ export const tools: Tool[] = [
     { name: "Appwrite", slug: "appwrite" }
   ],
   tags: ["backend", "database", "authentication", "cloud"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2506,8 +2332,6 @@ export const tools: Tool[] = [
     { name: "AWS RDS", slug: "aws-rds" }
   ],
   tags: ["database", "mysql", "serverless", "backend"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2546,8 +2370,6 @@ export const tools: Tool[] = [
     { name: "Heroku", slug: "heroku" }
   ],
   tags: ["hosting", "backend", "deployment", "developer"],
-  rating: 4.6,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2590,8 +2412,6 @@ export const tools: Tool[] = [
     { name: "PostHog", slug: "posthog" }
   ],
   tags: ["analytics", "product", "growth", "data"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2630,8 +2450,6 @@ export const tools: Tool[] = [
     { name: "PostHog", slug: "posthog" }
   ],
   tags: ["analytics", "events", "product", "data"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2670,8 +2488,6 @@ export const tools: Tool[] = [
     { name: "PostHog", slug: "posthog" }
   ],
   tags: ["analytics", "product", "ux", "data"],
-  rating: 4.4,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2710,8 +2526,6 @@ export const tools: Tool[] = [
     { name: "Mailgun", slug: "mailgun" }
   ],
   tags: ["email", "transactional", "marketing", "infrastructure"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2750,8 +2564,6 @@ export const tools: Tool[] = [
     { name: "Mailgun", slug: "mailgun" }
   ],
   tags: ["email", "transactional", "delivery", "developer"],
-  rating: 4.7,
-  users: "Developers",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2790,8 +2602,6 @@ export const tools: Tool[] = [
     { name: "Mailgun", slug: "mailgun" }
   ],
   tags: ["email", "aws", "infrastructure", "transactional"],
-  rating: 4.4,
-  users: "Enterprise",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2830,8 +2640,6 @@ export const tools: Tool[] = [
     { name: "OpenTelemetry", slug: "opentelemetry" }
   ],
   tags: ["llm", "observability", "debugging", "ai"],
-  rating: 4.6,
-  users: "LLM Developers",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2870,8 +2678,6 @@ export const tools: Tool[] = [
     { name: "PromptLayer", slug: "promptlayer" }
   ],
   tags: ["llm", "observability", "open-source", "monitoring"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2910,8 +2716,6 @@ export const tools: Tool[] = [
     { name: "PromptLayer", slug: "promptlayer" }
   ],
   tags: ["llm", "evaluation", "mlops", "ai"],
-  rating: 4.5,
-  users: "ML Teams",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2950,8 +2754,6 @@ export const tools: Tool[] = [
     { name: "YouCanBookMe", slug: "youcanbookme" }
   ],
   tags: ["scheduling", "meetings", "productivity", "business"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -2990,8 +2792,6 @@ export const tools: Tool[] = [
     { name: "YouCanBookMe", slug: "youcanbookme" }
   ],
   tags: ["scheduling", "meetings", "productivity"],
-  rating: 4.7,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 
@@ -3031,8 +2831,6 @@ export const tools: Tool[] = [
     { name: "Cal.com", slug: "cal-com" }
   ],
   tags: ["scheduling", "appointments", "productivity"],
-  rating: 4.4,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3071,8 +2869,6 @@ export const tools: Tool[] = [
     { name: "Foundation", slug: "foundation" }
   ],
   tags: ["css", "frontend", "framework", "ui"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3111,8 +2907,6 @@ export const tools: Tool[] = [
     { name: "Vanilla Extract", slug: "vanilla-extract" }
   ],
   tags: ["css", "frontend", "styling", "components"],
-  rating: 4.4,
-  users: "Developers",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3151,8 +2945,6 @@ export const tools: Tool[] = [
     { name: "Vanilla Extract", slug: "vanilla-extract" }
   ],
   tags: ["css", "frontend", "css-in-js", "react"],
-  rating: 4.4,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3192,8 +2984,6 @@ export const tools: Tool[] = [
     { name: "Restream", slug: "restream" }
   ],
   tags: ["streaming", "live", "creator", "broadcast"],
-  rating: 4.4,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3232,8 +3022,6 @@ export const tools: Tool[] = [
     { name: "Loom", slug: "loom" }
   ],
   tags: ["screen-recording", "video", "education", "editing"],
-  rating: 4.5,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
   {
@@ -3272,8 +3060,6 @@ export const tools: Tool[] = [
     { name: "DreamHost", slug: "dreamhost" }
   ],
   tags: ["hosting", "wordpress", "website", "beginner"],
-  rating: 4.1,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3312,8 +3098,6 @@ export const tools: Tool[] = [
     { name: "Bluehost", slug: "bluehost" }
   ],
   tags: ["domains", "hosting", "website", "infrastructure"],
-  rating: 4.4,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3352,8 +3136,6 @@ export const tools: Tool[] = [
     { name: "Kinsta", slug: "kinsta" }
   ],
   tags: ["hosting", "wordpress", "performance", "business"],
-  rating: 4.6,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3392,8 +3174,6 @@ export const tools: Tool[] = [
     { name: "Flywheel", slug: "flywheel" }
   ],
   tags: ["hosting", "wordpress", "managed", "performance"],
-  rating: 4.6,
-  users: "Enterprise",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3432,8 +3212,6 @@ export const tools: Tool[] = [
     { name: "Flywheel", slug: "flywheel" }
   ],
   tags: ["hosting", "wordpress", "performance", "managed"],
-  rating: 4.7,
-  users: "Businesses",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3472,8 +3250,6 @@ export const tools: Tool[] = [
     { name: "GoDaddy", slug: "godaddy" }
   ],
   tags: ["domains", "dns", "infrastructure", "website"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3512,8 +3288,6 @@ export const tools: Tool[] = [
     { name: "LangSmith", slug: "langsmith" }
   ],
   tags: ["observability", "tracing", "metrics", "open-source"],
-  rating: 4.5,
-  users: "Industry Standard",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3552,8 +3326,6 @@ export const tools: Tool[] = [
     { name: "W&B Weave", slug: "wandb-weave" }
   ],
   tags: ["llm", "prompts", "observability", "ai"],
-  rating: 4.4,
-  users: "LLM Developers",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3592,8 +3364,6 @@ export const tools: Tool[] = [
     { name: "Zoom", slug: "zoom" }
   ],
   tags: ["audio", "podcast", "recording", "creator"],
-  rating: 4.5,
-  users: "Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3632,8 +3402,6 @@ export const tools: Tool[] = [
     { name: "Raycast", slug: "raycast" }
   ],
   tags: ["productivity", "launcher", "macos", "automation"],
-  rating: 4.5,
-  users: "Power Users",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3673,8 +3441,6 @@ export const tools: Tool[] = [
     { name: "Trello", slug: "trello" }
   ],
   tags: ["project-management", "open-source", "issues", "teams"],
-  rating: 4.4,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3713,8 +3479,6 @@ export const tools: Tool[] = [
     { name: "Monday.com", slug: "monday" }
   ],
   tags: ["project-management", "ai", "productivity", "teams"],
-  rating: 4.3,
-  users: "Early Adopters",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3753,8 +3517,6 @@ export const tools: Tool[] = [
     { name: "Notion", slug: "notion" }
   ],
   tags: ["project-management", "kanban", "productivity"],
-  rating: 4.5,
-  users: "Very Popular",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3793,8 +3555,6 @@ export const tools: Tool[] = [
     { name: "OBS Studio", slug: "obs" }
   ],
   tags: ["audio", "podcast", "recording", "professional"],
-  rating: 4.6,
-  users: "Established",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3833,8 +3593,6 @@ export const tools: Tool[] = [
     { name: "Perplexity", slug: "perplexity" }
   ],
   tags: ["ai", "llm", "documents", "research"],
-  rating: 4.5,
-  users: "Growing",
   updatedAtISO: "2026-01-28",
 },
 {
@@ -3873,8 +3631,6 @@ export const tools: Tool[] = [
     { name: "Claude", slug: "claude" }
   ],
   tags: ["seo", "content", "research", "optimization"],
-  rating: 4.4,
-  users: "Established",
   updatedAtISO: "2026-04-10",
 },
 {
@@ -3913,8 +3669,6 @@ export const tools: Tool[] = [
     { name: "Riverside", slug: "riverside" }
   ],
   tags: ["audio", "creator", "podcast", "editing", "recording"],
-  rating: 4.6,
-  users: "Very Popular",
   updatedAtISO: "2026-04-10",
 },
 
